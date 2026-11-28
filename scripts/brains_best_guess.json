@@ -1,7 +1,7 @@
-["You have never seen the universe. [0.8] Only a guess.",
- "Your eyes catch one thin sliver of light. [0.8] The rest slips past you, unseen.",
- "Even colour lives only in you. [0.8] No ray of light is magenta. [0.6] Your mind paints it.",
- "A bee, a viper, a bat. [0.8] Each one lives in a different world.",
- "Everything we have ever seen, or touched, or loved, [0.5] is five percent of what exists.",
- "So we did something beautiful. [0.8] We built new senses.",
- {"say": "And slowly, we are learning to see. [0.9] But remember.", "close": false}]
+["You have never seen the universe. [0.5] Only your brain's best guess at it.",
+ "Your eyes catch one thin sliver of light, and everything else slips past you, unseen.",
+ "Even colour is something you make. [0.45] No ray of light is magenta. Your mind paints it.",
+ "A bee, a viper and a bat share this world with you, and each one lives in a different version of it.",
+ "And everything we have ever seen, or touched, or loved, is only five percent of what exists.",
+ "So we did something beautiful. [0.5] We built new senses, to feel what we were never born to feel.",
+ {"say": "Slowly, we are learning to see. [0.6] And until we do, remember.", "close": false}]

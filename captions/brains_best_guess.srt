@@ -1,63 +1,67 @@
 1
-00:00:00,383 --> 00:00:01,844
+00:00:00,383 --> 00:00:01,801
 You have never seen the universe.
 
 2
-00:00:02,648 --> 00:00:03,431
-Only a guess.
+00:00:02,305 --> 00:00:03,959
+Only your brain's best guess at it.
 
 3
-00:00:04,463 --> 00:00:06,668
-Your eyes catch one thin sliver of light.
+00:00:04,993 --> 00:00:06,997
+Your eyes catch one thin sliver of
 
 4
-00:00:07,471 --> 00:00:09,140
-The rest slips past you, unseen.
+00:00:06,997 --> 00:00:09,178
+light, and everything else slips past
 
 5
-00:00:10,173 --> 00:00:11,851
-Even colour lives only in you.
+00:00:09,178 --> 00:00:09,885
+you, unseen.
 
 6
-00:00:12,654 --> 00:00:14,301
-No ray of light is magenta.
+00:00:10,923 --> 00:00:12,490
+Even colour is something you make.
 
 7
-00:00:14,904 --> 00:00:15,996
-Your mind paints it.
+00:00:12,943 --> 00:00:15,899
+No ray of light is magenta. Your mind paints it.
 
 8
-00:00:17,033 --> 00:00:18,240
-A bee, a viper, a bat.
+00:00:16,933 --> 00:00:18,904
+A bee, a viper and a bat share this
 
 9
-00:00:19,044 --> 00:00:20,779
-Each one lives in a different world.
+00:00:18,904 --> 00:00:21,099
+world with you, and each one lives in a
 
 10
-00:00:23,408 --> 00:00:25,039
-Everything we have ever seen, or
+00:00:21,099 --> 00:00:22,450
+different version of it.
 
 11
-00:00:25,039 --> 00:00:25,956
-touched, or loved,
+00:00:23,483 --> 00:00:25,935
+And everything we have ever seen, or
 
 12
-00:00:26,460 --> 00:00:28,073
-is 5% of what exists.
+00:00:25,935 --> 00:00:28,999
+touched, or loved, is only 5% of what exists.
 
 13
-00:00:29,108 --> 00:00:30,639
+00:00:30,033 --> 00:00:31,468
 So we did something beautiful.
 
 14
-00:00:31,442 --> 00:00:32,644
-We built new senses.
+00:00:31,971 --> 00:00:33,948
+We built new senses, to feel what we
 
 15
-00:00:35,058 --> 00:00:36,732
-And slowly, we are learning to see.
+00:00:33,948 --> 00:00:35,267
+were never born to feel.
 
 16
-00:00:37,635 --> 00:00:38,347
-But remember…
+00:00:36,303 --> 00:00:37,694
+Slowly, we are learning to see.
+
+17
+00:00:38,298 --> 00:00:39,463
+And until we do, remember…
