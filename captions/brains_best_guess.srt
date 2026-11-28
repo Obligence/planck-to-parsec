@@ -1,79 +1,75 @@
 1
-00:00:00,383 --> 00:00:02,114
+00:00:00,383 --> 00:00:01,823
 You have never seen the universe.
 
 2
-00:00:02,417 --> 00:00:04,115
+00:00:02,276 --> 00:00:03,754
 Only your brain's best guess.
 
 3
-00:00:05,153 --> 00:00:06,975
-Your eyes catch a sliver of light.
+00:00:04,783 --> 00:00:07,190
+Of all the light that fills the cosmos,
 
 4
-00:00:07,228 --> 00:00:09,652
-Everything else, radio, X-rays,
+00:00:07,190 --> 00:00:09,165
+your eyes catch one thin sliver.
 
 5
-00:00:09,652 --> 00:00:11,762
-infrared, passes by unseen.
+00:00:09,569 --> 00:00:11,595
+The rest passes through your world, unseen.
 
 6
-00:00:12,793 --> 00:00:14,658
-Even colour is built inside you.
+00:00:12,633 --> 00:00:14,211
+Even colour is made within you.
 
 7
-00:00:14,912 --> 00:00:17,494
-Magenta has no wavelength at all. Your
+00:00:14,614 --> 00:00:17,176
+No single ray of light is magenta. Your
 
 8
-00:00:17,494 --> 00:00:18,649
-brain invents it.
+00:00:17,176 --> 00:00:18,161
+mind paints it.
 
 9
-00:00:19,683 --> 00:00:22,570
+00:00:19,193 --> 00:00:21,806
 A bee sees ultraviolet. A viper feels
 
 10
-00:00:22,570 --> 00:00:24,520
-heat. A bat hears shapes.
+00:00:21,806 --> 00:00:24,771
+warmth. A bat hears the shape of the dark.
 
 11
-00:00:24,774 --> 00:00:27,013
-Same world, different pictures, each
+00:00:25,174 --> 00:00:27,267
+One world, many pictures, each shaped
 
 12
-00:00:27,013 --> 00:00:28,071
-built to survive.
+00:00:27,267 --> 00:00:28,002
+for survival.
 
 13
-00:00:29,103 --> 00:00:31,126
-And all the matter we can see or touch
+00:00:29,033 --> 00:00:31,505
+And everything we have ever seen or
 
 14
-00:00:31,329 --> 00:00:33,349
-is just 5% of the universe.
+00:00:31,505 --> 00:00:33,907
+touched is only 5% of what exists.
 
 15
-00:00:34,383 --> 00:00:36,949
-So we built senses we were never born with:
+00:00:34,943 --> 00:00:36,261
+So we built new senses.
 
 16
-00:00:37,202 --> 00:00:38,662
-eyes for invisible light,
+00:00:36,664 --> 00:00:38,985
+Eyes for invisible light. Ears for the
 
 17
-00:00:38,866 --> 00:00:41,141
-and ears for ripples in space itself.
+00:00:38,985 --> 00:00:40,940
+faint trembling of space itself.
 
 18
-00:00:42,173 --> 00:00:44,025
-Physics is how we check the guess.
+00:00:41,973 --> 00:00:43,496
+Physics is how we test the guess.
 
 19
-00:00:44,428 --> 00:00:45,806
-But the picture in your head?
-
-20
-00:00:46,210 --> 00:00:46,824
-Remember…
+00:00:43,999 --> 00:00:45,781
+As for the picture in your head, remember…
