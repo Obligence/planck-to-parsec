@@ -1,75 +1,63 @@
 1
-00:00:00,383 --> 00:00:01,823
+00:00:00,383 --> 00:00:01,844
 You have never seen the universe.
 
 2
-00:00:02,276 --> 00:00:03,754
-Only your brain's best guess.
+00:00:02,648 --> 00:00:03,431
+Only a guess.
 
 3
-00:00:04,783 --> 00:00:07,190
-Of all the light that fills the cosmos,
+00:00:04,463 --> 00:00:06,668
+Your eyes catch one thin sliver of light.
 
 4
-00:00:07,190 --> 00:00:09,165
-your eyes catch one thin sliver.
+00:00:07,471 --> 00:00:09,140
+The rest slips past you, unseen.
 
 5
-00:00:09,569 --> 00:00:11,595
-The rest passes through your world, unseen.
+00:00:10,173 --> 00:00:11,851
+Even colour lives only in you.
 
 6
-00:00:12,633 --> 00:00:14,211
-Even colour is made within you.
+00:00:12,654 --> 00:00:14,301
+No ray of light is magenta.
 
 7
-00:00:14,614 --> 00:00:17,176
-No single ray of light is magenta. Your
+00:00:14,904 --> 00:00:15,996
+Your mind paints it.
 
 8
-00:00:17,176 --> 00:00:18,161
-mind paints it.
+00:00:17,033 --> 00:00:18,240
+A bee, a viper, a bat.
 
 9
-00:00:19,193 --> 00:00:21,806
-A bee sees ultraviolet. A viper feels
+00:00:19,044 --> 00:00:20,779
+Each one lives in a different world.
 
 10
-00:00:21,806 --> 00:00:24,771
-warmth. A bat hears the shape of the dark.
+00:00:23,408 --> 00:00:25,039
+Everything we have ever seen, or
 
 11
-00:00:25,174 --> 00:00:27,267
-One world, many pictures, each shaped
+00:00:25,039 --> 00:00:25,956
+touched, or loved,
 
 12
-00:00:27,267 --> 00:00:28,002
-for survival.
+00:00:26,460 --> 00:00:28,073
+is 5% of what exists.
 
 13
-00:00:29,033 --> 00:00:31,505
-And everything we have ever seen or
+00:00:29,108 --> 00:00:30,639
+So we did something beautiful.
 
 14
-00:00:31,505 --> 00:00:33,907
-touched is only 5% of what exists.
+00:00:31,442 --> 00:00:32,644
+We built new senses.
 
 15
-00:00:34,943 --> 00:00:36,261
-So we built new senses.
+00:00:35,058 --> 00:00:36,732
+And slowly, we are learning to see.
 
 16
-00:00:36,664 --> 00:00:38,985
-Eyes for invisible light. Ears for the
-
-17
-00:00:38,985 --> 00:00:40,940
-faint trembling of space itself.
-
-18
-00:00:41,973 --> 00:00:43,496
-Physics is how we test the guess.
-
-19
-00:00:43,999 --> 00:00:45,781
-As for the picture in your head, remember…
+00:00:37,635 --> 00:00:38,347
+But remember…

@@ -35,7 +35,7 @@ CAPTIONS = [  # start, end, kicker, text (*...* = highlighted, | = line break)
     (16.0, 23.5, None, "Same world, | *different pictures.*"),
     (23.5, 29.0, "THE UNIVERSE", "All we can see: | *5%.*"),
     (29.0, 36.0, None, "So we built | *new senses.*"),
-    (36.0, 42.0, None, "Physics *checks* | the guess."),
+    (36.0, 42.0, None, "Slowly, we learn | *to see.*"),
 ]
 
 

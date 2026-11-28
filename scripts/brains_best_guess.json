@@ -1,7 +1,7 @@
-["You have never seen the universe. [0.45] Only your brain's best guess.",
- "Of all the light that fills the cosmos, your eyes catch one thin sliver. [0.4] The rest passes through your world, unseen.",
- "Even colour is made within you. [0.4] No single ray of light is magenta. Your mind paints it.",
- "A bee sees ultraviolet. A viper feels warmth. A bat hears the shape of the dark. [0.4] One world, many pictures, each shaped for survival.",
- "And everything we have ever seen or touched is only five percent of what exists.",
- "So we built new senses. [0.4] Eyes for invisible light. Ears for the faint trembling of space itself.",
- {"say": "Physics is how we test the guess. [0.5] As for the picture in your head, remember.", "close": false}]
+["You have never seen the universe. [0.8] Only a guess.",
+ "Your eyes catch one thin sliver of light. [0.8] The rest slips past you, unseen.",
+ "Even colour lives only in you. [0.8] No ray of light is magenta. [0.6] Your mind paints it.",
+ "A bee, a viper, a bat. [0.8] Each one lives in a different world.",
+ "Everything we have ever seen, or touched, or loved, [0.5] is five percent of what exists.",
+ "So we did something beautiful. [0.8] We built new senses.",
+ {"say": "And slowly, we are learning to see. [0.9] But remember.", "close": false}]
