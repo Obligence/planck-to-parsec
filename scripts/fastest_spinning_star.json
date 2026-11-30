@@ -1,0 +1,7 @@
+["This star spins seven hundred and sixteen times every second.",
+ "It is a pulsar: a dead star, heavier than the Sun, crushed into a ball about thirty kilometres wide.",
+ {"say": "Its equator moves at up to seventy thousand kilometres a second. [0.2] ~A quarter of the speed of light."},
+ "Fly close, and you would not see it turn. [0.2] Far too fast for your eyes. Just a smooth, glowing ball.",
+ "And its gravity bends light so strongly, [0.15] that you would see around the edge, to part of its far side.",
+ {"say": "Stand on it, and gravity a hundred billion times Earth's would flatten you at once. [0.3] ~But for an instant, every star in the sky would be a streak of light."},
+ {"say": "There, a whole day lasts just over a thousandth of a second. [0.4] All because", "close": false}]
