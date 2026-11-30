@@ -1,0 +1,71 @@
+1
+00:00:00,350 --> 00:00:02,863
+To see a string, we would need a collider
+
+2
+00:00:02,863 --> 00:00:04,825
+thousands of light-years around.
+
+3
+00:00:05,780 --> 00:00:08,084
+String theory says every particle
+
+4
+00:00:08,084 --> 00:00:10,040
+is a tiny, vibrating string,
+
+5
+00:00:10,110 --> 00:00:12,533
+far too small for any machine on Earth.
+
+6
+00:00:13,480 --> 00:00:16,657
+Our most powerful one, the Large Hadron
+
+7
+00:00:16,657 --> 00:00:19,998
+Collider, is a ring 27 kilometres around.
+
+8
+00:00:20,950 --> 00:00:23,442
+To reach a string, it would need about
+
+9
+00:00:23,442 --> 00:00:25,803
+a million billion times more energy.
+
+10
+00:00:26,750 --> 00:00:28,536
+With the same magnets, the
+
+11
+00:00:28,536 --> 00:00:30,598
+ring has to grow just as much.
+
+12
+00:00:30,668 --> 00:00:31,837
+Past the planets.
+
+13
+00:00:31,857 --> 00:00:33,259
+Past the nearest stars.
+
+14
+00:00:34,210 --> 00:00:37,807
+It ends up 2,500 light-years around.
+
+15
+00:00:37,977 --> 00:00:40,006
+A single lap, at the speed of
+
+16
+00:00:40,006 --> 00:00:42,175
+light, would take 25 centuries.
+
+17
+00:00:43,120 --> 00:00:45,064
+So for now, strings stay hidden.
+
+18
+00:00:45,334 --> 00:00:45,974
+Because…
