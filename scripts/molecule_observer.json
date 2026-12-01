@@ -1,0 +1,7 @@
+["Who counts as an observer in quantum physics? [0.4] ~Not who you think.",
+ "Physicists in Vienna fired molecules of seventy carbon atoms through tiny gratings. [0.2] Each passed through as a wave, building up stripes.",
+ "Then they heated the molecules with lasers, [0.15] to nearly three thousand degrees, until they glowed.",
+ "Each flash of light that escaped carried away a clue: [0.2] where the molecule had been.",
+ {"say": "~And the stripes faded away. [0.3] Nobody looked. [0.2] The molecules' own glow was enough."},
+ "So an observer is anything that leaves a trace. [0.2] A single particle of light, [0.15] or one air molecule.",
+ {"say": "No eyes. [0.2] No mind. [0.2] Just a trace. [0.5] So, ask again:", "close": false}]
