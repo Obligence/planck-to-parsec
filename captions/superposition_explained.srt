@@ -1,0 +1,75 @@
+1
+00:00:00,350 --> 00:00:02,829
+This is a superposition: one particle,
+
+2
+00:00:02,829 --> 00:00:05,060
+taking two paths at the same time.
+
+3
+00:00:05,960 --> 00:00:07,855
+That's the wave. Each half is one
+
+4
+00:00:07,855 --> 00:00:09,750
+possibility, and where the halves
+
+5
+00:00:09,750 --> 00:00:11,320
+overlap, they make stripes.
+
+6
+00:00:12,220 --> 00:00:14,661
+It ends when something records which
+
+7
+00:00:14,661 --> 00:00:16,973
+path it took. Here, a gas molecule
+
+8
+00:00:16,973 --> 00:00:19,670
+bounces off and carries the record away.
+
+9
+00:00:20,570 --> 00:00:22,832
+It doesn't matter what hits it. An
+
+10
+00:00:22,832 --> 00:00:25,408
+ordinary molecule, a flash of light, or
+
+11
+00:00:25,408 --> 00:00:27,230
+a detector all do the same.
+
+12
+00:00:28,130 --> 00:00:30,613
+The particle was matter all along. It
+
+13
+00:00:30,613 --> 00:00:32,650
+just stops acting like a wave.
+
+14
+00:00:33,550 --> 00:00:35,908
+Big things are quantum too, but air and
+
+15
+00:00:35,908 --> 00:00:38,035
+light record them every instant, so
+
+16
+00:00:38,035 --> 00:00:39,990
+their superpositions never last.
+
+17
+00:00:40,890 --> 00:00:43,441
+In 2026, physicists in Vienna sent
+
+18
+00:00:43,441 --> 00:00:46,346
+clusters of thousands of atoms down two
+
+19
+00:00:46,346 --> 00:00:47,480
+paths at once.
