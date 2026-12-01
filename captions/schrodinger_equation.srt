@@ -1,0 +1,75 @@
+1
+00:00:00,350 --> 00:00:02,736
+This one line of mathematics runs every
+
+2
+00:00:02,736 --> 00:00:03,900
+atom in your body.
+
+3
+00:00:04,800 --> 00:00:07,136
+A thrown ball follows a path, but an
+
+4
+00:00:07,136 --> 00:00:08,980
+electron has no path at all.
+
+5
+00:00:09,900 --> 00:00:12,346
+It has a wave, called psi, and where the
+
+6
+00:00:12,346 --> 00:00:14,675
+wave is strong, the electron is likely
+
+7
+00:00:14,675 --> 00:00:15,490
+to be found.
+
+8
+00:00:16,390 --> 00:00:18,727
+The left side of the equation is how
+
+9
+00:00:18,727 --> 00:00:21,249
+fast that wave changes, from one moment
+
+10
+00:00:21,249 --> 00:00:22,110
+to the next.
+
+11
+00:00:23,010 --> 00:00:25,597
+The right side is the electron's energy,
+
+12
+00:00:25,597 --> 00:00:28,000
+and energy is what drives the change.
+
+13
+00:00:28,900 --> 00:00:31,362
+Trap the wave inside an atom, and only
+
+14
+00:00:31,362 --> 00:00:33,885
+certain shapes fit, like the notes of a
+
+15
+00:00:33,885 --> 00:00:34,870
+guitar string.
+
+16
+00:00:35,770 --> 00:00:38,625
+Those shapes set the colours atoms glow,
+
+17
+00:00:38,625 --> 00:00:41,004
+and the bonds of chemistry. Erwin
+
+18
+00:00:41,004 --> 00:00:43,655
+Schrödinger wrote it down in the year
+
+19
+00:00:43,655 --> 00:00:45,150
+1926, 100 years ago.

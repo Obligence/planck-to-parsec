@@ -55,7 +55,7 @@ Start from the news, then fill with timeless facts.
 - Open with the most astonishing claim in the video or a sharp question, in eight words or fewer on screen.
   Start with the consequence, then explain: "Right now, 100 trillion particles are passing through you."
 - Something must already be moving in the first frame, and the picture should show the claim, not decorate it.
-- Leave a loop open that only the ending closes ("...and we only found out because of a tank of cleaning fluid"),
+- Leave a question open that only the ending answers ("...and we only found out because of a tank of cleaning fluid"),
   and make the last line pay it off. Keep the first spoken line under about four seconds.
 - Every following scene should raise a small new question or escalate the scale, so there is always a reason
   to stay for the next ten seconds. Put the single biggest number or image near the end, not the middle.
@@ -115,17 +115,19 @@ not draw a running transcript on screen. The large captions at the top are the o
   voiced on its own with a fresh intonation ("...be duplicated? [0.8] ~Nobody knows. [0.6] It is one of..."). A phrase
   starting with `~` is weighted (slightly slower and lower): use it for payoff phrases. A phrase ending in `?` gets a
   rising, questioning ending automatically; put a stop before or after a question so it is voiced as its own phrase.
-- Voice `am_michael`, base speed 0.95, music mood `organ` (original synthesized music; these are the defaults).
+- Voice `am_fenrir` at base speed 0.92 (Reza's choice since 2026-12-01; he does not want `am_michael`): always pass
+  `--voice am_fenrir --speed 0.92` to the build, because the tool's built-in default is still `am_michael`. Write for this
+  voice in calm, whole sentences with few stops. Music mood `organ` (original synthesized music, the default).
 - Never imitate a real person's voice and never use existing music, film scores, characters or footage.
 
 ## 5. Build and check
 
 ```
 pip install --break-system-packages kokoro-onnx soundfile aggdraw scipy pillow numpy pyworld
-python3 template/build.py shorts/<slug>.py scripts/<slug>.json <slug> --draft \
+python3 template/build.py shorts/<slug>.py scripts/<slug>.json <slug> --draft --voice am_fenrir --speed 0.92 \
     --impact <picture-time of the big moment> 
 # look at frames: ffmpeg -ss <t> -i build/<slug>/draft.mp4 -frames:v 1 f.jpg  (one per caption)
-python3 template/build.py shorts/<slug>.py scripts/<slug>.json <slug> --impact <t> \
+python3 template/build.py shorts/<slug>.py scripts/<slug>.json <slug> --voice am_fenrir --speed 0.92 --impact <t> \
     --cover-time <picture-time of the best still> --cover-text "LINE|WITH *GOLD*|WORDS" --cover-footer "TOPIC · YEAR"
 ```
 
@@ -162,7 +164,7 @@ approved its preview, and never change or delete other videos on the channel unl
 
 - **G1 First-second hook:** the first frame already moves and shows the most surprising claim or a sharp question, spoken from 0.0 s. No intro, logo or slow fade-in.
 - **G2 On-screen hook text:** one short line of large text (at most about 8 words) in the first frame, held 2 to 3 s. A title card, never the full narration as subtitles.
-- **G3 Looping ending:** the last spoken line flows back into the opening line when the Short replays; the final frame matches or leads into the first. Narrator tone settles down. (Parts 1 and 2 of a series end with a teaser instead, see S3.)
+- **G3 Ending (no loop):** since 2026-12-01 Reza does not want looping endings. Do not write the last line to flow back into the opening line, and do not make the final frame match the first. End on a complete, settled statement that pays off the opening, then the closing question on screen. (Parts 1 and 2 of a series end with a teaser instead, see S3.)
 - **G4 Caption file:** an English SRT `captions/<slug>.srt` timed to the narration audio, numbers and years as digits. Commit it with the scene script.
 - **G5 Series number:** the channel number N is the number of published rows in `log.md` plus 1. "Planck to Parsec #N" is the first line of the description and small text on the cover, not in the title.
 - **G6 Comment question:** one short, curious question for viewers, posted as the pinned comment and ending the description.
@@ -172,6 +174,6 @@ approved its preview, and never change or delete other videos on the channel unl
 
 - **S1** A series is one story told in 3 Shorts on consecutive days. Each part is a complete Short built with all growth rules.
 - **S2** Each part has its own title followed by " (Part k/3)"; the cover shows "Part k/3". The series name appears in every description, and each description links the earlier parts.
-- **S3** Parts 1 and 2 end with a teaser for the next part instead of the loop. Part 3 pays off the story and may loop into part 1's opening.
+- **S3** Parts 1 and 2 end with a teaser for the next part. Part 3 pays off the story with a settled ending (no loop, see G3).
 - **S4** In `log.md` mark parts in the topic column as "<series name> - Part k/3". A series is in progress if Part 1 or 2 is logged and Part 3 is not.
 - **S5** While a series is in progress, do not offer three new topics: send the plan for the next part (title, what it covers, opening line and hook text, ending line) and ask Reza for "go" or changes.
