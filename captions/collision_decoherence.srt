@@ -1,0 +1,67 @@
+1
+00:00:00,350 --> 00:00:02,962
+Left alone, a particle doesn't move like
+
+2
+00:00:02,962 --> 00:00:04,890
+a ball. It moves like a wave.
+
+3
+00:00:05,790 --> 00:00:08,064
+Put something in its way, and the wave
+
+4
+00:00:08,064 --> 00:00:09,940
+goes around both sides at once.
+
+5
+00:00:10,890 --> 00:00:13,456
+Now let one gas molecule bump into it.
+
+6
+00:00:13,456 --> 00:00:16,151
+The molecule carries off a clue to where
+
+7
+00:00:16,151 --> 00:00:18,140
+it was, and the wave is gone.
+
+8
+00:00:19,040 --> 00:00:21,553
+In Vienna, in 2003, molecules flew
+
+9
+00:00:21,553 --> 00:00:24,275
+through a thin gas. The more gas, the
+
+10
+00:00:24,275 --> 00:00:26,160
+more their stripes faded.
+
+11
+00:00:27,060 --> 00:00:29,104
+Touching alone is not enough. What
+
+12
+00:00:29,104 --> 00:00:31,432
+matters is whether the collision leaves
+
+13
+00:00:31,432 --> 00:00:32,000
+a trace.
+
+14
+00:00:33,010 --> 00:00:35,271
+Big things are struck all the time, so
+
+15
+00:00:35,271 --> 00:00:37,250
+they never get to act like waves.
+
+16
+00:00:38,150 --> 00:00:40,389
+But why the particle ends up in one
+
+17
+00:00:40,389 --> 00:00:42,930
+spot, and not another, is still debated.
