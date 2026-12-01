@@ -59,17 +59,17 @@ certain shapes fit, like the notes of a
 guitar string.
 
 16
-00:00:35,770 --> 00:00:38,625
+00:00:35,770 --> 00:00:38,582
 Those shapes set the colours atoms glow,
 
 17
-00:00:38,625 --> 00:00:41,004
+00:00:38,582 --> 00:00:40,926
 and the bonds of chemistry. Erwin
 
 18
-00:00:41,004 --> 00:00:43,655
+00:00:40,926 --> 00:00:43,537
 Schrödinger wrote it down in the year
 
 19
-00:00:43,655 --> 00:00:45,150
+00:00:43,537 --> 00:00:45,010
 1926, 100 years ago.

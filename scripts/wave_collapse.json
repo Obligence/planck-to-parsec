@@ -2,6 +2,6 @@
  "Send electrons at a wall with two slits, one at a time.",
  "Each one spreads out as a wave, and goes through both slits at once.",
  "Behind the wall, the two halves overlap. Where crests meet, they grow. Where a crest meets a trough, they cancel.",
- "Then the wave reaches the screen. It vanishes everywhere, except one spot. ~This is the collapse.",
+ "Then the wave reaches the screen. It vanishes everywhere, except one spot. This is the collapse.",
  "Thousands of dots later, stripes appear, just where the wave was strongest.",
- "It travels as a wave, and it lands as a particle. [0.4] Why it picks one spot is still debated."]
+ {"say": "It travels as a wave, and it lands as a particle. [0.4] Why it picks one spot is still debated.", "close": false}]

@@ -59,9 +59,9 @@ Big things are struck all the time, so
 they never get to act like waves.
 
 16
-00:00:38,150 --> 00:00:40,389
+00:00:38,150 --> 00:00:40,356
 But why the particle ends up in one
 
 17
-00:00:40,389 --> 00:00:42,930
+00:00:40,356 --> 00:00:42,860
 spot, and not another, is still debated.

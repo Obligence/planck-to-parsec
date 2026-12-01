@@ -35,15 +35,15 @@ Where crests meet, they grow. Where a
 crest meets a trough, they cancel.
 
 10
-00:00:22,910 --> 00:00:25,331
+00:00:22,910 --> 00:00:25,186
 Then the wave reaches the screen. It
 
 11
-00:00:25,331 --> 00:00:27,815
+00:00:25,186 --> 00:00:27,522
 vanishes everywhere, except one spot.
 
 12
-00:00:27,815 --> 00:00:29,280
+00:00:27,522 --> 00:00:28,900
 This is the collapse.
 
 13
@@ -55,13 +55,13 @@ Thousands of dots later, stripes appear,
 just where the wave was strongest.
 
 15
-00:00:36,130 --> 00:00:38,533
+00:00:36,130 --> 00:00:38,502
 It travels as a wave, and it lands as a
 
 16
-00:00:38,533 --> 00:00:40,994
+00:00:38,502 --> 00:00:40,932
 particle. Why it picks one spot is still
 
 17
-00:00:40,994 --> 00:00:41,580
+00:00:40,932 --> 00:00:41,510
 debated.
