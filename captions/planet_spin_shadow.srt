@@ -1,0 +1,71 @@
+1
+00:00:00,350 --> 00:00:02,667
+Which way does a planet spin, when all we
+
+2
+00:00:02,667 --> 00:00:03,910
+can see is its shadow?
+
+3
+00:00:04,810 --> 00:00:07,267
+As it crosses its star, starlight shines
+
+4
+00:00:07,267 --> 00:00:09,663
+through the thin ring of air around its
+
+5
+00:00:09,663 --> 00:00:09,970
+edge.
+
+6
+00:00:10,870 --> 00:00:13,268
+One edge turns toward us, so its light
+
+7
+00:00:13,268 --> 00:00:15,917
+shifts blue. The other turns away, and its
+
+8
+00:00:15,917 --> 00:00:16,990
+light shifts red.
+
+9
+00:00:17,890 --> 00:00:20,722
+Sliding onto the star, only the front edge
+
+10
+00:00:20,722 --> 00:00:23,486
+is lit from behind. Sliding off, only the
+
+11
+00:00:23,486 --> 00:00:24,160
+back edge.
+
+12
+00:00:25,060 --> 00:00:28,870
+On a giant planet called HD 189733b, the
+
+13
+00:00:28,870 --> 00:00:32,394
+front edge was red, and the back edge
+
+14
+00:00:32,394 --> 00:00:32,870
+blue.
+
+15
+00:00:33,770 --> 00:00:36,969
+So it spins the same way it orbits, always
+
+16
+00:00:36,969 --> 00:00:40,168
+showing its star the same face. Its day is
+
+17
+00:00:40,168 --> 00:00:42,910
+as long as its year: 2.2 Earth days.
+
+18
+00:00:43,810 --> 00:00:45,700
+Would you want a day as long as a year?
