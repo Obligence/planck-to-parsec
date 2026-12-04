@@ -1,0 +1,79 @@
+1
+00:00:00,350 --> 00:00:02,621
+Finding another Earth is like spotting a
+
+2
+00:00:02,621 --> 00:00:03,700
+candle on the Moon.
+
+3
+00:00:04,600 --> 00:00:07,497
+First, its shadow. Earth dims its star by
+
+4
+00:00:07,497 --> 00:00:10,182
+just 84 parts per million, like a flea
+
+5
+00:00:10,182 --> 00:00:12,090
+crossing a car's headlight.
+
+6
+00:00:12,990 --> 00:00:15,646
+Second, its wobble. Earth tugs the Sun at
+
+7
+00:00:15,646 --> 00:00:17,979
+9 centimetres a second, and our best
+
+8
+00:00:17,979 --> 00:00:20,700
+spectrographs are built to sense about 10.
+
+9
+00:00:21,600 --> 00:00:24,114
+Third, a photo. An Earth twin around a
+
+10
+00:00:24,114 --> 00:00:26,826
+nearby star is about as faint as a candle
+
+11
+00:00:26,826 --> 00:00:27,620
+on the Moon.
+
+12
+00:00:28,520 --> 00:00:31,311
+Our telescopes can see fainter things. The
+
+13
+00:00:31,311 --> 00:00:33,902
+trouble is the star right beside it, 10
+
+14
+00:00:33,902 --> 00:00:35,430
+billion times brighter.
+
+15
+00:00:36,330 --> 00:00:38,642
+So future telescopes must hide that
+
+16
+00:00:38,642 --> 00:00:41,350
+starlight, to 1 part in 10 billion. Then,
+
+17
+00:00:41,350 --> 00:00:43,925
+for the first time, we could photograph
+
+18
+00:00:43,925 --> 00:00:44,850
+another Earth.
+
+19
+00:00:45,750 --> 00:00:47,471
+What would you hope to see on another
+
+20
+00:00:47,471 --> 00:00:47,750
+Earth?
