@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Reading a Shadow, Part 1/3: aliens could find Earth from a 0.008% dip. Seen edge-on, Earth crosses the Sun once a
-year and dims it by 84 parts per million (NASA/JPL). The depth gives the size (Earth is 1/109 of the Sun's width), the
-time between dips gives the year (365 days), Kepler's law turns the year into a distance (150 million km), and the orbit
-gives the speed (30 km/s, NASA Earth fact sheet). Ends with a teaser for Part 2 (the atmosphere) and a viewer question.
+"""One dip in starlight reveals a whole world: the transit method. An Earth-size planet dims a Sun-like star by 84 parts
+per million (NASA/JPL). The depth gives the planet's size, the gap between dips its year, Kepler's law its distance
+and speed. Starlight filtered through the planet's air shows its gases (JWST, carbon dioxide on WASP-39b, 2022, NASA);
+Doppler shifts clock its winds (HD 209458b, 5,000-10,000 km/h, ESO/Nature 2010); and the spinning star's two halves
+show a planet orbiting backwards (WASP-17b, Bayliss et al. 2010). Ends with a viewer question.
 Standard output: 2160x3840 (4K vertical), 60 fps. Set PS_SCALE=1 PS_FPS=30 for a fast 1080p draft.
 
 Usage:
-  python3 transit_shadow_part1.py preview 0 6.4 12      -> frame_<t>.png files
-  python3 transit_shadow_part1.py render 0 38 out.mp4   -> renders that time range
+  python3 transit_dip_world.py preview 0 6.4 12      -> frame_<t>.png files
+  python3 transit_dip_world.py render 0 44 out.mp4   -> renders that time range
 All text and timings live in CAPTIONS and the scene functions below.
 """
 import sys, math, subprocess, os
@@ -15,7 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 import aggdraw
 
-W, H, DUR = 1080, 1920, 38.0            # layout units; output is W*S x H*S
+W, H, DUR = 1080, 1920, 44.0            # layout units; output is W*S x H*S
 S = int(os.environ.get("PS_SCALE", "2"))   # 2 = 4K, 1 = 1080p
 FPS = int(os.environ.get("PS_FPS", "60"))
 POP = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
@@ -29,14 +30,14 @@ WHITE, CYAN, GOLD, RED = (255, 255, 255), (110, 225, 255), (255, 196, 92), (255,
 GREY = (170, 180, 205)
 
 CAPTIONS = [  # start, end, kicker, text (*...* = highlighted, | = line break)
-    (0.0, 4.5, None, "Aliens could find Earth | from a *0.008%* dip"),
-    (4.5, 9.5, "SEEN EDGE-ON", "Once a year, Earth | *dims the Sun*"),
-    (9.5, 14.5, "THE DEPTH", "Depth gives *size:* | *1/109* of the Sun's width"),
-    (14.5, 19.0, "THE GAPS", "Time between dips: | a *365-day* year"),
-    (19.0, 24.0, "KEPLER'S LAW", "Year gives distance: | *150 million km*"),
-    (24.0, 28.0, "THE SPEED", "*30 km* every *second*"),
-    (28.0, 34.0, "PART 1/3", "One shadow, | *a whole world*"),
-    (34.0, 38.0, "@question", "*Would you want | aliens to find us?*"),
+    (0.0, 5.0, None, "A *0.008%* dip | reveals *a whole world*"),
+    (5.0, 13.0, "THE LIGHT CURVE", "Depth: *size.* Gap: *year.* | Then *distance* and *speed*"),
+    (13.0, 18.0, "THE AIR", "Starlight shines | through its *air*"),
+    (18.0, 24.0, "JWST · WASP-39b · 2022", "Each gas leaves a mark: | *carbon dioxide*"),
+    (24.0, 29.0, "THE WINDS", "Colour shifts clock | *10,000 km/h* winds"),
+    (29.0, 35.0, "THE ORBIT", "Some planets orbit | *backwards*"),
+    (35.0, 40.0, None, "All from a planet | *we have never seen*"),
+    (40.0, 44.0, "@question", "*What would you want | to know about | a new world?*"),
 ]
 
 
@@ -256,13 +257,45 @@ def make_halo(R):
     return Image.fromarray(np.dstack([rgb, g * 255]).astype(np.uint8), "RGBA")
 
 
+
+
+def make_tinted_sun(R):
+    """The Sun sprite with a Doppler tint: left half approaching (blue), right half receding (red)."""
+    base = np.asarray(make_sun(R)).astype(np.float64)
+    n = base.shape[0]
+    x = (np.arange(n) - n / 2 + .5) / (n / 2)
+    blue, red = np.array([120, 170, 255]), np.array([255, 90, 70])
+    w = np.clip(np.abs(x) * 1.6, 0, 1)[None, :, None] * 0.9
+    tint = np.where((x < 0)[None, :, None], blue, red)
+    rgb = base[..., :3] * (1 - w) + tint * w * (base[..., :3].mean(axis=2, keepdims=True) / 255) * 0.95
+    return Image.fromarray(np.dstack([np.clip(rgb, 0, 255), base[..., 3]]).astype(np.uint8), "RGBA")
+
+
+def make_giant(R):
+    """A banded gas giant (illustration), lit from the left."""
+    n = 2 * R * S
+    yy, xx = np.mgrid[0:n, 0:n]
+    x = (xx - n / 2 + .5) / (n / 2); y = (yy - n / 2 + .5) / (n / 2)
+    r = np.sqrt(x * x + y * y); z = np.sqrt(np.clip(1 - r * r, 0, 1))
+    L = np.array([-0.6, -0.35, 0.72]); L = L / np.linalg.norm(L)
+    lam = np.clip(x * L[0] + y * L[1] + z * L[2], 0, 1)
+    band = 0.5 + 0.5 * np.sin(11 * y + 0.6 * np.sin(5 * x + 2 * y))
+    c1, c2 = np.array([215, 150, 95]), np.array([150, 85, 60])
+    rgb = (c1 * band[..., None] + c2 * (1 - band[..., None])) * (0.10 + 0.95 * lam)[..., None]
+    a = np.clip((1 - r) * n / 4, 0, 1) * 255
+    return Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a]).astype(np.uint8), "RGBA")
+
+
 BG = make_bg()
 SUN_R, SUN_C = 270, (540, 990)
 SUN_SMALL_R = 48
 SUN, SUN_HALO = make_sun(SUN_R), make_halo(SUN_R)
 SUN_S, SUN_S_HALO = make_sun(SUN_SMALL_R), make_halo(SUN_SMALL_R)
-EARTH_R = 120
-EARTH = make_earth(EARTH_R)
+SPIN_R = 240
+SUN_SPIN, SUN_SPIN_HALO = make_tinted_sun(SPIN_R), make_halo(SPIN_R)
+GIANT_R = 160
+GIANT = make_giant(GIANT_R)
+GIANT_Q = make_giant(130)
 
 
 def paste2x(img, sp, cx, cy, alpha):
@@ -286,7 +319,7 @@ def covered(px, rp, R=SUN_R, cx=SUN_C[0]):
 
 
 def curve(d, x0, x1, y0, depth, fn, prog, col, a, width=5):
-    """Draw a brightness curve fn(u) in [0, 1] (1 = full dip) from u = 0 to u = prog."""
+    """Draw a curve y0 + depth * fn(u) from u = 0 to u = prog."""
     if a <= 0.004 or prog <= 0:
         return None
     n = 240; pts = []
@@ -298,166 +331,245 @@ def curve(d, x0, x1, y0, depth, fn, prog, col, a, width=5):
     return pts[-1]
 
 
-def axes(d, x0, x1, y0, y1, a, texts):
+def axes(d, x0, x1, y0, y1, a, texts, ylab="brightness", xlab="time"):
     line(d, [(x0, y0 - 20), (x0, y1)], rgba(GREY, 0.5 * a), 2)
     line(d, [(x0, y1), (x1, y1)], rgba(GREY, 0.5 * a), 2)
-    texts.append((label_sprite("brightness", size=28, fill=GREY), x0 + 80, y0 - 42, a))
-    texts.append((label_sprite("time", size=28, fill=GREY), x1 - 40, y1 + 30, a))
+    sp = label_sprite(ylab, size=28, fill=GREY)
+    texts.append((sp, x0 + sp.width / (2 * S) - 6, y0 - 42, a))
+    sp = label_sprite(xlab, size=28, fill=GREY)
+    texts.append((sp, x1 - sp.width / (2 * S) + 6, y1 + 30, a))
 
 
-# ---------- scenes ----------
-T_SIZE, T_YEAR, T_DIST, T_SPEED, T_PAY, T_Q = 9.5, 14.5, 19.0, 24.0, 28.0, 34.0
-PX0, PX1, PT0, PT1 = SUN_C[0] - SUN_R - 70, SUN_C[0] + SUN_R + 70, 0.0, 8.6   # transit path and timing
-PR = 18   # planet radius in the transit (enlarged)
-
-
-def planet_x(T):
-    return lerp(PX0, PX1, clamp((T - PT0) / (PT1 - PT0)))
+def arrow(d, x0, y0, x1, y1, col, a, w=5, head=22):
+    line(d, [(x0, y0), (x1, y1)], rgba(col, a), w)
+    L = math.hypot(x1 - x0, y1 - y0) or 1
+    tx, ty = (x1 - x0) / L, (y1 - y0) / L; nx, ny = -ty, tx
+    line(d, [(x1 - head * tx + 0.6 * head * nx, y1 - head * ty + 0.6 * head * ny), (x1, y1),
+             (x1 - head * tx - 0.6 * head * nx, y1 - head * ty - 0.6 * head * ny)], rgba(col, a), w)
 
 
 def draw_planet(d, x, y, r, a):
     circ(d, x, y, r + 1.5, fill=rgba((4, 6, 16), a))
 
 
+# ---------- scenes ----------
+T_CURVE, T_AIR, T_GAS, T_WIND, T_BACK, T_PAY, T_Q = 5.0, 13.0, 18.0, 24.0, 29.0, 35.0, 40.0
+T_ORB = 9.0
+PX0, PX1, PT0, PT1 = SUN_C[0] - SUN_R - 70, SUN_C[0] + SUN_R + 70, 0.0, 4.9
+PR = 18   # planet radius in the transit (enlarged)
+
+
 def scene_transit(img, d, T, texts):
-    """0 - 9.5: a planet crosses the Sun and the light curve dips beneath it."""
-    a = win(T, -1.0, T_SIZE + 0.1, 0.2, 0.45)
+    """0 - 5: a planet crosses the Sun and the light curve dips beneath it."""
+    a = win(T, -1.0, T_CURVE + 0.1, 0.2, 0.45)
     if a <= 0.004:
         return
     cx, cy = SUN_C
     paste2x(img, SUN_HALO, cx, cy, a); paste2x(img, SUN, cx, cy, a)
-    px = planet_x(T)
-    draw_planet(d, px, cy, PR, a)
-    # light curve panel
+    draw_planet(d, lerp(PX0, PX1, clamp((T - PT0) / (PT1 - PT0))), cy, PR, a)
     x0, x1, y0, y1 = 130, 950, 1340, 1470
     axes(d, x0, x1, y0, y1, a, texts)
     prog = clamp((T - PT0) / (PT1 - PT0))
-    fn = lambda u: covered(lerp(PX0, PX1, u), PR)
-    head = curve(d, x0 + 10, x1 - 10, y0, 80, fn, prog, CYAN, a)
+    head = curve(d, x0 + 10, x1 - 10, y0, 80, lambda u: covered(lerp(PX0, PX1, u), PR), prog, CYAN, a)
     if head and prog < 1:
         circ(d, head[0], head[1], 9, fill=rgba(WHITE, a))
-    adip = win(T, 3.2, T_SIZE + 0.1, 0.5, 0.4) * a
-    texts.append((label_sprite("-84 parts per million", POP, 40, GOLD), 540, y0 + 125, adip))
-    texts.append((label_sprite("planet and dip enlarged", size=28, fill=GREY), 540, 690, win(T, 1.0, T_SIZE, 0.6, 0.4)))
+    texts.append((label_sprite("Earth-size planet: -84 parts per million", POP, 34, GOLD), 540, y0 + 125,
+                  win(T, 1.6, T_CURVE + 0.1, 0.5, 0.4) * a))
+    texts.append((label_sprite("planet and dip enlarged", size=28, fill=GREY), 540, 690, win(T, 0.8, T_CURVE, 0.6, 0.4)))
 
 
-def scene_size(img, d, T, texts):
-    """9.5 - 14.5: the planet at its true size: 1/109 of the Sun's width."""
-    a = win(T, T_SIZE - 0.2, T_YEAR + 0.1, 0.45, 0.45)
-    if a <= 0.004:
-        return
-    cx, cy = SUN_C
-    paste2x(img, SUN_HALO, cx, cy, a); paste2x(img, SUN, cx, cy, a)
-    k = ss((T - (T_SIZE + 0.6)) / 1.6)
-    r = lerp(PR, SUN_R / 109.2, k)
-    draw_planet(d, cx, cy, r, a)
-    ar = k * a
-    circ(d, cx, cy, 26 + 4 * math.sin(4 * T), outline=rgba((10, 14, 40), 0.85 * ar), width=4)
-    line(d, [(cx, cy - 32), (cx, cy - SUN_R - 30)], rgba((10, 14, 40), 0.85 * ar), 4)
-    line(d, [(cx, cy - SUN_R - 30), (cx, cy - SUN_R - 70)], rgba(CYAN, ar), 4)
-    texts.append((label_sprite("Earth, to scale", POP, 44, CYAN), cx, cy - SUN_R - 105, ar))
-    # width bar under the Sun
-    by = cy + SUN_R + 60
-    ab = ss((T - (T_SIZE + 1.2)) / 0.6) * a
-    line(d, [(cx - SUN_R, by), (cx + SUN_R, by)], rgba(WHITE, ab), 3)
-    for xx in (cx - SUN_R, cx + SUN_R):
-        line(d, [(xx, by - 16), (xx, by + 16)], rgba(WHITE, ab), 3)
-    texts.append((label_sprite("Sun: 109 Earths wide", size=34, fill=WHITE), cx, by + 44, ab))
-
-
-def scene_year(img, d, T, texts):
-    """14.5 - 19: two dips a year apart."""
-    a = win(T, T_YEAR - 0.1, T_DIST + 0.1, 0.45, 0.4)
+def scene_curve(img, d, T, texts):
+    """5 - 9: depth gives size, gap gives year."""
+    a = win(T, T_CURVE - 0.1, T_ORB + 0.1, 0.45, 0.4)
     if a <= 0.004:
         return
     x0, x1, y0, y1 = 110, 970, 900, 1180
     axes(d, x0, x1, y0, y1, a, texts)
     u1, u2, w = 0.22, 0.78, 0.035
-
-    def fn(u):
-        return max(ss(1 - abs(u - u1) / w), ss(1 - abs(u - u2) / w))
-    prog = ss((T - T_YEAR) / 1.8)
+    fn = lambda u: max(ss(1 - abs(u - u1) / w), ss(1 - abs(u - u2) / w))
+    prog = ss((T - T_CURVE) / 1.4)
     head = curve(d, x0 + 10, x1 - 10, y0, 160, fn, prog, CYAN, a, 6)
     if head and prog < 1:
         circ(d, head[0], head[1], 10, fill=rgba(WHITE, a))
-    ab = ss((T - (T_YEAR + 1.8)) / 0.4) * a
-    xa, xb, by = lerp(x0 + 10, x1 - 10, u1), lerp(x0 + 10, x1 - 10, u2), y1 + 110
-    line(d, [(xa, by), (xb, by)], rgba(GOLD, ab), 4)
+    xa, xb = lerp(x0 + 10, x1 - 10, u1), lerp(x0 + 10, x1 - 10, u2)
+    asz = ss((T - (T_CURVE + 1.0)) / 0.4) * a
+    arrow(d, xa - 70, y0 + 2, xa - 70, y0 + 156, GOLD, asz, 4, 16)
+    arrow(d, xa - 70, y0 + 156, xa - 70, y0 + 2, GOLD, asz, 4, 16)
+    texts.append((label_sprite("depth = SIZE", POP, 40, GOLD), xa + 190, y0 + 110, asz))
+    ay = ss((T - (T_CURVE + 1.9)) / 0.4) * a; by = y1 + 90
+    line(d, [(xa, by), (xb, by)], rgba(GOLD, ay), 4)
     for xx in (xa, xb):
-        line(d, [(xx, y0 + 170), (xx, by + 18)], rgba(GOLD, 0.6 * ab), 2)
-    texts.append((label_sprite("365 days", POP, 56, GOLD), 540, by + 56, ab))
+        line(d, [(xx, y0 + 170), (xx, by + 18)], rgba(GOLD, 0.6 * ay), 2)
+    texts.append((label_sprite("gap = YEAR", POP, 44, GOLD), 540, by + 50, ay))
     texts.append((label_sprite("dips enlarged", size=28, fill=GREY), 540, 690, a))
 
 
 def scene_orbit(img, d, T, texts):
-    """19 - 28: the orbit: 150 million km out, 30 km every second."""
-    a = win(T, T_DIST - 0.1, T_PAY + 0.1, 0.5, 0.45)
+    """9 - 13: Kepler's law: distance and speed."""
+    a = win(T, T_ORB - 0.1, T_AIR + 0.1, 0.45, 0.4)
     if a <= 0.004:
         return
-    cx, cy, Ro = 540, 1080, 340
+    cx, cy, Ro = 540, 1080, 330
     paste2x(img, SUN_S_HALO, cx, cy, a); paste2x(img, SUN_S, cx, cy, a)
     n = 120
     for i in range(0, n, 2):
         t0, t1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
         line(d, [(cx + Ro * math.cos(t0), cy + Ro * math.sin(t0)), (cx + Ro * math.cos(t1), cy + Ro * math.sin(t1))],
              rgba(GREY, 0.45 * a), 2)
-    ang = -math.pi * 0.5 + 0.42 * (T - T_DIST)
+    ang = -math.pi * 0.08 + 0.5 * (T - T_ORB)
     ex, ey = cx + Ro * math.cos(ang), cy + Ro * math.sin(ang)
-    # radius line and label
-    ar = win(T, T_DIST + 0.6, T_SPEED + 0.2, 0.5, 0.4) * a
+    ar = ss((T - (T_ORB + 0.4)) / 0.4) * a
     line(d, [(cx, cy), (ex, ey)], rgba(GOLD, ar), 3)
-    texts.append((label_sprite("150 million km", POP, 46, GOLD), cx, cy + 120, ar))
-    # trail and velocity arrow
-    av = ss((T - (T_SPEED + 0.2)) / 0.5) * a
+    texts.append((label_sprite("DISTANCE", POP, 44, GOLD), cx, cy + 110, ar))
+    av = ss((T - (T_ORB + 1.6)) / 0.4) * a
     for k in range(18):
         ta = ang - 0.02 * (k + 1)
         circ(d, cx + Ro * math.cos(ta), cy + Ro * math.sin(ta), 9 - 0.4 * k, fill=rgba(CYAN, av * (0.55 - 0.03 * k)))
     tx, ty = -math.sin(ang), math.cos(ang)
-    hx, hy = ex + 150 * tx, ey + 150 * ty
-    line(d, [(ex + 26 * tx, ey + 26 * ty), (hx, hy)], rgba(GOLD, av), 6)
-    nx, ny = -ty, tx
-    line(d, [(hx - 30 * tx + 18 * nx, hy - 30 * ty + 18 * ny), (hx, hy), (hx - 30 * tx - 18 * nx, hy - 30 * ty - 18 * ny)],
-         rgba(GOLD, av), 6)
-    texts.append((label_sprite("30 km/s", POP, 52, GOLD), cx, cy + 120, av))
+    arrow(d, ex + 26 * tx, ey + 26 * ty, ex + 150 * tx, ey + 150 * ty, GOLD, av, 6, 28)
+    texts.append((label_sprite("SPEED", POP, 44, GOLD), ex + 120 * tx + 60, ey + 120 * ty - 50, av))
     circ(d, ex, ey, 26, fill=rgba((120, 190, 255), 0.25 * a))
     circ(d, ex, ey, 17, fill=rgba((60, 140, 240), a))
-    texts.append((label_sprite("Earth", size=32, fill=GREY), ex + 70 * (1 if ex < 800 else -1), ey - 46, a))
-    texts.append((label_sprite("sizes not to scale", size=28, fill=GREY), 540, 690, a))
+    texts.append((label_sprite("Kepler's law: year + star's mass", size=30, fill=GREY), 540, 690, a))
 
 
-TAGS = (("SIZE", -1, 0), ("YEAR", 1, 0), ("DISTANCE", -1, 1), ("SPEED", 1, 1))
+def scene_air(img, d, T, texts):
+    """13 - 18: close-up: starlight filters through the planet's thin ring of air."""
+    a = win(T, T_AIR - 0.1, T_GAS + 0.1, 0.5, 0.45)
+    if a <= 0.004:
+        return
+    cx, cy = SUN_C
+    paste2x(img, SUN_HALO, cx, cy, a); paste2x(img, SUN, cx, cy, a)
+    k = ss((T - T_AIR) / 1.2)
+    r = lerp(PR, 150, k)
+    pulse = 0.5 + 0.5 * math.sin(3.2 * T)
+    circ(d, cx, cy, r + 14, fill=rgba((30, 90, 220), 0.9 * a * k))
+    circ(d, cx, cy, r + 14, outline=rgba(CYAN, (0.7 + 0.3 * pulse) * a * k), width=4)
+    draw_planet(d, cx, cy, r, a)
+    # little packets of starlight crossing the ring
+    for j in range(10):
+        th = 2 * math.pi * j / 10 + 0.3
+        s = ((T - T_AIR) * 0.9 + j * 0.37) % 1.0
+        rr = r - 30 + 90 * s
+        col = (255, 120, 90) if j % 3 == 0 else (120, 200, 255) if j % 3 == 1 else (255, 230, 140)
+        al = a * k * win(s, 0.0, 1.0, 0.2, 0.3) * (0.25 if (j % 3 == 0 and s > 0.45) else 1.0)
+        circ(d, cx + rr * math.cos(th), cy + rr * math.sin(th), 10, fill=rgba((5, 8, 20), 0.6 * al)); circ(d, cx + rr * math.cos(th), cy + rr * math.sin(th), 7, fill=rgba(col, al))
+    texts.append((label_sprite("air (thickness exaggerated)", POP, 36, CYAN), cx, cy + SUN_R + 70, k * a))
+
+
+def scene_gas(img, d, T, texts):
+    """18 - 24: the spectrum: the planet looks bigger at the colours its gases absorb (carbon dioxide hill)."""
+    a = win(T, T_GAS - 0.1, T_WIND + 0.1, 0.45, 0.4)
+    if a <= 0.004:
+        return
+    x0, x1, y0, y1 = 110, 970, 880, 1260
+    axes(d, x0, x1, y0, y1, a, texts, "planet looks bigger", "infrared colours")
+    rng = np.random.default_rng(5)
+    fn = lambda u: -(0.55 * math.exp(-((u - 0.66) / 0.05) ** 2) + 0.18 * math.exp(-((u - 0.28) / 0.07) ** 2))
+    prog = ss((T - T_GAS) / 1.8)
+    curve(d, x0 + 10, x1 - 10, 1160, 300, fn, prog, CYAN, a, 5)
+    for i in range(34):
+        u = (i + 0.5) / 34
+        if u > prog:
+            break
+        yy = 1160 + 300 * fn(u) + rng.normal(0, 9)
+        xx = lerp(x0 + 10, x1 - 10, u)
+        line(d, [(xx, yy - 16), (xx, yy + 16)], rgba(WHITE, 0.45 * a), 2)
+        circ(d, xx, yy, 5, fill=rgba(WHITE, 0.9 * a))
+    ah = ss((T - (T_GAS + 1.9)) / 0.4) * a
+    hx = lerp(x0 + 10, x1 - 10, 0.66)
+    texts.append((label_sprite("CARBON DIOXIDE", POP, 46, GOLD), hx - 60, 1160 - 165 - 70, ah))
+    texts.append((label_sprite("sketch of the measured spectrum", size=28, fill=GREY), 540, 700, a))
+
+
+def scene_wind(img, d, T, texts):
+    """24 - 29: Doppler shift of the planet's gas clocks the winds (HD 209458b)."""
+    a = win(T, T_WIND - 0.1, T_BACK + 0.1, 0.45, 0.4)
+    if a <= 0.004:
+        return
+    cx, cy = 540, 960
+    for j in range(4):
+        circ(d, cx, cy, GIANT_R + 6 + 5 * j, outline=rgba(CYAN, (0.4 - 0.08 * j) * a), width=5)
+    paste2x(img, GIANT, cx, cy, a)
+    # flowing wind dashes from the day side (left) to the night side (right), over both poles
+    for side in (-1, 1):
+        for j in range(7):
+            s = ((T - T_WIND) * 0.55 + j / 7) % 1.0
+            th0 = math.pi + side * math.pi * s
+            pts = [(cx + (GIANT_R + 30) * math.cos(th0 + side * 0.012 * m),
+                    cy + (GIANT_R + 30) * math.sin(th0 + side * 0.012 * m)) for m in range(-12, 1)]
+            line(d, pts, rgba(WHITE, 0.85 * a * win(s, 0, 1, 0.12, 0.12)), 5)
+    texts.append((label_sprite("day side", size=30, fill=GREY), cx - GIANT_R - 40, cy + GIANT_R + 60, a))
+    texts.append((label_sprite("night side", size=30, fill=GREY), cx + GIANT_R + 40, cy + GIANT_R + 60, a))
+    # a spectral line, shifting
+    by = 1290; bx0, bx1 = 180, 900
+    for i in range(60):
+        u = i / 60
+        c = (int(lerp(255, 120, u)), int(lerp(110, 170, u) + 60 * math.sin(math.pi * u)), int(lerp(80, 255, u)))
+        rect(d, lerp(bx0, bx1, u), by - 26, lerp(bx0, bx1, (i + 1) / 60) + 1, by + 26, fill=rgba(c, 0.85 * a))
+    rest = 560; sh = 34 * ss((T - (T_WIND + 1.0)) / 0.8)
+    for yy in range(by - 40, by + 40, 12):
+        line(d, [(rest, yy), (rest, yy + 6)], rgba(WHITE, 0.8 * a), 2)
+    rect(d, rest - sh - 6, by - 26, rest - sh + 6, by + 26, fill=rgba((5, 5, 12), a))
+    texts.append((label_sprite("line shifted: 5,000-10,000 km/h winds", POP, 36, GOLD), 540, by + 80,
+                  ss((T - (T_WIND + 1.4)) / 0.4) * a))
+    texts.append((label_sprite("HD 209458b (illustration)", size=28, fill=GREY), 540, 690, a))
+
+
+def scene_back(img, d, T, texts):
+    """29 - 35: the spinning star's two halves and a planet crossing the wrong way: a backwards orbit."""
+    a = win(T, T_BACK - 0.1, T_PAY + 0.1, 0.45, 0.4)
+    if a <= 0.004:
+        return
+    cx, cy = 540, 1010
+    paste2x(img, SUN_SPIN_HALO, cx, cy, a); paste2x(img, SUN_SPIN, cx, cy, a)
+    # star's spin: arc over the top, left to right (left side comes toward us)
+    pts = [(cx + (SPIN_R + 50) * math.cos(th), cy - 0.35 * (SPIN_R + 50) * math.sin(th) - SPIN_R + 40)
+           for th in np.linspace(math.pi * 0.85, math.pi * 0.15, 40)]
+    line(d, pts, rgba(WHITE, 0.9 * a), 5)
+    arrow(d, pts[-3][0], pts[-3][1], pts[-1][0] + 6, pts[-1][1] + 4, WHITE, 0.9 * a, 5, 20)
+    texts.append((label_sprite("star spins this way", size=30, fill=WHITE), cx, cy - SPIN_R - 120, a))
+    texts.append((label_sprite("toward us", size=28, fill=(150, 190, 255)), cx - SPIN_R - 10, cy + SPIN_R + 30, a))
+    texts.append((label_sprite("away from us", size=28, fill=(255, 140, 120)), cx + SPIN_R + 10, cy + SPIN_R + 30, a))
+    # planet crossing right to left: the opposite way
+    s = clamp((T - (T_BACK + 0.5)) / 4.6)
+    px = lerp(cx + SPIN_R + 60, cx - SPIN_R - 60, s)
+    draw_planet(d, px, cy + 40, 22, a)
+    ap = ss((T - (T_BACK + 1.2)) / 0.4) * a
+    arrow(d, cx + 160, cy + SPIN_R + 100, cx - 160, cy + SPIN_R + 100, GOLD, ap, 6, 26)
+    texts.append((label_sprite("planet orbits the other way", POP, 38, GOLD), cx, cy + SPIN_R + 150, ap))
+    texts.append((label_sprite("WASP-17b (2010) · illustration", size=28, fill=GREY), 540, 1462, a))
+
+
+TAGS = ("SIZE", "YEAR", "SPEED", "AIR", "WINDS", "ORBIT")
 
 
 def scene_payoff(img, d, T, texts):
-    """28 - 34: one shadow gave all four answers; teaser for Part 2."""
+    """35 - 40: one dip, six answers."""
     a = win(T, T_PAY - 0.1, T_Q + 0.1, 0.5, 0.45)
     if a <= 0.004:
         return
     cx, cy = SUN_C
     paste2x(img, SUN_HALO, cx, cy, a); paste2x(img, SUN, cx, cy, a)
-    px = lerp(cx - 120, cx + 120, clamp((T - T_PAY) / (T_Q - T_PAY)))
-    draw_planet(d, px, cy, PR, a)
-    for i, (tag, sx, row) in enumerate(TAGS):
-        at = ss((T - (T_PAY + 0.6 + 0.45 * i)) / 0.35) * a
-        x = cx + sx * 330; y = cy - 210 + row * 420
-        texts.append((label_sprite(tag, POP, 50, GOLD, spacing=3), x if 150 < x < 930 else (190 if sx < 0 else 890), y, at))
-    at = ss((T - (T_PAY + 3.0)) / 0.5) * a
-    texts.append((label_sprite("TOMORROW · PART 2/3 · ITS AIR", INT, 34, CYAN, spacing=3), 540, cy + SUN_R + 110, at))
+    draw_planet(d, lerp(cx - 120, cx + 120, clamp((T - T_PAY) / (T_Q - T_PAY))), cy, PR, a)
+    for i, tag in enumerate(TAGS):
+        at = ss((T - (T_PAY + 0.4 + 0.35 * i)) / 0.3) * a
+        sx = -1 if i % 2 == 0 else 1; row = i // 2
+        texts.append((label_sprite(tag, POP, 48, GOLD, spacing=3), cx + sx * 340, cy - 230 + row * 230, at))
 
 
 def scene_question(img, d, T, texts):
-    """34 - end: Earth, seen from outside, and the question."""
+    """40 - end: a new world, and the question."""
     a = win(T, T_Q - 0.1, DUR + 5, 0.6, 0.1)
     if a <= 0.004:
         return
-    cx, cy = 540, 1090
-    z = ss((T - T_Q) / 3.5)
-    circ(d, cx, cy, EARTH_R + 9, outline=rgba((120, 190, 255), 0.35 * a), width=8)
-    paste2x(img, EARTH, cx, cy, a)
-    texts.append((label_sprite("Reading a Shadow · Part 1/3", size=30, fill=GREY), 540, cy + EARTH_R + 90, a * z))
+    cx, cy = 540, 1080
+    circ(d, cx, cy, 130 + 9, outline=rgba(CYAN, 0.35 * a), width=8)
+    paste2x(img, GIANT_Q, cx, cy, a)
 
 
-SCENES = (scene_transit, scene_size, scene_year, scene_orbit, scene_payoff, scene_question)
+SCENES = (scene_transit, scene_curve, scene_orbit, scene_air, scene_gas, scene_wind, scene_back, scene_payoff,
+          scene_question)
 
 
 # ---------- frame ----------
@@ -481,7 +593,7 @@ def frame(T):
         big = kick == "@question"
         if kick and not big:
             put(out, label_sprite(kick, INT, 38, CYAN, spacing=5), 540, 250 + rise, al)
-        put(out, caption_sprite(txt, size=84 if big else 68, maxw=960 if big else 900), 540, 290 + rise, al, top=True)
+        put(out, caption_sprite(txt, size=76 if big else 68, maxw=1000 if big else 900), 540, 290 + rise, al, top=True)
     return out
 
 def main():
