@@ -73,10 +73,18 @@ secondary fact.)
   short, so the 230 km reveal at 56 to 67 s was missed by most viewers). Viewers leave at roughly 40 to 45 s whatever the
   length, so put the single biggest reveal or number by about 45 s and keep the whole video to 60 s or less, even for a
   multi-step scale story. For such a story, cut steps or split it into a series (see Series rules) rather than run long.
-- **Closing question on screen:** in the last 2 seconds show one short question for viewers (for example "What should we
-  scale down next?"), and use the same question as the pinned comment (G6). The narration may stay as it is.
-- With every preview, propose one short open question for Reza to pin as the first comment (a spare fact from the
-  research works well, for example "Did you know your body makes more heat per litre than the Sun's core?").
+- **Spoken closing question (invite a reply):** analytics on "The Moon really can turn blue" (2026-12-04, first 19 hours):
+  hold was normal (58.2% stayed to watch, 79.6% average viewed) but it got 0 comments, 0 shares and 6 likes; the neat
+  closing line ("once in a blue moon") felt complete and gave viewers nothing to answer. So the narration now ends in two
+  beats: first the settled payoff line (G3), then, after a short stop (`[0.6]`), one short spoken question to viewers.
+  The question is about the viewer's own experience or opinion, so anyone can answer it in a few words (for example
+  "Have you ever seen a red Sun during wildfire season?", "Would you rather see a blue Moon or a green flash?"), not a quiz
+  with one right answer. Keep it under about 10 words. It must not lead back into the opening line (no loop, G3).
+- **Closing question on screen:** in the last 2 to 3 seconds show the same question as large gold text, and use the
+  exact same question as the pinned comment and as the description's last line (G6).
+- With every preview, give Reza that question for the pinned comment, and remind him after upload to post and pin it
+  in YouTube Studio straight away, since early comments help a Short spread (the connector cannot post or pin comments).
+- Judge a Short's numbers only after 24 to 48 hours; Shorts often get a second wave after the first day.
 
 ## 3. The scene script
 
@@ -164,16 +172,16 @@ approved its preview, and never change or delete other videos on the channel unl
 
 - **G1 First-second hook:** the first frame already moves and shows the most surprising claim or a sharp question, spoken from 0.0 s. No intro, logo or slow fade-in.
 - **G2 On-screen hook text:** one short line of large text (at most about 8 words) in the first frame, held 2 to 3 s. A title card, never the full narration as subtitles.
-- **G3 Ending (no loop):** since 2026-12-01 Reza does not want looping endings. Do not write the last line to flow back into the opening line, and do not make the final frame match the first. End on a complete, settled statement that pays off the opening, then the closing question on screen. (Parts 1 and 2 of a series end with a teaser instead, see S3.)
+- **G3 Ending (no loop):** since 2026-12-01 Reza does not want looping endings. Do not write the last line to flow back into the opening line, and do not make the final frame match the first. End on a complete, settled statement that pays off the opening, then one short spoken question to viewers, shown on screen too (see "Spoken closing question", 2026-12-04). (Parts 1 and 2 of a series end with a teaser instead, see S3.)
 - **G4 Caption file:** an English SRT `captions/<slug>.srt` timed to the narration audio, numbers and years as digits. Commit it with the scene script.
 - **G5 Series number:** the channel number N is the number of published rows in `log.md` plus 1. "Planck to Parsec #N" is the first line of the description and small text on the cover, not in the title.
-- **G6 Comment question:** one short, curious question for viewers, posted as the pinned comment and ending the description.
+- **G6 Comment question:** one short question about the viewer's own experience or opinion, spoken as the last line, shown on screen at the end, posted as the pinned comment and ending the description (all four use the same words).
 - **G7 Description and tags:** the first two lines hold the main search terms; include sources; add 3 hashtags including #Shorts and #physics.
 
 ## 8. Series rules (multi-part stories, one part per day)
 
 - **S1** A series is one story told in 3 Shorts on consecutive days. Each part is a complete Short built with all growth rules.
 - **S2** Each part has its own title followed by " (Part k/3)"; the cover shows "Part k/3". The series name appears in every description, and each description links the earlier parts.
-- **S3** Parts 1 and 2 end with a teaser for the next part. Part 3 pays off the story with a settled ending (no loop, see G3).
+- **S3** Parts 1 and 2 end with a teaser for the next part (the viewer question stays on screen and in the pinned comment). Part 3 pays off the story with a settled ending, then the spoken viewer question (no loop, see G3).
 - **S4** In `log.md` mark parts in the topic column as "<series name> - Part k/3". A series is in progress if Part 1 or 2 is logged and Part 3 is not.
 - **S5** While a series is in progress, do not offer three new topics: send the plan for the next part (title, what it covers, opening line and hook text, ending line) and ask Reza for "go" or changes.
