@@ -101,6 +101,7 @@ def main():
     ap.add_argument("--mood", default="organ"); ap.add_argument("--impact", type=float)
     ap.add_argument("--cover-time", type=float); ap.add_argument("--cover-text"); ap.add_argument("--cover-footer", default="")
     ap.add_argument("--draft", action="store_true")
+    ap.add_argument("--tail", type=float, default=1.3, help="seconds added after the last line (keep short: dead air at the end loses viewers)")
     ap.add_argument("--subtitles", action="store_true", help="burn the narration in as subtitles (off by default)")
     a = ap.parse_args()
     if a.draft:
@@ -121,7 +122,7 @@ def main():
     K = [0.0] + [(caps[i - 1][1] + caps[i][0]) / 2 for i in range(1, len(caps))] + [mod.DUR]
     new, starts = [0.0], []
     for i, d in enumerate(durs):
-        n = max(d + 0.9, 0.85 * (K[i + 1] - K[i])) + (1.3 if i == len(durs) - 1 else 0)
+        n = max(d + 0.9, 0.85 * (K[i + 1] - K[i])) + (a.tail if i == len(durs) - 1 else 0)
         starts.append(round(new[-1] + 0.35, 3)); new.append(round(new[-1] + n, 3))
     json.dump({"new": new, "orig": K, "starts": starts, "durs": durs, "subs": [entry(e)[2] for e in lines] if a.subtitles else []},
               open(f"{work}/knots.json", "w"))
