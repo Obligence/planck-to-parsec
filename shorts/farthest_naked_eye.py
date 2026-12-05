@@ -32,9 +32,9 @@ GREY = (170, 180, 205)
 
 CAPTIONS = [  # start, end, kicker, text (*...* = highlighted, | = line break)
     (0.0, 4.0, None, "*7.5 billion light-years* | with the naked eye"),
-    (4.0, 8.5, "FROM A CITY, THE FARTHEST", "*Deneb*: roughly | *1,500 light-years*"),
-    (8.5, 13.0, "IN A DARK SKY, THE FARTHEST", "*Andromeda*: | *2.5 million* light-years"),
-    (13.0, 17.5, "DARKEST SKIES (ATACAMA), THE FARTHEST", "*Triangulum*: | *2.7 million* light-years"),
+    (4.0, 8.5, "FROM A CITY, THE FARTHEST", "*Deneb:* roughly | *1,500 light-years*"),
+    (8.5, 13.0, "IN A DARK SKY, THE FARTHEST", "*Andromeda:* | *2.5 million* light-years"),
+    (13.0, 17.5, "DARKEST SKIES (ATACAMA), THE FARTHEST", "*Triangulum:* | *2.7 million* light-years"),
     (17.5, 22.5, "MARCH 19, 2008", "A flash, visible | for *30 seconds*"),
     (22.5, 27.0, "A GAMMA-RAY BURST", "*7.5 billion* | light-years away"),
     (27.0, 32.0, None, "Its light is | *older than the Earth*"),
