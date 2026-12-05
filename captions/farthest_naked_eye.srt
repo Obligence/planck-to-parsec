@@ -1,83 +1,111 @@
 1
-00:00:00,350 --> 00:00:03,397
-For 30 seconds, naked eyes could see 7.5
+00:00:00,350 --> 00:00:03,582
+For 30 seconds in 2008, naked eyes could
 
 2
-00:00:03,397 --> 00:00:04,920
-billion light-years.
+00:00:03,582 --> 00:00:06,572
+see 7.5 billion light-years. But on a
 
 3
-00:00:05,820 --> 00:00:08,740
-From a city, find Deneb, a corner of the
+00:00:06,572 --> 00:00:09,320
+normal night, how far can you see?
 
 4
-00:00:08,740 --> 00:00:11,369
-Summer Triangle. It is roughly 1,500
+00:00:10,220 --> 00:00:12,975
+From a city, the farthest thing you can
 
 5
-00:00:11,369 --> 00:00:12,610
-light-years away.
+00:00:12,975 --> 00:00:15,730
+usually see is the star Deneb. Find the
 
 6
-00:00:13,510 --> 00:00:16,354
-Far from city lights, follow the W of
+00:00:15,730 --> 00:00:18,626
+Summer Triangle: Deneb is one corner, the
 
 7
-00:00:16,354 --> 00:00:18,891
-Cassiopeia to a faint smudge: the
+00:00:18,626 --> 00:00:21,239
+tail of the Swan. It is roughly 1,500
 
 8
-00:00:18,891 --> 00:00:22,120
-Andromeda Galaxy, 2.5 million light-years.
+00:00:21,239 --> 00:00:22,440
+light-years away.
 
 9
-00:00:23,020 --> 00:00:25,812
-In the darkest skies on Earth, like
+00:00:23,340 --> 00:00:26,319
+Far from city lights, the farthest thing
 
 10
-00:00:25,812 --> 00:00:28,844
-Chile's Atacama Desert: the Triangulum
+00:00:26,319 --> 00:00:28,999
+you can see is the Andromeda Galaxy.
 
 11
-00:00:28,844 --> 00:00:30,440
-Galaxy, 2.7 million.
+00:00:28,999 --> 00:00:31,755
+Follow the W of Cassiopeia to a faint
 
 12
-00:00:31,340 --> 00:00:34,271
-But in March 2008, a flash from far beyond
+00:00:31,755 --> 00:00:34,510
+smudge: 2.5 million light-years away.
 
 13
-00:00:34,271 --> 00:00:37,062
-them was bright enough to see, for about
+00:00:35,410 --> 00:00:38,090
+In the darkest skies on Earth, like
 
 14
-00:00:37,062 --> 00:00:37,830
-30 seconds.
+00:00:38,090 --> 00:00:41,075
+Chile's Atacama Desert, the farthest is
 
 15
-00:00:38,730 --> 00:00:41,629
-A gamma-ray burst, from an exploding star
+00:00:41,075 --> 00:00:43,678
+the Triangulum Galaxy, 2.7 million
 
 16
-00:00:41,629 --> 00:00:43,680
-7.5 billion light-years away.
+00:00:43,678 --> 00:00:46,511
+light-years away. Only sharp eyes can
 
 17
-00:00:44,580 --> 00:00:46,573
-Its light set out before the Earth
+00:00:46,511 --> 00:00:47,200
+catch it.
 
 18
-00:00:46,573 --> 00:00:48,858
-existed, from more than halfway back to
+00:00:48,100 --> 00:00:50,793
+But in March 2008, something far beyond
 
 19
-00:00:48,858 --> 00:00:49,620
-the Big Bang.
+00:00:50,793 --> 00:00:53,416
+them flashed bright enough to see, for
 
 20
-00:00:50,520 --> 00:00:52,907
-Have you ever seen the Andromeda Galaxy
+00:00:53,416 --> 00:00:54,590
+about 30 seconds.
 
 21
-00:00:52,907 --> 00:00:54,070
+00:00:55,490 --> 00:00:58,697
+A gamma-ray burst: a star exploding 7.5
+
+22
+00:00:58,697 --> 00:01:01,739
+billion light-years away. 3,000 times
+
+23
+00:01:01,739 --> 00:01:03,630
+farther than Andromeda.
+
+24
+00:01:04,530 --> 00:01:06,523
+Its light set out before the Earth
+
+25
+00:01:06,523 --> 00:01:08,808
+existed, from more than halfway back to
+
+26
+00:01:08,808 --> 00:01:09,570
+the Big Bang.
+
+27
+00:01:10,470 --> 00:01:12,857
+Have you ever seen the Andromeda Galaxy
+
+28
+00:01:12,857 --> 00:01:14,020
 with your own eyes?
