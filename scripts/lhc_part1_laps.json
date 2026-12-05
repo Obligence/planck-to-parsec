@@ -1,0 +1,9 @@
+["Protons race around this ring eleven thousand times a second.",
+ "The Large Hadron Collider is twenty-seven kilometres around, a hundred metres underground.",
+ "Each proton starts as hydrogen gas. Four smaller accelerators take it to almost the speed of light.",
+ "In the big ring, sixteen cavities push it on every lap.",
+ "And over twelve hundred magnets, colder than outer space, bend its path into a circle.",
+ "Here is the twist. Its energy grows fifteen times, but it barely gets any faster.",
+ "Nothing with mass can reach light speed. It ends just three metres per second slower than light.",
+ "Tomorrow: two protons, head-on.",
+ {"say": "Would you visit CERN if you could?", "close": false}]
