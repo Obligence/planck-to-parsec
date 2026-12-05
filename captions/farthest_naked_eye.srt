@@ -7,65 +7,77 @@ For 30 seconds, naked eyes could see 7.5
 billion light-years.
 
 3
-00:00:05,820 --> 00:00:08,628
-From a city, one of the farthest stars is
+00:00:05,820 --> 00:00:08,740
+From a city, find Deneb, a corner of the
 
 4
-00:00:08,628 --> 00:00:11,230
-Deneb, roughly 1,500 light-years away.
+00:00:08,740 --> 00:00:11,369
+Summer Triangle. It is roughly 1,500
 
 5
-00:00:12,130 --> 00:00:14,624
-Away from city lights: the Andromeda
+00:00:11,369 --> 00:00:12,610
+light-years away.
 
 6
-00:00:14,624 --> 00:00:16,840
-Galaxy, 2.5 million light-years.
+00:00:13,510 --> 00:00:16,354
+Far from city lights, follow the W of
 
 7
-00:00:17,740 --> 00:00:20,549
-In the darkest skies on Earth: the
+00:00:16,354 --> 00:00:18,891
+Cassiopeia to a faint smudge: the
 
 8
-00:00:20,549 --> 00:00:23,110
-Triangulum Galaxy, 2.7 million.
+00:00:18,891 --> 00:00:22,120
+Andromeda Galaxy, 2.5 million light-years.
 
 9
-00:00:24,010 --> 00:00:26,941
-But in March 2008, a flash from far beyond
+00:00:23,020 --> 00:00:25,812
+In the darkest skies on Earth, like
 
 10
-00:00:26,941 --> 00:00:29,732
-them was bright enough to see, for about
+00:00:25,812 --> 00:00:28,844
+Chile's Atacama Desert: the Triangulum
 
 11
-00:00:29,732 --> 00:00:30,500
-30 seconds.
+00:00:28,844 --> 00:00:30,440
+Galaxy, 2.7 million.
 
 12
-00:00:31,400 --> 00:00:34,299
-A gamma-ray burst, from an exploding star
+00:00:31,340 --> 00:00:34,271
+But in March 2008, a flash from far beyond
 
 13
-00:00:34,299 --> 00:00:36,350
-7.5 billion light-years away.
+00:00:34,271 --> 00:00:37,062
+them was bright enough to see, for about
 
 14
-00:00:37,250 --> 00:00:39,243
-Its light set out before the Earth
+00:00:37,062 --> 00:00:37,830
+30 seconds.
 
 15
-00:00:39,243 --> 00:00:41,528
-existed, from more than halfway back to
+00:00:38,730 --> 00:00:41,629
+A gamma-ray burst, from an exploding star
 
 16
-00:00:41,528 --> 00:00:42,290
-the Big Bang.
+00:00:41,629 --> 00:00:43,680
+7.5 billion light-years away.
 
 17
-00:00:43,190 --> 00:00:45,577
-Have you ever seen the Andromeda Galaxy
+00:00:44,580 --> 00:00:46,573
+Its light set out before the Earth
 
 18
-00:00:45,577 --> 00:00:46,740
+00:00:46,573 --> 00:00:48,858
+existed, from more than halfway back to
+
+19
+00:00:48,858 --> 00:00:49,620
+the Big Bang.
+
+20
+00:00:50,520 --> 00:00:52,907
+Have you ever seen the Andromeda Galaxy
+
+21
+00:00:52,907 --> 00:00:54,070
 with your own eyes?

@@ -32,9 +32,9 @@ GREY = (170, 180, 205)
 
 CAPTIONS = [  # start, end, kicker, text (*...* = highlighted, | = line break)
     (0.0, 4.0, None, "*7.5 billion light-years* | with the naked eye"),
-    (4.0, 8.5, "IN A CITY", "Deneb: roughly | *1,500 light-years*"),
-    (8.5, 13.0, "FAR FROM CITY LIGHTS", "Andromeda: | *2.5 million* light-years"),
-    (13.0, 17.5, "THE DARKEST SKIES ON EARTH", "Triangulum: | *2.7 million* light-years"),
+    (4.0, 8.5, "IN A CITY · THE SUMMER TRIANGLE", "Deneb: roughly | *1,500 light-years*"),
+    (8.5, 13.0, "FAR FROM CITY LIGHTS · NEAR CASSIOPEIA", "Andromeda: | *2.5 million* light-years"),
+    (13.0, 17.5, "DARKEST SKIES · ATACAMA DESERT, CHILE", "Triangulum: | *2.7 million* light-years"),
     (17.5, 22.5, "MARCH 19, 2008", "A flash, visible | for *30 seconds*"),
     (22.5, 27.0, "A GAMMA-RAY BURST", "*7.5 billion* | light-years away"),
     (27.0, 32.0, None, "Its light is | *older than the Earth*"),
@@ -263,6 +263,8 @@ DENEB = (720, 880)
 ANDRO_P = (360, 860)
 TRI_P = (560, 1010)
 GRB_P = (800, 760)
+VEGA, ALTAIR = (500, 740), (610, 1230)
+CAS = [(640, 700), (700, 770), (760, 715), (820, 780), (880, 720)]   # Cassiopeia's W (positions illustrative)
 
 
 def paste2x(img, sp, cx, cy, alpha):
@@ -344,13 +346,36 @@ def scene_sky(img, d, T, texts):
         for k, al in ((60, .08), (32, .18)):
             circ(d, ex, ey, k * (1 + 0.15 * math.sin(6 * T)), fill=rgba((200, 230, 255), al * ah))
         texts.append((label_sprite("7.5 billion ly", POP, 44, GOLD), clamp(ex, 200, 880), ey - 70, ah))
+    # bright named stars, visible in every sky
+    for (x_, y_) in (VEGA, ALTAIR) + tuple(CAS):
+        big = (x_, y_) in (VEGA, ALTAIR)
+        circ(d, x_, y_, 4.5 if big else 3.2, fill=rgba(WHITE, a))
+        circ(d, x_, y_, 12 if big else 8, fill=rgba(WHITE, 0.22 * a))
+    # Summer Triangle (city)
+    ast = a * win(T, T_CITY + 0.4, T_DARK - 0.1, 0.4, 0.4)
+    if ast > 0.01:
+        for p0, p1 in ((DENEB, VEGA), (VEGA, ALTAIR), (ALTAIR, DENEB)):
+            for k in range(0, 20, 2):
+                q0, q1 = k / 20, (k + 1) / 20
+                line(d, [(lerp(p0[0], p1[0], q0), lerp(p0[1], p1[1], q0)), (lerp(p0[0], p1[0], q1), lerp(p0[1], p1[1], q1))],
+                     rgba(CYAN, 0.55 * ast), 2)
+        texts.append((label_sprite("Vega", size=30, fill=GREY), VEGA[0] - 70, VEGA[1] - 10, ast))
+        texts.append((label_sprite("Altair", size=30, fill=GREY), ALTAIR[0] + 80, ALTAIR[1], ast))
+        texts.append((label_sprite("the Summer Triangle", size=30, fill=CYAN), 560, 1310, ast))
+    # Cassiopeia's W pointing to Andromeda (country)
+    acs = a * win(T, T_DARK + 0.4, T_DARKEST - 0.1, 0.4, 0.4)
+    if acs > 0.01:
+        line(d, CAS, rgba(CYAN, 0.6 * acs), 2)
+        arrow(d, CAS[1][0] - 20, CAS[1][1] + 20, ANDRO_P[0] + 110, ANDRO_P[1] - 20, CYAN, 0.7 * acs, 3, 16)
+        texts.append((label_sprite("Cassiopeia", size=30, fill=CYAN), 790, 660, acs))
+        texts.append((label_sprite("star positions illustrative", size=26, fill=GREY), 540, 1340, acs))
     # Deneb (city)
     ac = a * win(T, T_CITY + 0.4, T_DARK - 0.1, 0.4, 0.4)
     circ(d, *DENEB, 5, fill=rgba(WHITE, a)); circ(d, *DENEB, 13, fill=rgba(WHITE, 0.25 * a))
     if ac > 0.01:
         marker(d, *DENEB, 34, ac, CYAN, T)
         texts.append((label_sprite("Deneb", POP, 40, CYAN), DENEB[0], DENEB[1] - 70, ac))
-        texts.append((label_sprite("a star in our own galaxy", size=28, fill=GREY), DENEB[0] - 40, DENEB[1] + 66, ac))
+        texts.append((label_sprite("tail of the Swan", size=28, fill=GREY), DENEB[0] + 110, DENEB[1] + 50, ac))
     # Andromeda (country)
     vis_a = a * clamp((lim - 3.4) / 1.3)
     paste2x(img, ANDRO, *ANDRO_P, 0.8 * vis_a)
