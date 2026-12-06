@@ -1,0 +1,8 @@
+["Right now, particles that should already be dead are passing through your hand.",
+ "They are muons, made when cosmic rays hit the air about fifteen kilometers up.",
+ "A muon lives only about two millionths of a second.",
+ "Even at the speed of light, that is just six hundred and sixty meters. Almost none should reach the ground.",
+ "Yet about one passes through your hand every second.",
+ "They fly at more than ninety-nine point nine percent of light speed, and at that speed, their clocks run dozens of times slower than ours.",
+ "So their short lives last long enough to cross the whole sky. Einstein's relativity is passing through your hand right now.",
+ {"say": "Does it feel strange that time can slow down?", "close": false}]
