@@ -1,0 +1,75 @@
+1
+00:00:00,350 --> 00:00:02,388
+Did empty space just tunnel through a
+
+2
+00:00:02,388 --> 00:00:04,060
+wall? CERN may have caught it.
+
+3
+00:00:04,960 --> 00:00:07,495
+Empty space is not empty. The field of
+
+4
+00:00:07,495 --> 00:00:10,093
+the strong force has many lowest-energy
+
+5
+00:00:10,093 --> 00:00:11,550
+states, like valleys.
+
+6
+00:00:12,450 --> 00:00:14,900
+Jumping between them means tunnelling
+
+7
+00:00:14,900 --> 00:00:17,099
+through the hill. That jump is an
+
+8
+00:00:17,099 --> 00:00:19,360
+instanton, predicted 50 years ago.
+
+9
+00:00:20,260 --> 00:00:22,152
+It should leave a round burst of
+
+10
+00:00:22,152 --> 00:00:23,932
+particles, flying out in every
+
+11
+00:00:23,932 --> 00:00:24,600
+direction.
+
+12
+00:00:25,500 --> 00:00:28,095
+In collisions from the year 2015, the
+
+13
+00:00:28,095 --> 00:00:30,824
+ATLAS experiment found about 4,000 more
+
+14
+00:00:30,824 --> 00:00:33,020
+events like this than expected.
+
+15
+00:00:33,920 --> 00:00:36,703
+That is a hint, not a discovery: 3.5
+
+16
+00:00:36,703 --> 00:00:39,120
+sigma, where physicists want 5.
+
+17
+00:00:40,020 --> 00:00:42,388
+But 50 years on, empty space may finally
+
+18
+00:00:42,388 --> 00:00:44,080
+have been caught tunnelling.
+
+19
+00:00:44,980 --> 00:00:47,470
+Do you think this hint will survive more data?
