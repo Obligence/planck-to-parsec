@@ -97,7 +97,7 @@ def main():
         return worker(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), sys.argv[6])
     ap = argparse.ArgumentParser()
     ap.add_argument("scene"); ap.add_argument("lines"); ap.add_argument("slug")
-    ap.add_argument("--voice", default="am_michael"); ap.add_argument("--speed", default="0.95")
+    ap.add_argument("--voice", default="am_fenrir"); ap.add_argument("--speed", default="0.92")   # Reza's voice since 2026-12-01
     ap.add_argument("--mood", default="organ"); ap.add_argument("--impact", type=float)
     ap.add_argument("--cover-time", type=float); ap.add_argument("--cover-text"); ap.add_argument("--cover-footer", default="")
     ap.add_argument("--draft", action="store_true")

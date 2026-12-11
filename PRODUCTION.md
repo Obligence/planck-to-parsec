@@ -76,7 +76,8 @@ secondary fact.)
 - **Spoken closing question (invite a reply):** analytics on "The Moon really can turn blue" (2026-12-04, first 19 hours):
   hold was normal (58.2% stayed to watch, 79.6% average viewed) but it got 0 comments, 0 shares and 6 likes; the neat
   closing line ("once in a blue moon") felt complete and gave viewers nothing to answer. So the narration now ends in two
-  beats: first the settled payoff line (G3), then, after a short stop (`[0.6]`), one short spoken question to viewers.
+  beats: first the settled payoff line (G3), then, after a clear stop (`[0.8]` at the end of the payoff line), one
+  short spoken question to viewers.
   The question is about the viewer's own experience or opinion, so anyone can answer it in a few words (for example
   "Have you ever seen a red Sun during wildfire season?", "Would you rather see a blue Moon or a green flash?"), not a quiz
   with one right answer. Keep it under about 10 words. It must not lead back into the opening line (no loop, G3).
@@ -117,14 +118,20 @@ not draw a running transcript on screen. The large captions at the top are the o
   condensed version of the spoken line.
 - Write numbers as words ("nineteen sixteen", "one thousandth"). Spell awkward names phonetically
   (LIGO is written "Lie-go"). Years that can be misheard get help: say "in the year nineteen-sixteen", since
-  "sixteen" and "sixty" sound alike, and show the year on screen. End the last line as a plain statement; the tool
-  adds a gentle falling close.
-- Stops and questions: `[0.7]` inside a line makes a deliberate stop of that many seconds, and the phrase after it is
-  voiced on its own with a fresh intonation ("...be duplicated? [0.8] ~Nobody knows. [0.6] It is one of..."). A phrase
-  starting with `~` is weighted (slightly slower and lower): use it for payoff phrases. A phrase ending in `?` gets a
-  rising, questioning ending automatically; put a stop before or after a question so it is voiced as its own phrase.
+  "sixteen" and "sixty" sound alike, and show the year on screen.
+- **Never alter the narrator's voice.** Reza has said several times (2026-12-01, again 2026-12-11) that the voice
+  "changes" in places, which he does not want. The cause was audio processing on single phrases: the closing cadence
+  (slowed and lowered the last line), the `~` marker (resampled a phrase lower) and the automatic question rise (a
+  vocoder that re-synthesised every phrase ending in `?`). All three are removed from `template/make_narration.py`
+  for good. Do not add pitch shifting, resampling, vocoders or any other effect on the voice back, in the tool or in
+  a scene's build; use the voice model's raw output, trimmed only at its silent edges. If a line needs a different
+  feel, rewrite the words or use the per-line `speed` multiplier (it changes pace, not pitch).
+- Stops: `[0.7]` inside a line makes a deliberate stop of that many seconds, and the phrase after it is voiced on its
+  own ("...be duplicated? [0.8] Nobody knows."). A stop at the very end of a line adds silence before the next line.
+- **Pause before the closing question:** end the payoff line with `[0.8]` so there is a clear stop (about 1.7 s in all)
+  before the spoken viewer question (Reza's instruction of 2026-12-11).
 - Voice `am_fenrir` at base speed 0.92 (Reza's choice since 2026-12-01; he does not want `am_michael`): always pass
-  `--voice am_fenrir --speed 0.92` to the build, because the tool's built-in default is still `am_michael`. Write for this
+  `--voice am_fenrir --speed 0.92` to the build (the tool now defaults to these too). Write for this
   voice in calm, whole sentences with few stops. Music mood `organ` (original synthesized music, the default).
 - Never imitate a real person's voice and never use existing music, film scores, characters or footage.
 
