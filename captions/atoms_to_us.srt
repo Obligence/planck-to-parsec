@@ -1,0 +1,780 @@
+1
+00:00:00,350 --> 00:00:03,151
+You are carrying about 70 tiny changes in
+
+2
+00:00:03,151 --> 00:00:06,020
+your DNA that neither of your parents had.
+
+3
+00:00:06,920 --> 00:00:09,520
+That sounds like a mistake. It is. And
+
+4
+00:00:09,520 --> 00:00:11,983
+mistakes like these, piled up over 4
+
+5
+00:00:11,983 --> 00:00:14,720
+billion years, are the reason you exist.
+
+6
+00:00:15,620 --> 00:00:18,156
+This is the story of how copying errors,
+
+7
+00:00:18,156 --> 00:00:20,818
+and the struggle to survive, turned simple
+
+8
+00:00:20,818 --> 00:00:22,910
+chemistry into creatures like us.
+
+9
+00:00:23,810 --> 00:00:26,331
+We will go step by step, from a single
+
+10
+00:00:26,331 --> 00:00:29,050
+letter of DNA, to the whole tree of life.
+
+11
+00:00:29,950 --> 00:00:32,716
+Every cell in your body carries a copy of
+
+12
+00:00:32,716 --> 00:00:35,280
+the same instructions, written in DNA.
+
+13
+00:00:36,180 --> 00:00:39,469
+DNA is a long, twisted ladder. Each rung
+
+14
+00:00:39,469 --> 00:00:42,677
+is a pair of chemical letters: A, T, G,
+
+15
+00:00:42,677 --> 00:00:43,170
+and C.
+
+16
+00:00:44,070 --> 00:00:47,025
+A always pairs with T, and G always pairs
+
+17
+00:00:47,025 --> 00:00:49,765
+with C. That simple rule is what makes
+
+18
+00:00:49,765 --> 00:00:50,990
+copying possible.
+
+19
+00:00:51,890 --> 00:00:54,284
+Unzip the ladder, and each half becomes a
+
+20
+00:00:54,284 --> 00:00:56,210
+template for a brand new partner.
+
+21
+00:00:57,110 --> 00:00:59,293
+Your instructions are about 3 billion
+
+22
+00:00:59,293 --> 00:01:00,060
+letters long.
+
+23
+00:01:00,960 --> 00:01:03,416
+And your body is built from about 30
+
+24
+00:01:03,416 --> 00:01:06,145
+trillion cells, each one made by copying
+
+25
+00:01:06,145 --> 00:01:07,100
+those letters.
+
+26
+00:01:08,000 --> 00:01:10,448
+The copying machinery is astonishingly
+
+27
+00:01:10,448 --> 00:01:13,153
+accurate. With proofreading and repair, it
+
+28
+00:01:13,153 --> 00:01:15,665
+makes less than one mistake per billion
+
+29
+00:01:15,665 --> 00:01:16,180
+letters.
+
+30
+00:01:17,080 --> 00:01:19,536
+But a billion is not infinity. Copy 3
+
+31
+00:01:19,536 --> 00:01:22,325
+billion letters again and again, and a few
+
+32
+00:01:22,325 --> 00:01:24,250
+mistakes always slip through.
+
+33
+00:01:25,150 --> 00:01:27,670
+A change in the DNA code is called a
+
+34
+00:01:27,670 --> 00:01:28,300
+mutation.
+
+35
+00:01:29,200 --> 00:01:31,859
+Some come from copying errors. A letter is
+
+36
+00:01:31,859 --> 00:01:34,201
+swapped, a few letters are lost, or a
+
+37
+00:01:34,201 --> 00:01:35,720
+stretch is copied twice.
+
+38
+00:01:36,620 --> 00:01:39,064
+Others come from damage. Ordinary
+
+39
+00:01:39,064 --> 00:01:42,026
+chemistry inside each cell harms its DNA
+
+40
+00:01:42,026 --> 00:01:44,470
+tens of thousands of times a day.
+
+41
+00:01:45,370 --> 00:01:47,848
+Repair enzymes fix almost all of it.
+
+42
+00:01:47,848 --> 00:01:48,330
+Almost.
+
+43
+00:01:49,230 --> 00:01:52,000
+A small share comes from radiation: from
+
+44
+00:01:52,000 --> 00:01:54,839
+rocks, from the air, and even from cosmic
+
+45
+00:01:54,839 --> 00:01:56,570
+rays arriving from space.
+
+46
+00:01:57,470 --> 00:02:00,516
+But by a rough estimate, cosmic rays cause
+
+47
+00:02:00,516 --> 00:02:03,490
+only about 1 in 100 of the new changes in
+
+48
+00:02:03,490 --> 00:02:04,650
+each generation.
+
+49
+00:02:05,550 --> 00:02:08,194
+Most mutations stay in one body. Only
+
+50
+00:02:08,194 --> 00:02:11,052
+those in eggs and sperm can be passed on
+
+51
+00:02:11,052 --> 00:02:11,910
+to children.
+
+52
+00:02:12,810 --> 00:02:15,118
+That is where your 70 new changes came
+
+53
+00:02:15,118 --> 00:02:17,609
+from. And any children you have will each
+
+54
+00:02:17,609 --> 00:02:19,310
+carry new ones of their own.
+
+55
+00:02:20,210 --> 00:02:22,904
+Most of these changes do nothing you would
+
+56
+00:02:22,904 --> 00:02:25,469
+ever notice. A few are harmful. And once
+
+57
+00:02:25,469 --> 00:02:27,970
+in a while, one turns out to be useful.
+
+58
+00:02:28,870 --> 00:02:30,770
+But how can one letter matter at all?
+
+59
+00:02:31,670 --> 00:02:34,124
+Because DNA is read in words of three
+
+60
+00:02:34,124 --> 00:02:36,513
+letters, and each word calls for one
+
+61
+00:02:36,513 --> 00:02:38,370
+building block of a protein.
+
+62
+00:02:39,270 --> 00:02:42,000
+Proteins are the machines of life. They
+
+63
+00:02:42,000 --> 00:02:44,800
+digest food, carry oxygen, build muscle,
+
+64
+00:02:44,800 --> 00:02:47,180
+and switch other genes on and off.
+
+65
+00:02:48,080 --> 00:02:50,696
+Change one letter, and you may change one
+
+66
+00:02:50,696 --> 00:02:52,992
+building block. The protein may work
+
+67
+00:02:52,992 --> 00:02:55,480
+better, work worse, or not work at all.
+
+68
+00:02:56,380 --> 00:02:58,984
+And sometimes a change does not touch the
+
+69
+00:02:58,984 --> 00:03:01,206
+protein itself, but the switch that
+
+70
+00:03:01,206 --> 00:03:02,730
+decides when it is made.
+
+71
+00:03:03,630 --> 00:03:06,197
+Here is a real example, written in many of
+
+72
+00:03:06,197 --> 00:03:06,380
+us.
+
+73
+00:03:07,280 --> 00:03:10,010
+Babies make an enzyme called lactase, to
+
+74
+00:03:10,010 --> 00:03:12,877
+digest the sugar in milk. In most mammals,
+
+75
+00:03:12,877 --> 00:03:14,720
+it shuts off after weaning.
+
+76
+00:03:15,620 --> 00:03:18,331
+But in some people, a small change in the
+
+77
+00:03:18,331 --> 00:03:21,042
+switch keeps it on for life. Those adults
+
+78
+00:03:21,042 --> 00:03:22,100
+can digest milk.
+
+79
+00:03:23,000 --> 00:03:25,253
+Today, about one adult in three in the
+
+80
+00:03:25,253 --> 00:03:26,320
+world can do this.
+
+81
+00:03:27,220 --> 00:03:30,390
+People in Europe have used milk for about
+
+82
+00:03:30,390 --> 00:03:33,328
+9,000 years. But ancient DNA shows the
+
+83
+00:03:33,328 --> 00:03:36,421
+milk-digesting change became common only
+
+84
+00:03:36,421 --> 00:03:38,740
+in the last 3,000 years or so.
+
+85
+00:03:39,640 --> 00:03:42,367
+In times of famine and disease, people who
+
+86
+00:03:42,367 --> 00:03:44,769
+could digest milk were more likely to
+
+87
+00:03:44,769 --> 00:03:47,171
+survive, and to have children. So the
+
+88
+00:03:47,171 --> 00:03:48,080
+change spread.
+
+89
+00:03:48,980 --> 00:03:52,004
+That last idea is the engine of evolution.
+
+90
+00:03:52,004 --> 00:03:54,380
+It has a name: natural selection.
+
+91
+00:03:55,280 --> 00:03:58,041
+Natural selection is surprisingly simple.
+
+92
+00:03:58,041 --> 00:03:59,860
+It needs only three things.
+
+93
+00:04:00,760 --> 00:04:03,634
+First, living things vary. Second, some of
+
+94
+00:04:03,634 --> 00:04:06,371
+that variation is inherited. Third, more
+
+95
+00:04:06,371 --> 00:04:08,150
+are born than can survive.
+
+96
+00:04:09,050 --> 00:04:11,506
+Put those together, and any inherited
+
+97
+00:04:11,506 --> 00:04:14,029
+trait that helps its owner survive and
+
+98
+00:04:14,029 --> 00:04:16,751
+reproduce becomes more common, generation
+
+99
+00:04:16,751 --> 00:04:17,880
+after generation.
+
+100
+00:04:18,780 --> 00:04:21,681
+Nobody chooses. Mutations are random. But
+
+101
+00:04:21,681 --> 00:04:24,440
+which ones spread is not random at all.
+
+102
+00:04:25,340 --> 00:04:27,130
+Can we watch it happen? We can.
+
+103
+00:04:28,030 --> 00:04:31,333
+In 1988, biologist Richard Lenski's team
+
+104
+00:04:31,333 --> 00:04:34,472
+started 12 flasks of identical E. coli
+
+105
+00:04:34,472 --> 00:04:37,940
+bacteria. The experiment is still running.
+
+106
+00:04:38,840 --> 00:04:41,557
+Every day, a drop from each flask goes
+
+107
+00:04:41,557 --> 00:04:44,203
+into fresh food. That is six or seven
+
+108
+00:04:44,203 --> 00:04:45,490
+generations a day.
+
+109
+00:04:46,390 --> 00:04:48,762
+The food also held a chemical called
+
+110
+00:04:48,762 --> 00:04:51,266
+citrate, which these bacteria normally
+
+111
+00:04:51,266 --> 00:04:53,440
+cannot use when oxygen is around.
+
+112
+00:04:54,340 --> 00:04:57,796
+For 30,000 generations, nothing. Then,
+
+113
+00:04:57,796 --> 00:05:01,433
+around generation 31,500, one population
+
+114
+00:05:01,433 --> 00:05:03,070
+learned to eat it.
+
+115
+00:05:03,970 --> 00:05:06,491
+Earlier mutations had quietly made that
+
+116
+00:05:06,491 --> 00:05:08,948
+step possible. Then the citrate eaters
+
+117
+00:05:08,948 --> 00:05:10,370
+took over their flask.
+
+118
+00:05:11,270 --> 00:05:13,978
+Evolution can also be fast. At Harvard,
+
+119
+00:05:13,978 --> 00:05:16,686
+researchers built a giant dish of food,
+
+120
+00:05:16,686 --> 00:05:19,116
+with bands of stronger and stronger
+
+121
+00:05:19,116 --> 00:05:21,130
+antibiotic toward the middle.
+
+122
+00:05:22,030 --> 00:05:24,489
+In about 10 days, bacteria evolved to
+
+123
+00:05:24,489 --> 00:05:27,147
+survive a dose 1,000 times stronger than
+
+124
+00:05:27,147 --> 00:05:29,540
+the one that killed their ancestors.
+
+125
+00:05:30,440 --> 00:05:33,327
+This is why doctors worry about antibiotic
+
+126
+00:05:33,327 --> 00:05:35,802
+resistance. It is natural selection,
+
+127
+00:05:35,802 --> 00:05:37,520
+happening in front of us.
+
+128
+00:05:38,420 --> 00:05:41,128
+So how far can small steps go? To answer
+
+129
+00:05:41,128 --> 00:05:43,430
+that, we need time. A lot of time.
+
+130
+00:05:44,330 --> 00:05:47,375
+Earth is about 4.5 billion years old. Let
+
+131
+00:05:47,375 --> 00:05:50,420
+us squeeze all of that into a single day.
+
+132
+00:05:51,320 --> 00:05:53,580
+Midnight: Earth forms, hot and violent.
+
+133
+00:05:54,480 --> 00:05:57,122
+By about 5:30 in the morning, there are
+
+134
+00:05:57,122 --> 00:05:59,898
+already microbes, building mats that left
+
+135
+00:05:59,898 --> 00:06:02,540
+fossils in rocks 3.5 billion years old.
+
+136
+00:06:03,440 --> 00:06:06,049
+For most of the day, that is all there is:
+
+137
+00:06:06,049 --> 00:06:08,348
+single cells, dividing, mutating, and
+
+138
+00:06:08,348 --> 00:06:09,280
+being selected.
+
+139
+00:06:10,180 --> 00:06:13,112
+Late in the morning, microbes that make
+
+140
+00:06:13,112 --> 00:06:16,119
+oxygen begin to change the air. That was
+
+141
+00:06:16,119 --> 00:06:18,450
+at least 2.4 billion years ago.
+
+142
+00:06:19,350 --> 00:06:22,339
+Animals arrive only in the evening. Around
+
+143
+00:06:22,339 --> 00:06:25,186
+9 at night, the Cambrian explosion fills
+
+144
+00:06:25,186 --> 00:06:27,250
+the seas with new body plans.
+
+145
+00:06:28,150 --> 00:06:31,265
+Dinosaurs rule the land, until an asteroid
+
+146
+00:06:31,265 --> 00:06:33,935
+strikes 66 million years ago. On our
+
+147
+00:06:33,935 --> 00:06:37,050
+clock, that is 21 minutes before midnight.
+
+148
+00:06:37,950 --> 00:06:41,103
+And our own species? Homo sapiens appears
+
+149
+00:06:41,103 --> 00:06:44,255
+about 300,000 years ago: roughly the last
+
+150
+00:06:44,255 --> 00:06:45,870
+6 seconds of the day.
+
+151
+00:06:46,770 --> 00:06:49,407
+Every step along the way followed the same
+
+152
+00:06:49,407 --> 00:06:52,043
+rule: copy, make small mistakes, keep what
+
+153
+00:06:52,043 --> 00:06:52,420
+works.
+
+154
+00:06:53,320 --> 00:06:56,172
+Every creature alive today, including you,
+
+155
+00:06:56,172 --> 00:06:58,820
+sits at the tip of an unbroken chain of
+
+156
+00:06:58,820 --> 00:07:01,673
+survivors, reaching back to the very first
+
+157
+00:07:01,673 --> 00:07:02,080
+cells.
+
+158
+00:07:02,980 --> 00:07:05,763
+All life uses the same DNA letters and
+
+159
+00:07:05,763 --> 00:07:08,693
+nearly the same code, a sign that we all
+
+160
+00:07:08,693 --> 00:07:11,110
+descend from one common ancestor.
+
+161
+00:07:12,010 --> 00:07:14,685
+One recent study puts that ancestor at
+
+162
+00:07:14,685 --> 00:07:17,431
+about 4.2 billion years ago, though the
+
+163
+00:07:17,431 --> 00:07:18,980
+date is still debated.
+
+164
+00:07:19,880 --> 00:07:22,430
+But natural selection needs something that
+
+165
+00:07:22,430 --> 00:07:24,798
+can copy itself. So where did the first
+
+166
+00:07:24,798 --> 00:07:25,830
+copier come from?
+
+167
+00:07:26,730 --> 00:07:29,248
+Here we reach the edge of what science
+
+168
+00:07:29,248 --> 00:07:31,966
+knows. How chemistry first became life is
+
+169
+00:07:31,966 --> 00:07:33,490
+still an open question.
+
+170
+00:07:34,390 --> 00:07:37,723
+One leading idea is the RNA world. RNA, a
+
+171
+00:07:37,723 --> 00:07:41,056
+cousin of DNA, can carry information, and
+
+172
+00:07:41,056 --> 00:07:43,820
+it can also act as a tiny machine.
+
+173
+00:07:44,720 --> 00:07:47,111
+If a strand of RNA could copy other
+
+174
+00:07:47,111 --> 00:07:49,707
+strands, it could mutate, compete, and
+
+175
+00:07:49,707 --> 00:07:52,440
+evolve, long before the first true cell.
+
+176
+00:07:53,340 --> 00:07:56,540
+Recently, researchers found a short RNA,
+
+177
+00:07:56,540 --> 00:07:59,820
+just 45 letters long, that can copy other
+
+178
+00:07:59,820 --> 00:08:00,780
+RNA strands.
+
+179
+00:08:01,680 --> 00:08:03,838
+It is not life. But it hints that the
+
+180
+00:08:03,838 --> 00:08:06,053
+first step may be smaller than we once
+
+181
+00:08:06,053 --> 00:08:06,520
+thought.
+
+182
+00:08:07,420 --> 00:08:09,730
+So here is the whole story in one breath.
+
+183
+00:08:10,630 --> 00:08:13,205
+Atoms formed molecules. Some molecules
+
+184
+00:08:13,205 --> 00:08:15,713
+began to copy themselves. Copies with
+
+185
+00:08:15,713 --> 00:08:18,559
+small mistakes competed, and the ones that
+
+186
+00:08:18,559 --> 00:08:20,660
+worked better left more copies.
+
+187
+00:08:21,560 --> 00:08:24,074
+Repeat that for 4 billion years, and you
+
+188
+00:08:24,074 --> 00:08:26,589
+get bacteria, whales, trees, and a brain
+
+189
+00:08:26,589 --> 00:08:28,600
+that can ask where it came from.
+
+190
+00:08:29,500 --> 00:08:32,207
+You are not the goal of evolution. You are
+
+191
+00:08:32,207 --> 00:08:34,850
+one of its newest results, still carrying
+
+192
+00:08:34,850 --> 00:08:37,363
+its fingerprints: about 70 new changes,
+
+193
+00:08:37,363 --> 00:08:38,910
+written in you at birth.
+
+194
+00:08:40,480 --> 00:08:42,732
+What do you think was the hardest step on
+
+195
+00:08:42,732 --> 00:08:44,380
+the road from chemistry to us?
+

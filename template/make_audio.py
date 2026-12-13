@@ -37,14 +37,17 @@ CL = 10.0 if CALM else 7.0
 L = np.zeros(N); R = np.zeros(N)
 i = 0
 while i * CL < DUR:
-    ch = CHORDS[i % 4]; e = env(i * CL - 0.8, (i + 1) * CL + 0.8)
+    # each chord only sounds inside its own window, so compute it there (keeps long videos fast; same sound)
+    s0 = max(0, int((i * CL - 0.8) * SR)); s1 = min(N, int(((i + 1) * CL + 0.8) * SR) + 1)
+    tt = t[s0:s1]
+    ch = CHORDS[i % 4]; e = (np.clip((tt - (i * CL - 0.8)) / 1.2, 0, 1) * np.clip((((i + 1) * CL + 0.8) - tt) / 1.6, 0, 1))
     for m in ch:
         f = note(m)
         for det, pan in ((-0.25, 0.3), (0.25, 0.7)):
-            w = sum(a_ * np.sin(2 * np.pi * h_ * (f + det) * t + rng.uniform(0, 6.28)) for h_, a_ in HARM)
-            L += w * e * (1 - pan) * 0.12; R += w * e * pan * 0.12
-    sub = np.sin(2 * np.pi * note(ch[0] - 12) * t) * e * 0.22
-    L += sub; R += sub
+            w = sum(a_ * np.sin(2 * np.pi * h_ * (f + det) * tt + rng.uniform(0, 6.28)) for h_, a_ in HARM)
+            L[s0:s1] += w * e * (1 - pan) * 0.12; R[s0:s1] += w * e * pan * 0.12
+    sub = np.sin(2 * np.pi * note(ch[0] - 12) * tt) * e * 0.22
+    L[s0:s1] += sub; R[s0:s1] += sub
     i += 1
 
 # --- pulse: soft plucked eighth notes from the chord, adds forward motion ---
