@@ -3,7 +3,10 @@
 
 Usage: python3 make_audio.py <knots.json> <narration_dir> <out.wav> [boom_time_s] [mood]
 mood: (none) = pulse-driven, "calm" = slow and spacious, "organ" = slow organ chords that swell (house style),
-      "piano" = warm piano arpeggios over soft chords, "ambient" = slow space pad, low drone, soft wind and bell chimes
+      "piano" = warm piano arpeggios over soft chords, "ambient" = slow space pad, low drone, soft wind and bell chimes,
+      "felt" = felt-piano arpeggios at 66 bpm over a soft pad (F major), slow breathing level; Reza's pick for the
+      long videos (2026-12-13)
+A line ending in a long stop (over 2 s, e.g. "[6]") is a music-only pause: the music comes back up during it.
 knots.json holds "new" (video timeline), "starts" (when each narration line begins).
 narration_dir holds line_00.wav, line_01.wav, ... (any sample rate, mono).
 The music is generated here from sine waves, so there is nothing to license.
@@ -16,7 +19,7 @@ kn = json.load(open(sys.argv[1])); ndir = sys.argv[2]; outp = sys.argv[3]
 boom_t = float(sys.argv[4]) if len(sys.argv) > 4 and float(sys.argv[4]) >= 0 else None
 MOOD = sys.argv[5] if len(sys.argv) > 5 else ""
 ORGAN = MOOD == "organ"
-EXTRA = ("piano", "ambient")       # moods built by make_extra() below instead of the pad and pulse
+EXTRA = ("piano", "ambient", "felt")   # moods built below instead of the pad and pulse
 CALM = MOOD in ("calm", "organ") + EXTRA   # slower chords, quieter pulse, more echo
 DUR = kn["new"][-1]; N = int(DUR * SR); t = np.arange(N) / SR
 rng = np.random.default_rng(1)
@@ -130,8 +133,61 @@ elif MOOD == "ambient":     # D sus2, B flat major 7, F add 9, C sus2: slow and 
         add_note(tb, note(PENTA[int(rng.integers(0, len(PENTA)))]), 5.0, float(rng.uniform(0.035, 0.065)), float(rng.uniform(0.2, 0.8)), "bell")
         tb += float(rng.uniform(2.2, 4.8))
 
+if MOOD == "felt":
+    # felt piano: slightly stretched partials, soft hammer, gentle decay; arpeggios at 66 bpm over a quiet pad
+    def add(n0, sig, pan):
+        n0 = max(0, n0); n1 = min(N, n0 + len(sig))
+        if n1 > n0:
+            L[n0:n1] += sig[: n1 - n0] * (1 - pan); R[n0:n1] += sig[: n1 - n0] * pan
+
+    def soft_pad(chords, cl, harm, gain, xf=2.5, wobble=0.0):
+        i = 0
+        while i * cl < DUR:
+            a0 = i * cl - xf / 2; a1 = (i + 1) * cl + xf / 2
+            s0 = max(0, int(a0 * SR)); s1 = min(N, int(a1 * SR) + 1); tt = t[s0:s1]
+            e = np.sin(np.clip((tt - a0) / xf, 0, 1) * np.clip((a1 - tt) / xf, 0, 1) * np.pi / 2) ** 2
+            ch = chords[i % len(chords)]
+            for v, m in enumerate(ch):
+                f = note(m)
+                for det, pan in ((-0.18, 0.25), (0.18, 0.75)):
+                    ph = rng.uniform(0, 6.28); lfo = 1 + wobble * np.sin(2 * np.pi * (0.05 + 0.013 * v) * tt + ph)
+                    w = sum(a_ * np.sin(2 * np.pi * h_ * (f + det) * tt + rng.uniform(0, 6.28)) for h_, a_ in harm)
+                    L[s0:s1] += w * e * lfo * (1 - pan) * gain; R[s0:s1] += w * e * lfo * pan * gain
+            sub = np.sin(2 * np.pi * note(ch[0] - 12) * tt) * e * gain * 1.4
+            L[s0:s1] += sub; R[s0:s1] += sub
+            i += 1
+
+    def felt(m, dur, vel):
+        f = note(m); n = int((dur + 0.6) * SR); tt = np.arange(n) / SR
+        sig = np.zeros(n)
+        for k in range(1, 9):
+            fk = f * k * np.sqrt(1 + 0.0004 * k * k)
+            if fk > 9000: break
+            sig += (1 / k ** 1.6) * np.exp(-tt * (0.55 + 0.45 * k) * (1 + f / 900)) * np.sin(2 * np.pi * fk * tt)
+        return sig * np.clip(tt / 0.006, 0, 1) * np.clip((dur + 0.6 - tt) / 0.6, 0, 1) * vel
+
+    BEAT = 60 / 66; BAR = 4 * BEAT; FCL = 2 * BAR
+    PROG = [[(41, 53, 57, 60), (40, 52, 55, 60), (38, 50, 53, 57), (34, 46, 50, 53)],    # F  C/E  Dm  Bb
+            [(38, 50, 53, 57), (34, 46, 50, 53), (41, 53, 57, 60), (36, 48, 52, 55)]]    # Dm Bb   F   C
+    PAT = [(0, 0, 0, 0.9), (1, 2, 12, 0.5), (1.5, 3, 12, 0.45), (2, 1, 12, 0.55), (3, 3, 12, 0.45), (3.5, 2, 24, 0.3)]
+    soft_pad([c[1:] for c in PROG[0] + PROG[1]], FCL, ((1, 1.0), (2, 0.2)), 0.035, xf=3.0, wobble=0.15)
+    c = 0
+    while c * FCL < DUR - 1:
+        ch = PROG[(c // 4) % 2][c % 4]
+        for bar in range(2):
+            for beat, idx, octv, vel in PAT:
+                t0 = c * FCL + bar * BAR + beat * BEAT + rng.normal(0, 0.008)
+                if t0 > DUR - 2: continue
+                m = ch[idx] + octv if idx else ch[0]
+                v = vel * (0.85 + 0.3 * rng.random()) * (0.8 if bar else 1.0)
+                add(int(t0 * SR), felt(m, 2.4 if idx == 0 else 1.6, v) * 0.11, 0.5 + (m - 60) / 60)
+        c += 1
+
 # --- simple echo/reverb ---
-for d_s, g in (((0.41, 0.42), (0.67, 0.32), (1.03, 0.24), (1.51, 0.15)) if CALM else ((0.31, 0.32), (0.47, 0.22), (0.73, 0.14))):
+ECHO = ((0.41, 0.42), (0.67, 0.32), (1.03, 0.24), (1.51, 0.15)) if CALM else ((0.31, 0.32), (0.47, 0.22), (0.73, 0.14))
+if MOOD == "felt":
+    ECHO = ((0.23, 0.30), (0.53, 0.22), (0.89, 0.15), (1.37, 0.09))
+for d_s, g in ECHO:
     d = int(d_s * SR)
     L[d:] += g * R[:-d]; R[d:] += g * L[:-d]
 
@@ -147,7 +203,10 @@ if boom_t is not None:
     L[r1:n1] += boom + crack; R[r1:n1] += boom + crack
 
 music = np.stack([L, R], 1)
-if ORGAN or MOOD in EXTRA:   # swell toward the key moment, settle, then build to the close
+if MOOD == "felt":   # slow breathing over minutes so long videos do not sit at one level, and a lift at the close
+    arc = (0.85 + 0.15 * np.sin(2 * np.pi * t / 75.0)) * np.interp(t, [0, 20, max(21, DUR - 25), DUR], [0.8, 1.0, 1.0, 1.15])
+    music *= arc[:, None]
+elif ORGAN or MOOD in EXTRA:   # swell toward the key moment, settle, then build to the close
     bt = boom_t if boom_t is not None else DUR * 0.2
     arc = np.interp(t, [0, bt, bt + 6, DUR - 3, DUR], [0.55, 1.0, 0.6, 1.0, 1.0])
     music *= arc[:, None]
@@ -162,6 +221,15 @@ for j, f in enumerate(sorted(glob.glob(f"{ndir}/line_*.wav"))):
     s = resample_poly(s, SR, sr) if sr != SR else s
     n0 = int(kn["starts"][j] * SR); n1 = min(N, n0 + len(s))
     voice[n0:n1] += s[: n1 - n0]
+    loud = np.where(np.abs(s) > 0.01)[0]
+    if len(loud) == 0:
+        continue                                        # a line that is only a stop: no ducking at all
+    if len(s) - loud[-1] > 2 * SR:                      # a long stop at the end = a music-only pause:
+        v1 = min(N, n0 + loud[-1] + 6000)               # duck only the spoken part, then let the music rise
+        duck[max(0, n0 - 4000): v1] = 0.55              # back over about 1.5 s
+        r1 = min(N, v1 + int(1.5 * SR))
+        duck[v1:r1] = np.minimum(duck[v1:r1], 0.55 + 0.45 * np.sin(np.linspace(0, np.pi / 2, r1 - v1)) ** 2)
+        continue
     duck[max(0, n0 - 4000): n1 + 6000] = 0.55
 sm = int(0.15 * SR); duck = np.convolve(duck, np.ones(sm) / sm, "same")
 voice *= 0.89 / np.max(np.abs(voice))

@@ -133,6 +133,12 @@ not draw a running transcript on screen. The large captions at the top are the o
 - Voice `am_fenrir` at base speed 0.92 (Reza's choice since 2026-12-01; he does not want `am_michael`): always pass
   `--voice am_fenrir --speed 0.92` to the build (the tool now defaults to these too). Write for this
   voice in calm, whole sentences with few stops. Music mood `organ` (original synthesized music, the default).
+- **Long videos** (Reza, 2026-12-13): music mood `felt` (felt-piano arpeggios, pass `--mood felt`). After the last
+  line of each chapter, a music-only pause of about 6 s: end that narration line with `[6]` (the music rises back up
+  during it), fade the caption, let the picture linger, then show a chapter card with a small moving motif for the next
+  chapter (see `CHAPTER_AFTER` and `interlude()` in `shorts/atoms_to_us.py`). Inspired by how long science
+  documentaries such as Cosmos: A Spacetime Odyssey let an image sit with the music between segments; borrow the
+  pacing only, never their music, footage or characters. Put the chapter times in the description as YouTube chapters.
 - Never imitate a real person's voice and never use existing music, film scores, characters or footage.
 
 ## 5. Build and check

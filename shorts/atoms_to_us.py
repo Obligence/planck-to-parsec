@@ -109,6 +109,24 @@ CAPTIONS = [  # start, end, kicker, text (picture time = narration time: each sp
     (509.150, 520.130, 'THE WHOLE STORY', 'You: *one of its newest results*'),
     (520.130, 524.930, '@question', '*What was the hardest step from chemistry to us?*'),
 ]
+
+# ---------- music-only interludes between chapters (Reza, 2026-12-13) ----------
+# After the last line of each chapter the narration stops (the line ends in "[6]" in the narration file), the caption
+# fades, the picture lingers while the music rises, then a chapter card for what comes next appears. The idea comes
+# from long science documentaries such as Cosmos: A Spacetime Odyssey, which let a strong image sit with the music
+# before moving on. The timings above are the spoken timeline; each pause pushes everything after it later.
+PAUSE = 6.0
+CHAPTER_AFTER = {3: ("CHAPTER 1", "The code"), 11: ("CHAPTER 2", "Mistakes in the code"),
+                 20: ("CHAPTER 3", "From a letter to a body"), 32: ("CHAPTER 4", "Natural selection"),
+                 45: ("CHAPTER 5", "Four billion years in one day"), 58: ("CHAPTER 6", "The first step"),
+                 64: ("FINALE", "The whole story")}
+_shift, _caps, PAUSES = 0.0, [], []
+for _i, (_s, _e, _k, _x) in enumerate(CAPTIONS):
+    _s, _e = _s + _shift, _e + _shift
+    if _i in CHAPTER_AFTER:
+        PAUSES.append((_e, _e + PAUSE, _i)); _e += PAUSE; _shift += PAUSE
+    _caps.append((round(_s, 3), round(_e, 3), _k, _x))
+CAPTIONS = _caps; DUR = round(DUR + _shift, 3)
 LT = [c[0] for c in CAPTIONS] + [DUR]
 
 # ---------- small helpers ----------
@@ -1303,16 +1321,74 @@ SCENES = [(0, 1, s_open), (2, 2, s_chain), (3, 3, s_map), (4, 4, s_where), (5, 7
           (55, 55, s_loop), (56, 58, s_tree), (59, 64, s_rna), (65, 69, s_end)]
 
 
+def pause_at(T):
+    """(index of the chapter's last line, progress 0..1) while T is inside an interlude, else None."""
+    for p0, p1, i in PAUSES:
+        if p0 <= T < p1:
+            return i, (T - p0) / (p1 - p0)
+    return None
+
+
+def interlude(d, texts, T, i, u):
+    """Chapter card plus a small moving motif for the chapter that follows line i."""
+    ca = ss((u - 0.38) / 0.15) * (1 - ss((u - 0.90) / 0.10))
+    if ca <= 0.004:
+        return
+    kick, title = CHAPTER_AFTER[i]
+    texts.append((label_sprite(kick, INT, 30, CYAN, spacing=6), 960, 330, ca))
+    lab(texts, title, 960, 415, ca, WHITE, 76)
+    w = 300 * ss((u - 0.45) / 0.3)
+    if w > 1:
+        line(d, [(960 - w, 488), (960 + w, 488)], rgba(GOLD, 0.9 * ca), 3)
+    m = ca * 0.9; y = 720
+    if i == 3:      # the code: a slowly turning double helix
+        draw_helix(d, 960, y, 1000, 0.0, 70, 1.6 * T, m)
+    elif i == 11:   # mistakes: a row of letters, one of them changes
+        seq = "ATGCGTACGA"
+        for k, ch in enumerate(seq):
+            bad = k == 6 and u > 0.6
+            tile(d, texts, 960 + (k - 4.5) * 96, y, "T" if bad else ch, m, 52, RED if bad else None, glow=ss((u - 0.6) / 0.1) if bad else 0)
+    elif i == 20:   # from a letter to a body: three letters -> one building block -> a cell
+        for k, ch in enumerate("GCA"):
+            tile(d, texts, 700 + 90 * k, y, ch, m, 52)
+        arrow(d, 920, y, 1060, y, m * ss((u - 0.55) / 0.12), GREY, 3)
+        cell(d, 1200, y, 90 + 6 * math.sin(2 * T), m * ss((u - 0.62) / 0.12))
+    elif i == 32:   # natural selection: a row of flasks, one turns gold
+        for k in range(7):
+            flask(d, 960 + (k - 3) * 150, y + 120, 220, m, level=0.6 + 0.04 * math.sin(T + k), cloudy=ss((u - 0.6) / 0.2) if k == 4 else 0.0)
+    elif i == 45:   # one day: a clock face whose hand sweeps the whole day
+        circ(d, 960, y, 160, fill=rgba((12, 20, 45), 0.9 * m), outline=rgba(WHITE, 0.6 * m), width=3)
+        for hh in range(24):
+            an = 2 * math.pi * hh / 24 - math.pi / 2; r0 = 150; r1 = 130 if hh % 6 == 0 else 140
+            line(d, [(960 + r0 * math.cos(an), y + r0 * math.sin(an)), (960 + r1 * math.cos(an), y + r1 * math.sin(an))], rgba(WHITE, 0.7 * m), 2)
+        an = 2 * math.pi * ss((u - 0.4) / 0.55) - math.pi / 2
+        line(d, [(960, y), (960 + 125 * math.cos(an), y + 125 * math.sin(an))], rgba(GOLD, m), 6)
+        circ(d, 960, y, 10, fill=rgba(GOLD, m))
+    elif i == 58:   # the first step: a single RNA strand drifting
+        rna_strand(d, texts, 600, y, "AUGGCUAGCU", m, step=80, wave=26, phase=1.5 * T, sz=46)
+    else:           # the whole story: atoms circling, a person beside them
+        for j in range(6):
+            circ(d, 820 + 70 * math.cos(j + 0.8 * T), y + 70 * math.sin(1.3 * j + 0.8 * T), 16, fill=rgba(POP_COLS[j % 4], m))
+        arrow(d, 930, y, 1040, y, m, GREY, 3)
+        person(d, 1130, y + 110, 230, m)
+
+
 def frame(T):
     img = BG.copy()
     d = Canvas(img)
     texts = []
+    pz = pause_at(T)
+    # the stars drift slowly sideways during each interlude, as if we were travelling between chapters
+    drift = sum(140 * ss(clamp((T - p0) / (p1 - p0))) for p0, p1, _ in PAUSES)
     for x, y, r, b, ph in STARS:
-        circ(d, x, y, r, fill=rgba(WHITE, b * (0.75 + 0.25 * math.sin(1.7 * T + ph))))
+        circ(d, (x - drift) % W, y, r, fill=rgba(WHITE, b * (0.75 + 0.25 * math.sin(1.7 * T + ph))))
+    dim = 1 - ss((pz[1] - 0.30) / 0.22) if pz else 1.0
     for i0, i1, fn in SCENES:
-        a = win(T, LT[i0] if i0 > 0 else -1.0, LT[i1 + 1] if i1 < 69 else DUR + 5, 0.4, 0.4)
+        a = win(T, LT[i0] if i0 > 0 else -1.0, LT[i1 + 1] if i1 < 69 else DUR + 5, 0.4, 0.4) * dim
         if a > 0.004:
             fn(d, texts, T, a)
+    if pz:
+        interlude(d, texts, T, *pz)
     d.flush()
     glow = img.reduce(4 * S).filter(ImageFilter.GaussianBlur(4)).point(lambda v: int(v * 0.4))
     out = ImageChops.add(img, glow.resize((W * S, H * S), Image.BILINEAR))
@@ -1321,6 +1397,8 @@ def frame(T):
             put(out, sp, x, y, al)
     for t0, t1, kick, txt in CAPTIONS:
         al = win(T, t0 if t0 > 0 else -1.0, t1 if t1 < DUR else DUR + 5, 0.3, 0.25)
+        if pz and t0 <= T < t1:   # the caption leaves at the start of an interlude
+            al *= 1 - ss((T - [p0 for p0, p1, i in PAUSES if i == pz[0]][0]) / 0.6)
         if al <= 0:
             continue
         big = kick == "@question"
