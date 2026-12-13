@@ -128,6 +128,7 @@ for _i, (_s, _e, _k, _x) in enumerate(CAPTIONS):
     _caps.append((round(_s, 3), round(_e, 3), _k, _x))
 CAPTIONS = _caps; DUR = round(DUR + _shift, 3)
 LT = [c[0] for c in CAPTIONS] + [DUR]
+COVER_VIEW = (960, 640, 1.35)   # the tree of life with 'you' at its tip, for the 16:9 cover
 
 # ---------- small helpers ----------
 def clamp(x, a=0.0, b=1.0):
