@@ -1,0 +1,8 @@
+[{"say": "Right now, particles from space are passing through your DNA."},
+ {"say": "Cosmic rays slam into the air, and a shower of particles rains down on us."},
+ {"say": "Now and then, one cuts through a cell, and snaps both strands of its DNA."},
+ {"say": "But at ground level, that happens to each cell only about once in a lifetime."},
+ {"say": "Your own cells damage their DNA tens of thousands of times a day, and fix almost all of it."},
+ {"say": "Deep space is different. On the way to Mars, each day brings about five years of Earth's cosmic dose.", "show": "Deep space is different. On the way to Mars, each day brings about 5 years of Earth's cosmic dose."},
+ {"say": "On Earth, a thick blanket of air shields you. In deep space, only the walls of your ship do. [0.8]"},
+ {"say": "Would you risk the radiation to go to Mars?"}]
