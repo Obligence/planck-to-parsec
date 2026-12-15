@@ -1,0 +1,68 @@
+1
+00:00:00,350 --> 00:00:03,044
+Maxwell never wrote down his four famous
+
+2
+00:00:03,044 --> 00:00:04,930
+equations. Someone else did.
+
+3
+00:00:05,830 --> 00:00:08,804
+In 1865, Maxwell's theory took 20
+
+4
+00:00:08,804 --> 00:00:12,138
+equations, in 20 unknowns. It worked,
+
+5
+00:00:12,138 --> 00:00:14,210
+but it was hard to use.
+
+6
+00:00:15,110 --> 00:00:17,490
+Oliver Heaviside had left school at
+
+7
+00:00:17,490 --> 00:00:19,938
+16. He taught himself, while working
+
+8
+00:00:19,938 --> 00:00:21,570
+as a telegraph operator.
+
+9
+00:00:22,470 --> 00:00:25,491
+In the 1880s, he rewrote it all with vectors:
+
+10
+00:00:25,491 --> 00:00:27,840
+arrows with a size and a direction.
+
+11
+00:00:28,740 --> 00:00:30,572
+And 20 equations shrank to
+
+12
+00:00:30,572 --> 00:00:31,910
+just 4 short lines.
+
+13
+00:00:34,690 --> 00:00:36,472
+We still call them Maxwell's
+
+14
+00:00:36,472 --> 00:00:38,318
+equations. But every textbook
+
+15
+00:00:38,318 --> 00:00:40,100
+writes them Heaviside's way.
+
+16
+00:00:41,800 --> 00:00:43,274
+Which scientist do you think
+
+17
+00:00:43,274 --> 00:00:44,380
+deserves more credit?
+
