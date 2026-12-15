@@ -20,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 import aggdraw
 
-W, H, DUR = 1080, 1920, 51.0            # layout units; output is W*S x H*S
+W, H, DUR = 1080, 1920, 49.0            # layout units; output is W*S x H*S
 S = int(os.environ.get("PS_SCALE", "2"))   # 2 = 4K, 1 = 1080p
 FPS = int(os.environ.get("PS_FPS", "60"))
 POP = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
@@ -36,14 +36,14 @@ WHITE, CYAN, GOLD = (255, 255, 255), (110, 225, 255), (255, 196, 92)
 GREY = (170, 180, 205)
 
 CAPTIONS = [  # start, end, kicker, text (*...* = highlighted, | = line break)
-    (0.0, 5.0, None, "He rewrote physics. | *Few know his name.*"),
-    (5.0, 12.0, "OLIVER HEAVISIDE, 1850", "Born poor. Partly deaf. | Left school at *16.*"),
-    (12.0, 18.0, "TELEGRAPH OPERATOR", "Then he quit | to *teach himself*"),
-    (18.0, 26.0, "1884–1885", "Maxwell's *20* equations | became *4*"),
-    (26.0, 33.0, "1887", "*Clear signals* | down long cables"),
-    (33.0, 39.0, "1902", "A *layer in the sky* | that bounces radio"),
-    (39.0, 46.0, "DIED 1925, NEARLY FORGOTTEN", "Every radio and phone | *still relies on him*"),
-    (46.0, 51.0, "@question", "*Which forgotten scientist should we cover next?*"),
+    (0.0, 5.0, None, "*Maxwell's equations?* | Their form isn't Maxwell's"),
+    (5.0, 10.0, "MAXWELL, 1865", "A sprawling set of | *20* equations"),
+    (10.0, 16.0, "OLIVER HEAVISIDE", "Telegraph operator. | Left school at *16.*"),
+    (16.0, 24.0, "1880s", "Boiled down to | *4 vector equations*"),
+    (24.0, 31.0, "1887", "*Clear signals* | down long cables"),
+    (31.0, 37.0, "1902", "A *layer in the sky* | that reflects radio"),
+    (37.0, 44.0, "DIED 1925", "Poor, reclusive, and | *his name missing from most of it*"),
+    (44.0, 49.0, "@question", "*Which forgotten scientist should we cover next?*"),
 ]
 
 # ---------- small helpers ----------
@@ -340,7 +340,8 @@ def tile(d, texts, k, cx, cy, a, sc=1.0, num=True):
 
 
 # ---------- scenes ----------
-T_LIFE, T_TEL, T_MAX, T_CAB, T_SKY, T_LEG, T_Q = 5.0, 12.0, 18.0, 26.0, 33.0, 39.0, 46.0
+T_TW, T_TEL, T_MAX, T_CAB, T_SKY, T_LEG, T_Q = 5.0, 10.0, 16.0, 24.0, 31.0, 37.0, 44.0
+T_LIFE = T_TW
 
 
 def scene_hook(img, d, T, texts):
@@ -383,6 +384,19 @@ def scene_life(img, d, T, texts):
     poly(d, [(840, 870), (940, 870), (940, 990), (840, 990)], fill=rgba((40, 70, 130), al), outline=rgba(GOLD, al), width=3)
     line(d, [(856, 870), (856, 990)], rgba(GOLD, al), 3)
     label_at(texts, "illustration", 150, 695, a, GREY, 26, INT)
+
+
+def scene_twenty(img, d, T, texts):
+    """5 - 10: Maxwell's theory: a sprawling set of 20 equations (tiles = illustration)."""
+    a = win(T, T_TW, T_TEL, 0.4, 0.5)
+    if a <= 0.004:
+        return
+    t = T - T_TW
+    for k, (x, y) in enumerate(TILES):
+        ak = a * ss((t - 0.15 - k * 0.10) / 0.25)
+        tile(d, texts, k, x, y + 3 * math.sin(2.1 * T + k), ak, sc=1.0 - 0.15 * (1 - ss((t - 0.15 - k * 0.10) / 0.25)))
+    label_at(texts, "illustration", 150, 695, a, GREY, 26, INT)
+    label_at(texts, "correct, but hard to use", 540, 1478, a * ss((t - 2.8) / 0.5), GOLD, 32)
 
 
 def pole(d, x, y, a):
@@ -430,7 +444,8 @@ def scene_telegraph(img, d, T, texts):
                 if 120 < xx2 < 960 - ln * 1.2:
                     poly(d, [(xx2, ty - 6), (xx2 + ln * 1.2, ty - 6), (xx2 + ln * 1.2, ty + 6), (xx2, ty + 6)], fill=rgba((30, 30, 40), a))
     label_at(texts, "telegraph operator, from 1868", 540, 1290, a * ss((t - 0.4) / 0.5), WHITE, 32)
-    label_at(texts, "1874: quits, studies alone at home", 540, 1350, a * ss((t - 2.2) / 0.5), GOLD, 32)
+    label_at(texts, "left school at 16 · self-taught", 540, 1405, a * ss((t - 2.6) / 0.5), CYAN, 30)
+    label_at(texts, "1874: quits to study on his own", 540, 1348, a * ss((t - 1.6) / 0.5), GOLD, 32)
     label_at(texts, "illustration", 150, 695, a, GREY, 26, INT)
 
 
@@ -440,25 +455,25 @@ def scene_maxwell(img, d, T, texts):
     if a <= 0.004:
         return
     t = T - T_MAX
-    pull = ss((t - 2.6) / 1.5)
+    pull = ss((t - 0.8) / 1.5)
     for k, (x, y) in enumerate(TILES):
-        appear = ss((t - 0.1 - k * 0.06) / 0.25)
+        appear = 1.0
         ang = 2 * math.pi * k / 20 + 2.5 * pull
         tx, ty = 540 + 60 * math.cos(ang) * (1 - pull), 1060 + 60 * math.sin(ang) * (1 - pull)
         px, py = lerp(x, tx, pull), lerp(y, ty, pull)
-        tile(d, texts, k, px, py + 3 * math.sin(2.1 * T + k), a * appear * (1 - ss((t - 3.9) / 0.4)),
+        tile(d, texts, k, px, py + 3 * math.sin(2.1 * T + k), a * appear * (1 - ss((t - 2.1) / 0.4)),
              sc=lerp(1.0, 0.35, pull) - 0.15 * (1 - appear), num=pull < 0.3)
-    label_at(texts, "Maxwell, 1865: 20 equations (illustration)", 540, 1478, a * (1 - ss((t - 2.4) / 0.3)) * ss((t - 0.8) / 0.4), GREY, 26, INT)
-    flash = math.exp(-((t - 4.3) / 0.25) ** 2)
+    flash = math.exp(-((t - 2.5) / 0.25) ** 2)
     if flash > 0.01:
         for r_, al in ((220, 0.10), (140, 0.18), (70, 0.35)):
             circ(d, 540, 1060, r_ * (0.6 + flash), fill=rgba(GOLD, al * flash * a))
-    ar = a * ss((t - 4.1) / 0.4)
+    ar = a * ss((t - 2.3) / 0.4)
     if ar > 0.004:
         eq_glow(d, 540, 1060, ar)
-        eq_block(texts, 540, 1060, ar, reveal=(t - 4.1) / 0.3)
+        eq_block(texts, 540, 1060, ar, reveal=(t - 2.3) / 0.3)
         label_at(texts, "20 → 4", 540, 760, ar, GOLD, 46, SYM)
-        label_at(texts, "Heaviside's form, in today's symbols", 540, 1370, a * ss((t - 4.8) / 0.5), GREY, 26, INT)
+        label_at(texts, "Heaviside's form, in today's symbols", 540, 1370, a * ss((t - 3.0) / 0.5), GREY, 26, INT)
+        label_at(texts, "+ he helped develop vector calculus", 540, 1450, a * ss((t - 4.6) / 0.5), CYAN, 30)
 
 
 def pulse_shape(x, centre, width):
@@ -499,7 +514,7 @@ def scene_cable(img, d, T, texts):
         line(d, list(zip(xs, ys)), rgba(GOLD if fixed else CYAN, ak), 3.5)
         label_at(texts, "with his fix: signals stay sharp" if fixed else "long cable: signals smear",
                  540, yb + 52, ak, GOLD if fixed else CYAN, 30)
-    label_at(texts, "he never patented it · Pupin did, 1904", 540, 1450, a * ss((t - 3.4) / 0.5), WHITE, 30)
+    label_at(texts, "he coined: impedance, inductance", 540, 1450, a * ss((t - 3.6) / 0.5), WHITE, 30)
     label_at(texts, "illustration", 150, 695, a, GREY, 26, INT)
 
 
@@ -557,7 +572,7 @@ def scene_legacy(img, d, T, texts):
         circ(d, 200, y, 12, fill=rgba(GOLD, al))
         texts.append((label_sprite(txt, POP, 32, WHITE), 565, y, al))
     label_at(texts, "his legacy", 540, 705, a, GREY, 26, INT)
-    label_at(texts, "Torquay, 1925: alone, on a small pension", 540, 1455, a * ss((t - 2.8) / 0.5), GOLD, 28)
+    label_at(texts, "Torquay, 1925: poor and reclusive", 540, 1455, a * ss((t - 2.8) / 0.5), GOLD, 28)
 
 
 def scene_q(img, d, T, texts):
@@ -575,7 +590,7 @@ def scene_q(img, d, T, texts):
         line(d, [(x - 70, y + 105), (x + 70, y + 105)], rgba(WHITE, 0.5 * al), 3)
 
 
-SCENES = (scene_hook, scene_life, scene_telegraph, scene_maxwell, scene_cable, scene_sky, scene_legacy, scene_q)
+SCENES = (scene_hook, scene_twenty, scene_telegraph, scene_maxwell, scene_cable, scene_sky, scene_legacy, scene_q)
 
 
 # ---------- frame ----------

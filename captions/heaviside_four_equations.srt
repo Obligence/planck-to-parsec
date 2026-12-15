@@ -1,84 +1,84 @@
 1
-00:00:00,350 --> 00:00:02,532
-He rewrote the laws of light. Yet
+00:00:00,350 --> 00:00:03,149
+Maxwell's equations? Their famous form is
 
 2
-00:00:02,532 --> 00:00:04,450
-almost nobody knows his name.
+00:00:03,149 --> 00:00:05,060
+largely someone else's work.
 
 3
-00:00:05,350 --> 00:00:08,657
-Oliver Heaviside was born poor, in London,
+00:00:05,960 --> 00:00:08,059
+Maxwell's original theory was a
 
 4
-00:00:08,657 --> 00:00:11,649
-in 1850. Scarlet fever left him partly
+00:00:08,059 --> 00:00:10,090
+sprawling set of 20 equations.
 
 5
-00:00:11,649 --> 00:00:14,090
-deaf, and he left school at 16.
+00:00:10,990 --> 00:00:13,263
+Oliver Heaviside was a self-taught
 
 6
-00:00:14,990 --> 00:00:17,786
-He became a telegraph operator. Then, at
+00:00:13,263 --> 00:00:15,537
+former telegraph operator, who had
 
 7
-00:00:17,786 --> 00:00:20,512
-24, he quit, and taught himself physics
+00:00:15,537 --> 00:00:16,740
+left school at 16.
 
 8
-00:00:20,512 --> 00:00:21,980
-in his parents' home.
+00:00:17,640 --> 00:00:20,239
+In the 1880s, he boiled it down to the
 
 9
-00:00:22,880 --> 00:00:25,457
-He took Maxwell's 20 equations, rewrote
+00:00:20,239 --> 00:00:22,496
+compact vector form every physics
 
 10
-00:00:25,457 --> 00:00:28,034
-them with vectors, and turned them into
+00:00:22,496 --> 00:00:24,958
+student learns today. He also helped
 
 11
-00:00:28,034 --> 00:00:29,290
-the 4 we still use.
+00:00:24,958 --> 00:00:26,600
+develop vector calculus.
 
 12
-00:00:30,190 --> 00:00:32,488
-He showed how to send clear signals
+00:00:27,500 --> 00:00:30,347
+He worked out how to send signals down long
 
 13
-00:00:32,488 --> 00:00:34,785
-down long cables. He never patented
+00:00:30,347 --> 00:00:33,194
+cables without distortion, and coined words
 
 14
-00:00:34,785 --> 00:00:35,770
-it. Others did.
+00:00:33,194 --> 00:00:35,180
+like impedance and inductance.
 
 15
-00:00:36,670 --> 00:00:39,713
-He even predicted a layer high in the sky that
+00:00:36,080 --> 00:00:37,956
+And he predicted a conducting
 
 16
-00:00:39,713 --> 00:00:42,160
-bounces radio waves around the Earth.
+00:00:37,956 --> 00:00:40,221
+layer, high in the atmosphere, that
 
 17
-00:00:43,060 --> 00:00:45,472
-He spent his last years alone, on a
+00:00:40,221 --> 00:00:41,580
+reflects radio waves.
 
 18
-00:00:45,472 --> 00:00:48,228
-small pension. But every radio and phone
+00:00:42,480 --> 00:00:44,916
+He died poor and reclusive, and his name
 
 19
-00:00:48,228 --> 00:00:50,020
-still relies on his ideas.
+00:00:44,916 --> 00:00:46,560
+is missing from most of it.
 
 20
-00:00:51,720 --> 00:00:53,062
+00:00:48,430 --> 00:00:49,772
 Which forgotten scientist
 
 21
-00:00:53,062 --> 00:00:54,190
+00:00:49,772 --> 00:00:50,900
 should we cover next?
 
