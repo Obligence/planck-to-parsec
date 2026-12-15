@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Maxwell wrote 20 equations. A school dropout made them 4. (Oliver Heaviside)
-Maxwell's theory of the electromagnetic field (A Dynamical Theory of the Electromagnetic Field, 1865) used 20 equations
-in 20 variables (MacTutor, St Andrews). Oliver Heaviside (1850-1925) left school at 16, worked as a telegraph operator
-from 1868 (Anglo-Danish cable, then Newcastle) and taught himself; in 1884-85 he rewrote the theory in vector form, in
-terms of E and H, as the compact set of four equations that "by the late 1890s had become standard": "Maxwell's
-equations in their most familiar vector form come from Heaviside" (Physics Today, "Oliver Heaviside: A first-rate
-oddity", 2012; MacTutor: "replaced 20 equations in 20 variables with four equations in two variables").
-The four lines shown are today's SI notation (with B and epsilon_0), labelled as such. Tiles standing for the 20
-equations are illustrations, not Maxwell's actual equations. No likeness of any real person is shown.
+"""Oliver Heaviside: he rewrote the laws of light, yet almost nobody knows his name.
+Life: born 18 May 1850 in Camden Town, London, in poverty; scarlet fever as a child left him partly deaf; left school at
+16; telegraph operator from 1868 (Anglo-Danish cable, then Newcastle, Great Northern Telegraph Company); quit in 1874,
+aged 24, and moved back into his parents' London home to study Maxwell full-time (APS News, Feb 2010; Physics Today
+2012; IET Archives; MacTutor). Work: in 1884-85 he rewrote Maxwell's 20 equations in 20 variables as four vector
+equations in two variables, the familiar form of "Maxwell's equations" (MacTutor; Physics Today; Wikipedia, History of
+Maxwell's equations); 3 June 1887, The Electrician: the conditions to send a signal without distortion, and inductive
+loading of lines; he never patented it, and Pupin received the US patent in 1904 (MacTutor; APS); predicted a
+conducting layer in the upper atmosphere in 1902, found in 1923, the Kennelly-Heaviside layer (MacTutor; APS);
+coined "impedance" and "inductance" (Wikipedia); the Heaviside step function is named after him (APS). Later life:
+a civil-list pension of 120 pounds a year became his main income; nearly destitute by about 1904, a recluse in
+Torquay, where he died on 3 February 1925 (Physics Today; APS; IET).
+The four lines are shown in today's SI notation, labelled as such. Tiles standing for the 20 equations, the telegraph,
+cable, timeline and sky scenes are illustrations. No likeness of any real person is shown.
 Standard output: 2160x3840 (4K vertical), 60 fps. Set PS_SCALE=1 PS_FPS=30 for a fast 1080p draft.
 """
 import sys, math, subprocess, os
@@ -15,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 import aggdraw
 
-W, H, DUR = 1080, 1920, 42.0            # layout units; output is W*S x H*S
+W, H, DUR = 1080, 1920, 51.0            # layout units; output is W*S x H*S
 S = int(os.environ.get("PS_SCALE", "2"))   # 2 = 4K, 1 = 1080p
 FPS = int(os.environ.get("PS_FPS", "60"))
 POP = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
@@ -31,13 +36,14 @@ WHITE, CYAN, GOLD = (255, 255, 255), (110, 225, 255), (255, 196, 92)
 GREY = (170, 180, 205)
 
 CAPTIONS = [  # start, end, kicker, text (*...* = highlighted, | = line break)
-    (0.0, 5.0, None, "Maxwell never wrote | *his famous four equations*"),
-    (5.0, 11.0, "MAXWELL, 1865", "*20* equations | in *20* unknowns"),
-    (11.0, 17.0, "OLIVER HEAVISIDE", "Left school at *16.* | Taught himself."),
-    (17.0, 23.0, "1884–1885", "He rewrote it all | with *vectors*"),
-    (23.0, 30.0, "THE RESULT", "*20* equations | became *4*"),
-    (30.0, 37.0, "WE STILL CALL THEM MAXWELL'S", "But every textbook | writes them *Heaviside's way*"),
-    (37.0, 42.0, "@question", "*Which scientist do you think deserves more credit?*"),
+    (0.0, 5.0, None, "He rewrote physics. | *Few know his name.*"),
+    (5.0, 12.0, "OLIVER HEAVISIDE, 1850", "Born poor. Partly deaf. | Left school at *16.*"),
+    (12.0, 18.0, "TELEGRAPH OPERATOR", "Then he quit | to *teach himself*"),
+    (18.0, 26.0, "1884–1885", "Maxwell's *20* equations | became *4*"),
+    (26.0, 33.0, "1887", "*Clear signals* | down long cables"),
+    (33.0, 39.0, "1902", "A *layer in the sky* | that bounces radio"),
+    (39.0, 46.0, "DIED 1925, NEARLY FORGOTTEN", "Every radio and phone | *still relies on him*"),
+    (46.0, 51.0, "@question", "*Which forgotten scientist should we cover next?*"),
 ]
 
 # ---------- small helpers ----------
@@ -230,7 +236,6 @@ STARS = [(_rng.uniform(0, 1080), _rng.uniform(0, 1920), _rng.uniform(0.6, 1.6), 
 
 # ---------- shared pieces ----------
 EQS = ["∇·E = ρ/ε₀", "∇·B = 0", "∇×E = −∂B/∂t", "∇×B = μ₀J + μ₀ε₀ ∂E/∂t"]
-T_TWENTY, T_TEL, T_VEC, T_COL, T_PAY, T_Q = 5.0, 11.0, 17.0, 23.0, 30.0, 37.0
 
 
 def frame_bg(d, T):
@@ -335,31 +340,49 @@ def tile(d, texts, k, cx, cy, a, sc=1.0, num=True):
 
 
 # ---------- scenes ----------
+T_LIFE, T_TEL, T_MAX, T_CAB, T_SKY, T_LEG, T_Q = 5.0, 12.0, 18.0, 26.0, 33.0, 39.0, 46.0
+
+
 def scene_hook(img, d, T, texts):
     """0 - 5: the four famous equations, a light wave racing beneath them."""
-    a = win(T, -1.0, T_TWENTY + 0.2, 0.2, 0.5)
+    a = win(T, -1.0, T_LIFE + 0.2, 0.2, 0.5)
     if a <= 0.004:
         return
     drift = 10 * math.sin(0.9 * T)
     eq_glow(d, 540, 1000 + drift, a)
     eq_block(texts, 540, 1000 + drift, a)
     light_wave(d, a, T, y0=1380, amp=70)
-    label_at(texts, "light: electric and magnetic fields", 540, 1475, a * ss((T - 0.8) / 0.5), CYAN, 28)
-    label_at(texts, "today's form", 540, 735 + drift, a, GOLD, 30)
+    label_at(texts, "the laws of light, in four lines", 540, 1475, a * ss((T - 0.8) / 0.5), CYAN, 28)
 
 
-def scene_twenty(img, d, T, texts):
-    """5 - 11: Maxwell's theory: 20 equations in 20 unknowns (tiles = illustration)."""
-    a = win(T, T_TWENTY, T_TEL, 0.4, 0.5)
+def scene_life(img, d, T, texts):
+    """5 - 12: a timeline: born poor in London (1850), scarlet fever, leaves school at 16."""
+    a = win(T, T_LIFE, T_TEL, 0.4, 0.5)
     if a <= 0.004:
         return
-    t = T - T_TWENTY
-    for k, (x, y) in enumerate(TILES):
-        ak = a * ss((t - 0.15 - k * 0.12) / 0.25)
-        jy = 3 * math.sin(2.1 * T + k)
-        tile(d, texts, k, x, y + jy, ak, sc=1.0 - 0.15 * (1 - ss((t - 0.15 - k * 0.12) / 0.25)))
+    t = T - T_LIFE
+    y = 1120; x0, x1 = 150, 930
+    grow = ss((t - 0.1) / 4.6)
+    line(d, [(x0, y), (x0 + (x1 - x0) * grow, y)], rgba(CYAN, 0.8 * a), 4)
+    circ(d, x0 + (x1 - x0) * grow, y, 16, fill=rgba(GOLD, 0.25 * a)); circ(d, x0 + (x1 - x0) * grow, y, 8, fill=rgba(GOLD, a))
+    stops = ((190, 0.2, "1850", "born poor, London"), (540, 2.0, "scarlet fever", "left partly deaf"), (890, 3.9, "age 16", "leaves school"))
+    for x, t0, top, bot in stops:
+        al = a * ss((t - t0) / 0.4)
+        circ(d, x, y, 13, fill=rgba(WHITE, al))
+        label_at(texts, top, x, y - 60, al, GOLD, 38)
+        label_at(texts, bot, x, y + 56, al, WHITE, 30)
+    # sound fading (hearing)
+    al = a * ss((t - 2.0) / 0.4)
+    for k in range(4):
+        r = 40 + k * 34
+        pts = [(540 + r * math.cos(th), 910 + r * math.sin(th)) for th in np.linspace(-0.7, 0.7, 16)]
+        line(d, pts, rgba(CYAN, al * (0.9 - 0.22 * k) * (0.7 + 0.3 * math.sin(4 * T - k))), 4)
+    circ(d, 515, 910, 12, fill=rgba(CYAN, al))
+    # a closed book for school
+    al = a * ss((t - 3.9) / 0.4)
+    poly(d, [(840, 870), (940, 870), (940, 990), (840, 990)], fill=rgba((40, 70, 130), al), outline=rgba(GOLD, al), width=3)
+    line(d, [(856, 870), (856, 990)], rgba(GOLD, al), 3)
     label_at(texts, "illustration", 150, 695, a, GREY, 26, INT)
-    label_at(texts, "correct, but very hard to use", 540, 1478, a * ss((t - 3.2) / 0.5), GOLD, 32)
 
 
 def pole(d, x, y, a):
@@ -373,8 +396,8 @@ MORSE = "-.. .- -. -- .- .-. -.-"
 
 
 def scene_telegraph(img, d, T, texts):
-    """11 - 17: a telegraph line: pulses of current racing along the wire."""
-    a = win(T, T_TEL - 0.3, T_VEC, 0.5, 0.5)
+    """12 - 18: a telegraph line: pulses of current racing along the wire."""
+    a = win(T, T_TEL - 0.3, T_MAX, 0.5, 0.5)
     if a <= 0.004:
         return
     t = T - T_TEL
@@ -383,7 +406,6 @@ def scene_telegraph(img, d, T, texts):
     for dx in (-48, 48):
         pts = [(x, yt + 10 + 70 * (1 - ((x - xa) / (xb - xa) * 2 - 1) ** 2)) for x in np.linspace(xa + dx, xb + dx, 50)]
         line(d, pts, rgba((190, 200, 215), 0.8 * a), 3)
-    # pulses (dots and dashes) travelling along the front wire
     unit = 26.0; pos = 0.0; marks = []
     for ch in MORSE:
         if ch == " ":
@@ -398,125 +420,163 @@ def scene_telegraph(img, d, T, texts):
             if xa + 48 < x < xb + 48:
                 y = yt + 10 + 70 * (1 - (((x - 48) - xa) / (xb - xa) * 2 - 1) ** 2)
                 circ(d, x, y, 9, fill=rgba(GOLD, 0.25 * a)); circ(d, x, y, 4.5, fill=rgba(GOLD, a))
-    # ticker tape below
-    ty = 1240
+    ty = 1180
     poly(d, [(110, ty - 34), (970, ty - 34), (970, ty + 34), (110, ty + 34)], fill=rgba((230, 222, 200), 0.92 * a))
-    tape_shift = (t * 120) % (pos + 200)
+    tape_shift = (t * 120) % (pos * 1.2 + 200)
     for p0, ln in marks:
-        x = 970 - tape_shift + p0 * 1.2
         for rep in (0, pos * 1.2 + 200):
-            xx = x + rep
-            if 120 < xx < 960 - ln * 1.2:
-                poly(d, [(xx, ty - 6), (xx + ln * 1.2, ty - 6), (xx + ln * 1.2, ty + 6), (xx, ty + 6)], fill=rgba((30, 30, 40), a))
-    label_at(texts, "telegraph operator, from 1868", 540, 1340, a * ss((t - 0.6) / 0.5), WHITE, 32)
-    label_at(texts, "self-taught, on his own time", 540, 1400, a * ss((t - 2.2) / 0.5), GOLD, 32)
+            xx = 970 - tape_shift + p0 * 1.2 + rep - (pos * 1.2 + 200)
+            for xx2 in (xx, xx + pos * 1.2 + 200):
+                if 120 < xx2 < 960 - ln * 1.2:
+                    poly(d, [(xx2, ty - 6), (xx2 + ln * 1.2, ty - 6), (xx2 + ln * 1.2, ty + 6), (xx2, ty + 6)], fill=rgba((30, 30, 40), a))
+    label_at(texts, "telegraph operator, from 1868", 540, 1290, a * ss((t - 0.4) / 0.5), WHITE, 32)
+    label_at(texts, "1874: quits, studies alone at home", 540, 1350, a * ss((t - 2.2) / 0.5), GOLD, 32)
     label_at(texts, "illustration", 150, 695, a, GREY, 26, INT)
 
 
-def scene_vectors(img, d, T, texts):
-    """17 - 23: vectors: arrows with a size and a direction (a magnetic field circling a current)."""
-    a = win(T, T_VEC - 0.3, T_COL + 0.2, 0.5, 0.5)
+def scene_maxwell(img, d, T, texts):
+    """18 - 26: Maxwell's 20 equations (tiles = illustration) rush together and become four lines."""
+    a = win(T, T_MAX, T_CAB + 0.2, 0.4, 0.5)
     if a <= 0.004:
         return
-    t = T - T_VEC
-    cx, cy = 540, 1080
-    g = ss((t - 0.3) / 1.4)
-    for i in range(-4, 5):
-        for j in range(-3, 4):
-            x, y = cx + i * 104, cy + j * 104
-            r = math.hypot(x - cx, y - cy)
-            if r < 40 or y < 730 or y > 1420:
-                continue
-            L = g * min(70, 5200 / r) * (0.85 + 0.15 * math.sin(3 * T - r / 60))
-            ux, uy = -(y - cy) / r, (x - cx) / r
-            arrow(d, x - ux * L / 2, y - uy * L / 2, x + ux * L / 2, y + uy * L / 2, CYAN, 0.75 * a, 3.5, 12)
-    circ(d, cx, cy, 26, fill=rgba(GOLD, 0.25 * a)); circ(d, cx, cy, 14, fill=rgba(GOLD, a))
-    circ(d, cx, cy, 5, fill=rgba((40, 30, 10), a))
-    label_at(texts, "current", cx, cy + 46, a * g, GOLD, 26)
-    # one highlighted vector
-    hx, hy = cx + 104, cy - 104
-    r = math.hypot(hx - cx, hy - cy); L = g * min(70, 5200 / r) * 1.6
-    ux, uy = -(hy - cy) / r, (hx - cx) / r
-    ah = a * ss((t - 1.8) / 0.5)
-    arrow(d, hx - ux * L / 2, hy - uy * L / 2, hx + ux * L / 2, hy + uy * L / 2, GOLD, ah, 6, 20)
-    label_at(texts, "one vector:", 540, 1430, ah, GOLD, 32)
-    label_at(texts, "a size and a direction", 540, 1476, ah, WHITE, 32)
-    label_at(texts, "magnetic field around a wire (illustration)", 540, 705, a, GREY, 26, INT)
-
-
-def scene_collapse(img, d, T, texts):
-    """23 - 30: the twenty tiles rush together and become four lines."""
-    a = win(T, T_COL, T_PAY + 0.3, 0.4, 0.6)
-    if a <= 0.004:
-        return
-    t = T - T_COL
-    pull = ss((t - 0.6) / 1.6)
+    t = T - T_MAX
+    pull = ss((t - 2.6) / 1.5)
     for k, (x, y) in enumerate(TILES):
+        appear = ss((t - 0.1 - k * 0.06) / 0.25)
         ang = 2 * math.pi * k / 20 + 2.5 * pull
         tx, ty = 540 + 60 * math.cos(ang) * (1 - pull), 1060 + 60 * math.sin(ang) * (1 - pull)
         px, py = lerp(x, tx, pull), lerp(y, ty, pull)
-        tile(d, texts, k, px, py, a * (1 - ss((t - 1.9) / 0.4)), sc=lerp(1.0, 0.35, pull), num=pull < 0.3)
-    flash = math.exp(-((t - 2.3) / 0.25) ** 2)
+        tile(d, texts, k, px, py + 3 * math.sin(2.1 * T + k), a * appear * (1 - ss((t - 3.9) / 0.4)),
+             sc=lerp(1.0, 0.35, pull) - 0.15 * (1 - appear), num=pull < 0.3)
+    label_at(texts, "Maxwell, 1865: 20 equations (illustration)", 540, 1478, a * (1 - ss((t - 2.4) / 0.3)) * ss((t - 0.8) / 0.4), GREY, 26, INT)
+    flash = math.exp(-((t - 4.3) / 0.25) ** 2)
     if flash > 0.01:
         for r_, al in ((220, 0.10), (140, 0.18), (70, 0.35)):
             circ(d, 540, 1060, r_ * (0.6 + flash), fill=rgba(GOLD, al * flash * a))
-    ar = a * ss((t - 2.1) / 0.4)
+    ar = a * ss((t - 4.1) / 0.4)
     if ar > 0.004:
         eq_glow(d, 540, 1060, ar)
-        eq_block(texts, 540, 1060, ar, reveal=(t - 2.1) / 0.3)
-    label_at(texts, "20 → 4", 540, 760, a * ss((t - 2.6) / 0.4), GOLD, 46, SYM)
-    label_at(texts, "shown in today's notation", 540, 1370, a * ss((t - 3.0) / 0.5), GREY, 26, INT)
+        eq_block(texts, 540, 1060, ar, reveal=(t - 4.1) / 0.3)
+        label_at(texts, "20 → 4", 540, 760, ar, GOLD, 46, SYM)
+        label_at(texts, "Heaviside's form, in today's symbols", 540, 1370, a * ss((t - 4.8) / 0.5), GREY, 26, INT)
 
 
-def antenna(d, x, y, a, T):
-    line(d, [(x, y), (x, y - 150)], rgba(WHITE, 0.85 * a), 5)
-    line(d, [(x - 40, y), (x + 40, y)], rgba(WHITE, 0.85 * a), 5)
-    for k in range(5):
-        r = ((T * 70 + k * 60) % 300) + 20
-        al = a * clamp(1 - r / 320)
-        for sg in (-1, 1):
-            pts = [(x + sg * r * math.cos(th), y - 150 - r * math.sin(th)) for th in np.linspace(-0.6, 0.6, 20)]
-            line(d, pts, rgba(CYAN, 0.8 * al), 3)
+def pulse_shape(x, centre, width):
+    return math.exp(-((x - centre) / width) ** 2)
 
 
-def scene_pay(img, d, T, texts):
-    """30 - 37: 'Maxwell's equations' -- in Heaviside's form, still powering every radio wave."""
-    a = win(T, T_PAY, T_Q + 0.2, 0.3, 0.5)
+def scene_cable(img, d, T, texts):
+    """26 - 33: a long cable smears signals; with Heaviside's fix (added inductance) they arrive clear."""
+    a = win(T, T_CAB - 0.2, T_SKY + 0.2, 0.5, 0.5)
     if a <= 0.004:
         return
-    t = T - T_PAY
-    eq_glow(d, 540, 1000, a)
-    eq_block(texts, 540, 1000, a)
-    label_at(texts, "“Maxwell's equations”", 540, 735, a, WHITE, 36)
-    ab = a * ss((t - 1.6) / 0.5)
-    line(d, [(160, 1245), (920, 1245)], rgba(GOLD, ab), 4)
-    label_at(texts, "Heaviside's four-line form, 1884–85", 540, 1290, ab, GOLD, 32)
-    label_at(texts, "(modern symbols)", 540, 1334, ab, GREY, 26, INT)
+    t = T - T_CAB
+    x0, x1 = 110, 970
+    for k, (yb, fixed) in enumerate(((990, False), (1290, True))):
+        ak = a * ss((t - 0.2 - 1.4 * k) / 0.5)
+        if ak <= 0.004:
+            continue
+        line(d, [(x0, yb), (x1, yb)], rgba((190, 200, 215), 0.9 * ak), 6)
+        if fixed:
+            for cx in np.linspace(x0 + 70, x1 - 70, 7):
+                for q in range(4):
+                    circ(d, cx - 18 + q * 12, yb, 11, outline=rgba(GOLD, 0.9 * ak), width=2.5)
+        xs = np.linspace(x0, x1, 220)
+        prog = ((t - 0.2 - 1.4 * k) * 260) % 1300
+        ys = []
+        for x in xs:
+            v = 0.0
+            for m in range(4):
+                c = x0 + prog - m * 90
+                if c < x0:
+                    continue
+                dist = (c - x0) / (x1 - x0)
+                wdt = 14 if fixed else 14 + 38 * dist
+                amp = 1.0 if fixed else 1.0 / (1 + 4.5 * dist)
+                v += amp * pulse_shape(x, c, wdt)
+            ys.append(yb - 26 - 90 * min(v, 1.4))
+        line(d, list(zip(xs, ys)), rgba(GOLD if fixed else CYAN, 0.3 * ak), 9)
+        line(d, list(zip(xs, ys)), rgba(GOLD if fixed else CYAN, ak), 3.5)
+        label_at(texts, "with his fix: signals stay sharp" if fixed else "long cable: signals smear",
+                 540, yb + 52, ak, GOLD if fixed else CYAN, 30)
+    label_at(texts, "he never patented it · Pupin did, 1904", 540, 1450, a * ss((t - 3.4) / 0.5), WHITE, 30)
+    label_at(texts, "illustration", 150, 695, a, GREY, 26, INT)
+
+
+def scene_sky(img, d, T, texts):
+    """33 - 39: radio waves bounce between the ground and a layer high in the sky."""
+    a = win(T, T_SKY - 0.2, T_LEG + 0.2, 0.5, 0.5)
+    if a <= 0.004:
+        return
+    t = T - T_SKY
+    cx, cy, R, Hl = 540, 2900, 1500, 300
+    ths = np.linspace(-0.42, 0.42, 120)
+    ground = [(cx + R * math.sin(th), cy - R * math.cos(th)) for th in ths]
+    poly(d, ground + [(1080, 1920), (0, 1920)], fill=rgba((20, 60, 70), a))
+    line(d, ground, rgba((110, 200, 160), a), 4)
+    layer = [(cx + (R + Hl) * math.sin(th), cy - (R + Hl) * math.cos(th)) for th in ths]
+    for w_, al in ((40, 0.10), (22, 0.18), (8, 0.6)):
+        line(d, layer, rgba((150, 120, 255), al * a * (0.85 + 0.15 * math.sin(2 * T))), w_)
+    # the bouncing radio path
+    pts = []
+    for i, th in enumerate(np.linspace(-0.33, 0.33, 7)):
+        r = R + (Hl - 6 if i % 2 else 0)
+        pts.append((cx + r * math.sin(th), cy - r * math.cos(th)))
+    prog = clamp((t - 0.6) / 3.2) * (len(pts) - 1)
+    n = int(prog)
+    for i in range(min(n, len(pts) - 1)):
+        line(d, [pts[i], pts[i + 1]], rgba(GOLD, 0.95 * a), 4)
+    if n < len(pts) - 1:
+        f = prog - n
+        p = (lerp(pts[n][0], pts[n + 1][0], f), lerp(pts[n][1], pts[n + 1][1], f))
+        line(d, [pts[n], p], rgba(GOLD, 0.95 * a), 4)
+        circ(d, p[0], p[1], 14, fill=rgba(GOLD, 0.35 * a)); circ(d, p[0], p[1], 6, fill=rgba(GOLD, a))
+    for (x, y), lab in ((pts[0], "transmitter"), (pts[-1], "far away")):
+        line(d, [(x, y), (x, y - 50)], rgba(WHITE, a), 4)
+        label_at(texts, lab, x, y + 42, a, WHITE, 26)
+    label_at(texts, "the Heaviside layer", 540, 1060, a * ss((t - 0.3) / 0.5), (200, 180, 255), 34)
+    label_at(texts, "predicted 1902 · found 1923", 540, 1006, a * ss((t - 1.0) / 0.5), GOLD, 30)
+    label_at(texts, "illustration · not to scale", 240, 700, a, GREY, 26, INT)
+
+
+LEGACY = ("Maxwell's equations in four lines", "clear signals down long cables", "the Heaviside layer",
+          "words: impedance, inductance", "the step function")
+
+
+def scene_legacy(img, d, T, texts):
+    """39 - 46: what he left us."""
+    a = win(T, T_LEG, T_Q + 0.2, 0.4, 0.5)
+    if a <= 0.004:
+        return
+    t = T - T_LEG
+    for i, txt in enumerate(LEGACY):
+        al = a * ss((t - 0.3 - 0.45 * i) / 0.35)
+        y = 790 + i * 130
+        poly(d, [(150, y - 46), (930, y - 46), (930, y + 46), (150, y + 46)], fill=rgba((14, 28, 70), 0.85 * al),
+             outline=rgba(CYAN, 0.6 * al), width=2)
+        circ(d, 200, y, 12, fill=rgba(GOLD, al))
+        texts.append((label_sprite(txt, POP, 32, WHITE), 565, y, al))
+    label_at(texts, "his legacy", 540, 705, a, GREY, 26, INT)
+    label_at(texts, "Torquay, 1925: alone, on a small pension", 540, 1455, a * ss((t - 2.8) / 0.5), GOLD, 28)
 
 
 def scene_q(img, d, T, texts):
-    """37 - end: a balance with two names: who deserves more credit?"""
+    """46 - end: blank name cards: who should be next?"""
     a = win(T, T_Q, DUR + 5, 0.6, 0.1)
     if a <= 0.004:
         return
     t = T - T_Q
-    cx, cy = 540, 1060
-    tilt = math.radians(6 * math.sin(1.3 * t))
-    poly(d, [(cx, cy), (cx - 70, cy + 330), (cx + 70, cy + 330)], fill=rgba((40, 70, 130), a), outline=rgba(CYAN, 0.8 * a), width=2)
-    L = 330
-    ex, ey = L * math.cos(tilt), L * math.sin(tilt)
-    line(d, [(cx - ex, cy - ey), (cx + ex, cy + ey)], rgba(GOLD, a), 9)
-    circ(d, cx, cy, 13, fill=rgba(GOLD, a))
-    for sg, name in ((-1, "Maxwell"), (1, "Heaviside")):
-        px, py = cx + sg * ex, cy + sg * ey
-        line(d, [(px, py), (px - 70, py + 170)], rgba(WHITE, 0.6 * a), 2)
-        line(d, [(px, py), (px + 70, py + 170)], rgba(WHITE, 0.6 * a), 2)
-        poly(d, [(px - 105, py + 170), (px + 105, py + 170), (px + 80, py + 196), (px - 80, py + 196)], fill=rgba((20, 40, 90), a),
-             outline=rgba(CYAN, 0.9 * a), width=2)
-        label_at(texts, name, px, py + 238, a, WHITE, 40)
+    for i, x in enumerate((250, 540, 830)):
+        y = 1100 + 18 * math.sin(1.6 * t + i * 1.3)
+        al = a * ss((t - 0.2 * i) / 0.4)
+        poly(d, [(x - 115, y - 150), (x + 115, y - 150), (x + 115, y + 150), (x - 115, y + 150)], fill=rgba((20, 40, 90), al),
+             outline=rgba(GOLD, 0.9 * al), width=3)
+        texts.append((label_sprite("?", POP, 120, GOLD), x, y - 10, al))
+        line(d, [(x - 70, y + 105), (x + 70, y + 105)], rgba(WHITE, 0.5 * al), 3)
 
 
-SCENES = (scene_hook, scene_twenty, scene_telegraph, scene_vectors, scene_collapse, scene_pay, scene_q)
+SCENES = (scene_hook, scene_life, scene_telegraph, scene_maxwell, scene_cable, scene_sky, scene_legacy, scene_q)
+
 
 # ---------- frame ----------
 def frame(T):

@@ -1,68 +1,84 @@
 1
-00:00:00,350 --> 00:00:03,044
-Maxwell never wrote down his four famous
+00:00:00,350 --> 00:00:02,532
+He rewrote the laws of light. Yet
 
 2
-00:00:03,044 --> 00:00:04,930
-equations. Someone else did.
+00:00:02,532 --> 00:00:04,450
+almost nobody knows his name.
 
 3
-00:00:05,830 --> 00:00:08,804
-In 1865, Maxwell's theory took 20
+00:00:05,350 --> 00:00:08,657
+Oliver Heaviside was born poor, in London,
 
 4
-00:00:08,804 --> 00:00:12,138
-equations, in 20 unknowns. It worked,
+00:00:08,657 --> 00:00:11,649
+in 1850. Scarlet fever left him partly
 
 5
-00:00:12,138 --> 00:00:14,210
-but it was hard to use.
+00:00:11,649 --> 00:00:14,090
+deaf, and he left school at 16.
 
 6
-00:00:15,110 --> 00:00:17,490
-Oliver Heaviside had left school at
+00:00:14,990 --> 00:00:17,786
+He became a telegraph operator. Then, at
 
 7
-00:00:17,490 --> 00:00:19,938
-16. He taught himself, while working
+00:00:17,786 --> 00:00:20,512
+24, he quit, and taught himself physics
 
 8
-00:00:19,938 --> 00:00:21,570
-as a telegraph operator.
+00:00:20,512 --> 00:00:21,980
+in his parents' home.
 
 9
-00:00:22,470 --> 00:00:25,491
-In the 1880s, he rewrote it all with vectors:
+00:00:22,880 --> 00:00:25,457
+He took Maxwell's 20 equations, rewrote
 
 10
-00:00:25,491 --> 00:00:27,840
-arrows with a size and a direction.
+00:00:25,457 --> 00:00:28,034
+them with vectors, and turned them into
 
 11
-00:00:28,740 --> 00:00:30,572
-And 20 equations shrank to
+00:00:28,034 --> 00:00:29,290
+the 4 we still use.
 
 12
-00:00:30,572 --> 00:00:31,910
-just 4 short lines.
+00:00:30,190 --> 00:00:32,488
+He showed how to send clear signals
 
 13
-00:00:34,690 --> 00:00:36,472
-We still call them Maxwell's
+00:00:32,488 --> 00:00:34,785
+down long cables. He never patented
 
 14
-00:00:36,472 --> 00:00:38,318
-equations. But every textbook
+00:00:34,785 --> 00:00:35,770
+it. Others did.
 
 15
-00:00:38,318 --> 00:00:40,100
-writes them Heaviside's way.
+00:00:36,670 --> 00:00:39,713
+He even predicted a layer high in the sky that
 
 16
-00:00:41,800 --> 00:00:43,274
-Which scientist do you think
+00:00:39,713 --> 00:00:42,160
+bounces radio waves around the Earth.
 
 17
-00:00:43,274 --> 00:00:44,380
-deserves more credit?
+00:00:43,060 --> 00:00:45,472
+He spent his last years alone, on a
+
+18
+00:00:45,472 --> 00:00:48,228
+small pension. But every radio and phone
+
+19
+00:00:48,228 --> 00:00:50,020
+still relies on his ideas.
+
+20
+00:00:51,720 --> 00:00:53,062
+Which forgotten scientist
+
+21
+00:00:53,062 --> 00:00:54,190
+should we cover next?
 
