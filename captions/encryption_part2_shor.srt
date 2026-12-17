@@ -1,0 +1,75 @@
+1
+00:00:00,350 --> 00:00:02,945
+A big enough quantum computer could open
+
+2
+00:00:02,945 --> 00:00:04,780
+almost every padlock online.
+
+3
+00:00:05,680 --> 00:00:08,683
+In 1994, Peter Shor found a quantum way
+
+4
+00:00:08,683 --> 00:00:10,860
+to split those huge numbers.
+
+5
+00:00:11,760 --> 00:00:14,369
+Take 15. Keep doubling, keep the
+
+6
+00:00:14,369 --> 00:00:17,610
+remainder after dividing by 15. 2, 4, 8,
+
+7
+00:00:17,610 --> 00:00:18,400
+1, again.
+
+8
+00:00:19,300 --> 00:00:21,602
+The length of that rhythm unlocks the
+
+9
+00:00:21,602 --> 00:00:23,480
+primes. Here it gives 3 and 5.
+
+10
+00:00:24,380 --> 00:00:26,927
+For a real key, the rhythm is enormous.
+
+11
+00:00:26,927 --> 00:00:29,346
+Interference makes every wrong rhythm
+
+12
+00:00:29,346 --> 00:00:30,110
+cancel out.
+
+13
+00:00:31,010 --> 00:00:33,660
+Google estimates about 1 million qubits,
+
+14
+00:00:33,660 --> 00:00:36,310
+running for a week. Today's machines are
+
+15
+00:00:36,310 --> 00:00:37,150
+far smaller.
+
+16
+00:00:38,050 --> 00:00:40,059
+But secrets recorded today could be
+
+17
+00:00:40,059 --> 00:00:40,840
+opened later.
+
+18
+00:00:42,410 --> 00:00:44,490
+Tomorrow: locks for the quantum age.
+
+19
+00:00:45,390 --> 00:00:47,690
+Should we be worried about quantum computers?

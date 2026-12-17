@@ -1,0 +1,71 @@
+1
+00:00:00,350 --> 00:00:02,865
+Every secret you send online is guarded
+
+2
+00:00:02,865 --> 00:00:04,060
+by a math problem.
+
+3
+00:00:04,960 --> 00:00:07,360
+When you see the padlock, your phone and
+
+4
+00:00:07,360 --> 00:00:09,761
+the website agree on a secret key, while
+
+5
+00:00:09,761 --> 00:00:10,990
+anyone could listen.
+
+6
+00:00:11,890 --> 00:00:14,721
+The lock is math that is easy one way,
+
+7
+00:00:14,721 --> 00:00:17,406
+and very hard the other. One classic
+
+8
+00:00:17,406 --> 00:00:18,350
+lock is RSA.
+
+9
+00:00:19,250 --> 00:00:22,992
+Multiply two prime numbers. 7 times 13
+
+10
+00:00:22,992 --> 00:00:24,240
+is 91. Easy.
+
+11
+00:00:25,140 --> 00:00:27,721
+Now go backwards. Which two primes make
+
+12
+00:00:27,721 --> 00:00:29,270
+91? You have to search.
+
+13
+00:00:30,170 --> 00:00:33,940
+A real key is a number with 617 digits.
+
+14
+00:00:35,270 --> 00:00:38,391
+The largest ever split, this September,
+
+15
+00:00:38,391 --> 00:00:41,590
+had 270. A real key is far out of reach.
+
+16
+00:00:43,160 --> 00:00:44,951
+Tomorrow: the machine that could open
+
+17
+00:00:44,951 --> 00:00:45,140
+it.
+
+18
+00:00:46,040 --> 00:00:48,280
+Do you check for the padlock before you pay?

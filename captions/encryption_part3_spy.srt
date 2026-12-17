@@ -1,0 +1,91 @@
+1
+00:00:00,350 --> 00:00:02,325
+Physics can catch a spy, just because
+
+2
+00:00:02,325 --> 00:00:03,000
+they looked.
+
+3
+00:00:03,900 --> 00:00:06,057
+Against quantum computers, we have two
+
+4
+00:00:06,057 --> 00:00:06,610
+defenses.
+
+5
+00:00:07,510 --> 00:00:09,447
+First, new math: locks built on
+
+6
+00:00:09,447 --> 00:00:11,444
+lattices, grids with hundreds of
+
+7
+00:00:11,444 --> 00:00:12,170
+dimensions.
+
+8
+00:00:13,070 --> 00:00:15,352
+As far as anyone knows, even quantum
+
+9
+00:00:15,352 --> 00:00:17,140
+computers cannot crack them.
+
+10
+00:00:18,040 --> 00:00:20,020
+Major browsers already use them.
+
+11
+00:00:21,015 --> 00:00:23,078
+Second, physics: the key is sent as
+
+12
+00:00:23,078 --> 00:00:24,625
+single particles of light.
+
+13
+00:00:25,525 --> 00:00:27,969
+Looking at them disturbs them, and they
+
+14
+00:00:27,969 --> 00:00:30,046
+cannot be copied. So a spy leaves
+
+15
+00:00:30,046 --> 00:00:30,535
+errors.
+
+16
+00:00:31,435 --> 00:00:33,904
+The two sides compare a sample, see the
+
+17
+00:00:33,904 --> 00:00:36,435
+errors, and throw the key away. It needs
+
+18
+00:00:36,435 --> 00:00:38,905
+special links, so math does most of the
+
+19
+00:00:38,905 --> 00:00:39,275
+work.
+
+20
+00:00:40,175 --> 00:00:42,139
+But for the first time, a secret can
+
+21
+00:00:42,139 --> 00:00:43,625
+tell when it has been seen.
+
+22
+00:00:45,195 --> 00:00:47,353
+Would you trust your secrets to math, or
+
+23
+00:00:47,353 --> 00:00:47,985
+to physics?
