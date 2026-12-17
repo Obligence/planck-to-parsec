@@ -1,0 +1,8 @@
+[{"say": "Quantum computers do not try every answer at once. So what do they do?"},
+ {"say": "A bit is zero or one. A qubit can be both, and each possibility acts like a wave."},
+ {"say": "Each extra qubit doubles the possibilities. Three hundred hold more than the atoms in the observable universe."},
+ {"say": "But when you look, you get one answer at random. Usually a wrong one."},
+ {"say": "So the trick is interference. Waves can add up, or cancel each other out."},
+ {"say": "A quantum program makes the waves of wrong answers cancel, and the right answer grow."},
+ {"say": "For the right problems, it does not search for the answer. It makes the wrong ones cancel out. [0.8]"},
+ {"say": "What would you ask a quantum computer to solve?"}]
