@@ -1,0 +1,67 @@
+1
+00:00:00,350 --> 00:00:01,890
+The Sun pulls the Moon about
+
+2
+00:00:01,890 --> 00:00:03,430
+twice as hard as Earth does.
+
+3
+00:00:04,330 --> 00:00:06,912
+Around Earth, the Moon follows a slightly
+
+4
+00:00:06,912 --> 00:00:09,180
+squashed circle, closer on one side.
+
+5
+00:00:10,080 --> 00:00:12,240
+And that oval slowly turns, so the
+
+6
+00:00:12,240 --> 00:00:14,400
+Moon never quite repeats its path.
+
+7
+00:00:15,300 --> 00:00:17,349
+Why does it circle at all? It keeps
+
+8
+00:00:17,349 --> 00:00:19,164
+falling toward Earth, but moves
+
+9
+00:00:19,164 --> 00:00:21,330
+sideways fast enough to keep missing.
+
+10
+00:00:22,230 --> 00:00:24,960
+So why doesn't the Sun steal it? The Sun pulls
+
+11
+00:00:24,960 --> 00:00:27,690
+Earth too, so the two fall around it together.
+
+12
+00:00:28,590 --> 00:00:30,783
+Seen from the Sun, the Moon makes
+
+13
+00:00:30,783 --> 00:00:32,910
+no loops at all. Its path always
+
+14
+00:00:32,910 --> 00:00:34,970
+curves inward, almost a circle.
+
+15
+00:00:35,870 --> 00:00:37,341
+It circles Earth, while both
+
+16
+00:00:37,341 --> 00:00:38,550
+of them circle the Sun.
+
+17
+00:00:40,250 --> 00:00:42,060
+Did you think the Moon's path had loops?
