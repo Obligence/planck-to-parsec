@@ -15,53 +15,53 @@ Around Earth, the Moon follows a slightly
 squashed circle, closer on one side.
 
 5
-00:00:10,080 --> 00:00:12,240
-And that oval slowly turns, so the
+00:00:10,080 --> 00:00:12,995
+It is also tilted, and the oval slowly turns,
 
 6
-00:00:12,240 --> 00:00:14,400
-Moon never quite repeats its path.
+00:00:12,995 --> 00:00:15,650
+so the Moon never quite repeats its path.
 
 7
-00:00:15,300 --> 00:00:17,349
+00:00:16,550 --> 00:00:18,599
 Why does it circle at all? It keeps
 
 8
-00:00:17,349 --> 00:00:19,164
+00:00:18,599 --> 00:00:20,414
 falling toward Earth, but moves
 
 9
-00:00:19,164 --> 00:00:21,330
+00:00:20,414 --> 00:00:22,580
 sideways fast enough to keep missing.
 
 10
-00:00:22,230 --> 00:00:24,960
+00:00:23,480 --> 00:00:26,210
 So why doesn't the Sun steal it? The Sun pulls
 
 11
-00:00:24,960 --> 00:00:27,690
+00:00:26,210 --> 00:00:28,940
 Earth too, so the two fall around it together.
 
 12
-00:00:28,590 --> 00:00:30,783
+00:00:29,840 --> 00:00:32,033
 Seen from the Sun, the Moon makes
 
 13
-00:00:30,783 --> 00:00:32,910
+00:00:32,033 --> 00:00:34,160
 no loops at all. Its path always
 
 14
-00:00:32,910 --> 00:00:34,970
+00:00:34,160 --> 00:00:36,220
 curves inward, almost a circle.
 
 15
-00:00:35,870 --> 00:00:37,341
+00:00:37,120 --> 00:00:38,591
 It circles Earth, while both
 
 16
-00:00:37,341 --> 00:00:38,550
+00:00:38,591 --> 00:00:39,800
 of them circle the Sun.
 
 17
-00:00:40,250 --> 00:00:42,060
+00:00:41,500 --> 00:00:43,310
 Did you think the Moon's path had loops?

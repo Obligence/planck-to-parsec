@@ -3,6 +3,7 @@
 Sun's pull on the Moon is about 2.2 times Earth's ((Msun/Mearth) x (384,400 km / 149.6 million km)^2).
 Mean perigee 363,300 km, apogee 405,500 km; the line of apsides turns once in about 8.85 years (NASA Moon fact sheet).
 Seen from the Sun the Moon's path is always concave toward the Sun (no loops).
+The orbit is tilted about 5.1 degrees to the ecliptic. Rendered in 3D with procedural textures (illustration).
 """
 import sys, math, subprocess, os
 import numpy as np
@@ -25,7 +26,7 @@ GREY = (170, 180, 205)
 CAPTIONS = [  # start, end, kicker, text (*...* = highlighted, | = line break)
     (0.0, 4.5, "THE MOON", "The Sun pulls the Moon | *harder than Earth does*"),
     (4.5, 10.0, "AROUND EARTH", "An *oval:* closer | on one side"),
-    (10.0, 15.5, "AND IT TURNS", "The path *never* | *quite repeats*"),
+    (10.0, 15.5, "TILTED AND TURNING", "The path *never* | *quite repeats*"),
     (15.5, 21.5, "WHY A CIRCLE?", "Always *falling,* | always *missing*"),
     (21.5, 28.0, "WHY NOT STOLEN?", "Earth and Moon fall | around the Sun *together*"),
     (28.0, 35.0, "SEEN FROM THE SUN", "*No loops.* | It always curves inward"),
@@ -208,93 +209,294 @@ BG = make_bg()
 
 
 T_OVAL, T_TURN, T_FALL, T_TOG, T_SUNV, T_PAY, T_Q = 4.5, 10.0, 15.5, 21.5, 28.0, 35.0, 39.0
+TAU = 2 * math.pi
 
 
-def glowdot(d, x, y, r, col, a):
-    for k, al in ((2.6, .08), (1.6, .2), (1.0, 1.0)):
-        circ(d, x, y, r * k, fill=rgba(col, al * a))
+# ---------- procedural textures (equirectangular) ----------
+_tr = np.random.default_rng(35)
+TW, TH = 1536, 768
 
 
-def earth(d, x, y, r, a):
-    glowdot(d, x, y, r, (70, 140, 240), a)
-    circ(d, x - r * .25, y - r * .2, r * .35, fill=rgba((90, 190, 120), a))
+def vnoise(x, y, z, grid):
+    n = grid.shape[0]
+    xi, yi, zi = np.floor(x).astype(int), np.floor(y).astype(int), np.floor(z).astype(int)
+    fx, fy, fz = x - xi, y - yi, z - zi
+    fx, fy, fz = (f * f * (3 - 2 * f) for f in (fx, fy, fz))
+    r = 0
+    for i in (0, 1):
+        for j in (0, 1):
+            for k in (0, 1):
+                w = (fx if i else 1 - fx) * (fy if j else 1 - fy) * (fz if k else 1 - fz)
+                r = r + w * grid[(xi + i) % n, (yi + j) % n, (zi + k) % n]
+    return r
 
 
-def moon(d, x, y, r, a):
-    glowdot(d, x, y, r, (200, 205, 215), a)
-    circ(d, x + r * .3, y + r * .1, r * .25, fill=rgba((150, 155, 170), a))
+def fbm(P, base, octaves, seed):
+    g = np.random.default_rng(seed).random((64, 64, 64))
+    v, a, f, tot = 0, 1.0, base, 0
+    for o in range(octaves):
+        v = v + a * vnoise(P[0] * f + 7.3 * o, P[1] * f + 3.1 * o, P[2] * f + 5.7 * o, g)
+        tot += a; a *= 0.55; f *= 2.03
+    return v / tot
 
 
-def sun(d, x, y, r, a):
-    glowdot(d, x, y, r, (255, 185, 60), a)
+_lat = np.linspace(math.pi / 2, -math.pi / 2, TH)[:, None]
+_lon = np.linspace(-math.pi, math.pi, TW, endpoint=False)[None, :]
+SP = [np.cos(_lat) * np.sin(_lon), np.sin(_lat) * np.ones_like(_lon), np.cos(_lat) * np.cos(_lon)]
 
 
-def arrow(d, x0, y0, x1, y1, col, a, w=10):
-    if a <= 0.004:
-        return
-    an = math.atan2(y1 - y0, x1 - x0)
-    line(d, [(x0, y0), (x1 - 14 * math.cos(an), y1 - 14 * math.sin(an))], rgba(col, a), w)
-    for s in (-1, 1):
-        line(d, [(x1, y1), (x1 - 30 * math.cos(an + s * .5), y1 - 30 * math.sin(an + s * .5))], rgba(col, a), w)
+def mix(a, b, t):
+    return a + (np.array(b, float) - a) * np.clip(t, 0, 1)[..., None]
 
 
-def kepler(M, e):
-    E = M
-    for _ in range(6):
-        E -= (E - e * math.sin(E) - M) / (1 - e * math.cos(E))
-    return E
+def make_earth_tex():
+    h = fbm(SP, 1.7, 6, 1); m = fbm(SP, 4.0, 5, 2); c = fbm([SP[0], SP[1] * 2.4, SP[2]], 2.6, 6, 3)
+    col = np.zeros((TH, TW, 3)) + (8, 38, 96)
+    col = mix(col, (20, 90, 160), (h - 0.44) / 0.09)
+    land = np.clip((h - 0.535) / 0.008, 0, 1)
+    lc = mix(np.zeros((TH, TW, 3)) + (38, 105, 55), (165, 140, 90), (m - 0.47) / 0.14)
+    lc = mix(lc, (110, 92, 70), (h - 0.62) / 0.06)
+    col = col + (lc - col) * land[..., None]
+    col = mix(col, (235, 242, 250), (np.abs(SP[1]) - 0.86 + 0.15 * (m - 0.5)) / 0.04)
+    col = mix(col, (250, 250, 255), (c - 0.52) / 0.16 * 0.9)
+    return col
 
 
-def orbit_pt(cx, cy, A, e, E, rot):
-    x = A * (math.cos(E) - e); y = A * math.sqrt(1 - e * e) * math.sin(E)
-    c, s = math.cos(rot), math.sin(rot)
-    return (cx + x * c - y * s, cy + x * s + y * c)
+def make_moon_tex():
+    a = fbm(SP, 2.0, 6, 4); b = fbm(SP, 9.0, 5, 5); sea = fbm(SP, 1.5, 4, 6)
+    g = 150 + 95 * (a - 0.5) + 85 * (b - 0.5)
+    g = g - 55 * np.clip((sea - 0.52) / 0.06, 0, 1)
+    for _ in range(420):
+        v = _tr.normal(size=3); v /= np.linalg.norm(v)
+        r = 0.018 + 0.14 * _tr.random() ** 4
+        dist = np.sqrt(np.clip((SP[0] - v[0]) ** 2 + (SP[1] - v[1]) ** 2 + (SP[2] - v[2]) ** 2, 0, 4)) / r
+        near = dist < 1.6
+        q = dist[near]
+        g[near] += -13 * np.clip(1 - q, 0, 1) ** 0.5 + 22 * np.exp(-((q - 1.05) / 0.16) ** 2)
+    return np.clip(np.dstack([g * 1.02, g, g * 0.97]), 0, 255)
 
 
-def path(d, pts, col, a, w=4):
-    if a > 0.004 and len(pts) > 1:
-        line(d, pts, rgba(col, a), w)
+EARTH_TEX, MOON_TEX = make_earth_tex(), make_moon_tex()
 
 
-def dashed(d, p0, p1, col, a, n=14, w=4):
-    for i in range(n):
-        u0, u1 = i / n, (i + .55) / n
-        line(d, [(lerp(p0[0], p1[0], u0), lerp(p0[1], p1[1], u0)), (lerp(p0[0], p1[0], u1), lerp(p0[1], p1[1], u1))], rgba(col, a), w)
+def sphere_sprite(tex, R, light, spin, tilt, atm):
+    """R in output pixels; light = unit vector in camera space (x right, y up, z toward viewer)."""
+    n = int(R * (2.3 if atm else 2.0)) + 4
+    c = (n - 1) / 2
+    yy, xx = np.mgrid[0:n, 0:n]
+    x = (xx - c) / R; y = (c - yy) / R
+    r2 = x * x + y * y
+    r = np.sqrt(r2)
+    z = np.sqrt(np.clip(1 - r2, 0, 1))
+    ct, st = math.cos(tilt), math.sin(tilt)
+    y2 = y * ct + z * st; z2 = -y * st + z * ct
+    lat = np.arcsin(np.clip(y2, -1, 1)); lon = np.arctan2(x, z2) + spin
+    u = ((lon + math.pi) / TAU * TW).astype(int) % TW
+    v = np.clip(((math.pi / 2 - lat) / math.pi * TH).astype(int), 0, TH - 1)
+    base = tex[v, u]
+    lam = x * light[0] + y * light[1] + z * light[2]
+    day = np.clip(lam * 1.25 + 0.06, 0, 1) ** 0.85
+    amb = 0.15 if atm else 0.2
+    rgb = base * (amb + (1.12 - amb) * day)[..., None]
+    alpha = np.clip((1 - r) * R + 0.5, 0, 1)
+    if atm:
+        rim = (1 - z) ** 2.2 * (0.25 + 0.75 * day)
+        rgb = rgb + np.array([70, 140, 255]) * rim[..., None] * 1.1
+        lit = np.clip((x * light[0] + y * light[1]) / np.maximum(r, 1e-6) * 0.6 + 0.6, 0.05, 1)
+        halo = np.clip(1 - (r - 1) / 0.14, 0, 1) ** 2 * lit * (r > 1)
+        rgb = np.where((r > 1)[..., None], np.array([80, 160, 255]), rgb)
+        alpha = np.maximum(alpha, halo * 0.8)
+    return Image.fromarray(np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype(np.uint8), "RGBA")
+
+
+_sunc = {}
+
+
+def sun_sprite(R):
+    R = int(R)
+    if R not in _sunc:
+        n = R * 7
+        yy, xx = np.mgrid[0:n, 0:n]
+        r = np.hypot(xx - n / 2, yy - n / 2) / R
+        core = np.clip((1 - r) * R / 2 + 0.5, 0, 1)
+        limb = np.sqrt(np.clip(1 - r * r, 0, 1))
+        rgb = np.where((r < 1)[..., None], np.dstack([255 + 0 * r, 185 + 65 * limb, 70 + 140 * limb]), np.array([255, 160, 50]))
+        glow = 0.75 * np.exp(-(np.clip(r - 1, 0, None)) / 0.35) + 0.22 * np.exp(-(np.clip(r - 1, 0, None)) / 1.1)
+        glow *= np.clip((3.5 - r) / 1.2, 0, 1)
+        _sunc[R] = Image.fromarray(np.dstack([rgb, np.maximum(core, glow) * 255]).astype(np.uint8), "RGBA")
+    return _sunc[R]
+
+
+# ---------- 3D camera ----------
+class Cam:
+    def __init__(self, yaw, pitch, dist, cy=1070, f=1500, target=(0, 0, 0)):
+        a, b = math.cos(yaw), math.sin(yaw); c, s = math.cos(pitch), math.sin(pitch)
+        self.M = np.array([[1, 0, 0], [0, c, s], [0, -s, c]]) @ np.array([[a, 0, -b], [0, 1, 0], [b, 0, a]])
+        # rows: camera x (right), y (up), z (toward the viewer)
+        self.M = np.array([[1, 0, 0], [0, c, -s], [0, s, c]]) @ np.array([[a, 0, b], [0, 1, 0], [-b, 0, a]])
+        self.dist, self.cy, self.f, self.t = dist, cy, f, np.array(target, float)
+
+    def cam(self, p):
+        return self.M @ (np.array(p, float) - self.t)
+
+    def proj(self, p):
+        q = self.cam(p); Z = max(self.dist - q[2], 1.0)
+        return 540 + self.f * q[0] / Z, self.cy - self.f * q[1] / Z, Z
+
+
+class Scene3D:
+    def __init__(self, cam, a):
+        self.cam, self.a, self.items = cam, a, []
+
+    def path(self, pts, col, alpha=1.0, w=4, glow=True, fade=False):
+        pr = [self.cam.proj(p) for p in pts]
+        n = len(pr)
+        for i in range(n - 1):
+            (x0, y0, z0), (x1, y1, z1) = pr[i], pr[i + 1]
+            z = (z0 + z1) / 2
+            k = clamp(self.cam.dist / z, 0.5, 1.7)
+            al = alpha * self.a * clamp(0.25 + 0.75 * k ** 2) * ((0.15 + 0.85 * i / n) if fade else 1)
+            def draw(d, x0=x0, y0=y0, x1=x1, y1=y1, al=al, ww=w * k):
+                if glow:
+                    line(d, [(x0, y0), (x1, y1)], rgba(col, al * 0.16), ww * 3.2)
+                line(d, [(x0, y0), (x1, y1)], rgba(col, al), ww)
+            self.items.append((z, draw))
+
+    def body(self, p, radius, tex, sunpos, spin=0.0, tilt=0.0, atm=False):
+        x, y, z = self.cam.proj(p)
+        R = self.cam.f * radius / z
+        l = self.cam.M @ (np.array(sunpos, float) - np.array(p, float)); l = l / np.linalg.norm(l)
+        def draw(d):
+            sp = sphere_sprite(tex, R * S, l, spin, tilt, atm)
+            m = sp.getchannel("A")
+            if self.a < 0.996:
+                m = m.point(lambda v: int(v * self.a))
+            CUR.paste(sp, (int(x * S - sp.width / 2), int(y * S - sp.height / 2)), m)
+        self.items.append((z, draw))
+
+    def earth(self, p, radius, sunpos, T):
+        self.body(p, radius, EARTH_TEX, sunpos, spin=0.35 * T + 1.0, tilt=0.4, atm=True)
+
+    def moon(self, p, radius, sunpos, T):
+        self.body(p, radius, MOON_TEX, sunpos, spin=0.12 * T)
+
+    def sun(self, p, radius):
+        x, y, z = self.cam.proj(p)
+        R = self.cam.f * radius / z
+        def draw(d):
+            sp = sun_sprite(R * S)
+            m = sp.getchannel("A")
+            if self.a < 0.996:
+                m = m.point(lambda v: int(v * self.a))
+            CUR.paste(sp, (int(x * S - sp.width / 2), int(y * S - sp.height / 2)), m)
+        self.items.append((z, draw))
+
+    def arrow(self, p0, p1, col, w=10, alpha=1.0):
+        x0, y0, z0 = self.cam.proj(p0); x1, y1, z1 = self.cam.proj(p1)
+        al = alpha * self.a
+        def draw(d):
+            an = math.atan2(y1 - y0, x1 - x0)
+            line(d, [(x0, y0), (x1 - 16 * math.cos(an), y1 - 16 * math.sin(an))], rgba(col, al * 0.2), w * 2.6)
+            line(d, [(x0, y0), (x1 - 16 * math.cos(an), y1 - 16 * math.sin(an))], rgba(col, al), w)
+            for s in (-1, 1):
+                line(d, [(x1, y1), (x1 - 34 * math.cos(an + s * .48), y1 - 34 * math.sin(an + s * .48))], rgba(col, al), w)
+        self.items.append((min(z0, z1) - 1, draw))
+
+    def label(self, texts, p, text, col=WHITE, size=30, dx=0, dy=0, alpha=1.0, path=None):
+        x, y, z = self.cam.proj(p)
+        texts.append((label_sprite(text, path or POP, size, col), min(max(x + dx, 190), 890), y + dy, self.a * alpha))
+
+    def render(self, d):
+        for z, draw in sorted(self.items, key=lambda it: -it[0]):
+            draw(CUR)
+
+
+_st = np.random.default_rng(5).normal(size=(900, 3)); _st /= np.linalg.norm(_st, axis=1)[:, None]
+_sb = np.random.default_rng(6).random(900)
+
+
+def starfield(d, T):
+    cm = Cam(0.035 * T, 0.25, 0)
+    q = _st @ cm.M.T
+    for (x, y, z), b in zip(q, _sb):
+        if z > -0.35:
+            continue
+        sx, sy = 540 + 1200 * x / -z, 960 - 1200 * y / -z
+        if 0 < sx < 1080 and 0 < sy < 1920:
+            circ(d, sx, sy, 0.8 + 1.9 * b ** 6, fill=rgba((200 + int(55 * b), 220, 255), 0.25 + 0.7 * b ** 3))
+
+
+def V(x, y, z):
+    return np.array([x, y, z], float)
+
+
+INC = math.radians(16)     # orbit tilt, exaggerated from 5.1 degrees
+
+
+def moon_pos(E, R, e=0.0, peri=0.0, node=0.0, inc=INC):
+    x = R * (math.cos(E) - e); z = R * math.sqrt(1 - e * e) * math.sin(E)
+    c, s = math.cos(peri), math.sin(peri); x, z = c * x - s * z, s * x + c * z
+    y = z * math.sin(inc); z = z * math.cos(inc)
+    c, s = math.cos(node), math.sin(node)
+    return V(c * x - s * z, y, s * x + c * z)
+
+
+def ring(R, inc=0.0, center=(0, 0, 0), n=120, e=0.0, peri=0.0, node=0.0):
+    return [np.array(center, float) + moon_pos(i / n * TAU, R, e, peri, node, inc) for i in range(n + 1)]
+
+
+def grid(sc, R, col=(90, 130, 200), alpha=0.22):
+    for k in range(-4, 5):
+        u = k / 4 * R; h = math.sqrt(max(R * R - u * u, 0))
+        sc.path([V(u, 0, -h + 2 * h * i / 10) for i in range(11)], col, alpha, 2, glow=False)
+        sc.path([V(-h + 2 * h * i / 10, 0, u) for i in range(11)], col, alpha, 2, glow=False)
+
+
+def unit(v):
+    return v / np.linalg.norm(v)
+
+
+FARSUN = V(-2600, 300, -600)
 
 
 def scene_hook(img, d, T, texts):
     a = win(T, -1.0, T_OVAL + 0.1, 0.2, 0.5)
     if a <= 0.004:
         return
-    sun(d, -40, 1070, 190, a)
-    ex, ey = 760, 1070
-    ang = -2.0 + 0.55 * T
-    mx, my = ex + 170 * math.cos(ang), ey + 170 * math.sin(ang)
-    circ(d, ex, ey, 170, outline=rgba(GREY, 0.3 * a), width=3)
-    earth(d, ex, ey, 52, a)
-    us = math.atan2(1070 - my, -40 - mx); ue = math.atan2(ey - my, ex - mx)
-    arrow(d, mx, my, mx + 286 * math.cos(us), my + 286 * math.sin(us), GOLD, a, 12)
-    arrow(d, mx, my, mx + 130 * math.cos(ue), my + 130 * math.sin(ue), CYAN, a, 12)
-    moon(d, mx, my, 26, a)
-    texts.append((label_sprite("Sun's pull: about 2×", POP, 40, GOLD), 450, 1370, a))
-    texts.append((label_sprite("Earth's pull: 1×", POP, 40, CYAN), 450, 1430, a))
-    texts.append((label_sprite("not to scale", size=26, fill=GREY), 800, 1480, a))
+    cam = Cam(-0.25 + 0.07 * T, 0.42, 1500, target=(-60, 0, 0))
+    sc = Scene3D(cam, a)
+    sunp = V(-600, 60, 40); E = V(170, 0, -20)
+    mp = E + moon_pos(1.95 + 0.25 * T, 285)
+    sc.sun(sunp, 110)
+    sc.path(ring(285, INC, E), GREY, 0.45, 3)
+    sc.earth(E, 95, sunp, T)
+    sc.moon(mp, 56, sunp, T)
+    sc.arrow(mp, mp + unit(sunp - mp) * 300, GOLD, 12)
+    sc.arrow(mp, mp + unit(E - mp) * 135, CYAN, 12)
+    sc.render(d)
+    texts.append((label_sprite("Sun's pull: about 2×", POP, 40, GOLD), 450, 1390, a))
+    texts.append((label_sprite("Earth's pull: 1×", POP, 40, CYAN), 450, 1450, a))
+    texts.append((label_sprite("not to scale", size=26, fill=GREY), 800, 1500, a))
 
 
 def scene_oval(img, d, T, texts):
     a = win(T, T_OVAL, T_TURN + 0.1, 0.5, 0.45)
     if a <= 0.004:
         return
-    cx, cy, A, e = 560, 1070, 340, 0.3
-    path(d, [orbit_pt(cx, cy, A, e, i / 120 * 2 * math.pi, 0) for i in range(121)], CYAN, 0.8 * a)
-    earth(d, cx, cy, 58, a)
-    mx, my = orbit_pt(cx, cy, A, e, kepler(1.5 * (T - T_OVAL), e), 0)
-    line(d, [(cx, cy), (mx, my)], rgba(GREY, 0.35 * a), 3)
-    moon(d, mx, my, 30, a)
-    texts.append((label_sprite("closest", POP, 34, GOLD), 770, 1440, a))
-    texts.append((label_sprite("about 363,000 km", size=30, fill=WHITE), 750, 1485, a))
-    texts.append((label_sprite("farthest", POP, 34, CYAN), 260, 1440, a))
-    texts.append((label_sprite("about 405,000 km", size=30, fill=WHITE), 280, 1485, a))
+    t = T - T_OVAL
+    cam = Cam(0.25 - 0.09 * t, 0.85 - 0.04 * t, 1500)
+    sc = Scene3D(cam, a)
+    R, e = 380, 0.28
+    sc.path(ring(R, 0.0, e=e), CYAN, 0.9, 5)
+    sc.earth(V(0, 0, 0), 105, FARSUN, T)
+    mp = moon_pos(kepler(1.35 * t, e), R, e, inc=0)
+    sc.path([V(0, 0, 0) + unit(mp) * (115 + (np.linalg.norm(mp) - 160) * i / 8) for i in range(9)], GREY, 0.45, 2, glow=False)
+    sc.moon(mp, 48, FARSUN, T)
+    sc.render(d)
+    sc.label(texts, moon_pos(0, R, e, inc=0), "closest", GOLD, 34, 10, 66)
+    sc.label(texts, moon_pos(0, R, e, inc=0), "about 363,000 km", WHITE, 28, 10, 106)
+    sc.label(texts, moon_pos(math.pi, R, e, inc=0), "farthest", CYAN, 34, -10, 66)
+    sc.label(texts, moon_pos(math.pi, R, e, inc=0), "about 405,000 km", WHITE, 28, -10, 106)
     texts.append((label_sprite("oval exaggerated", size=26, fill=GREY), 540, 690, a))
 
 
@@ -303,15 +505,19 @@ def scene_turn(img, d, T, texts):
     if a <= 0.004:
         return
     t = T - T_TURN
-    cx, cy, A, e = 540, 1060, 290, 0.33
-    w, wr = 4.2, 0.42
-    n = int(t * 60) + 2
-    pts = [orbit_pt(cx, cy, A, e, kepler(w * t * i / (n - 1), e), wr * t * i / (n - 1)) for i in range(n)]
-    path(d, pts, CYAN, 0.6 * a, 3)
-    earth(d, cx, cy, 52, a)
-    moon(d, pts[-1][0], pts[-1][1], 26, a)
-    texts.append((label_sprite("the oval turns once in about 8.85 years", size=32, fill=GOLD), 540, 1465, a * clamp((t - 0.8) / 0.4)))
-    texts.append((label_sprite("speed and shape exaggerated", size=26, fill=GREY), 540, 690, a))
+    cam = Cam(0.5 + 0.22 * t, 0.26 + 0.03 * t, 1500)
+    sc = Scene3D(cam, a)
+    R, e = 360, 0.25
+    grid(sc, 450)
+    def pos(u):
+        return moon_pos(kepler(3.6 * u, e), R, e, peri=0.42 * u, node=-0.3 * u)
+    n = int(t * 55) + 2
+    sc.path([pos(t * i / (n - 1)) for i in range(n)], CYAN, 0.85, 4, fade=True)
+    sc.earth(V(0, 0, 0), 100, FARSUN, T)
+    sc.moon(pos(t), 46, FARSUN, T)
+    sc.render(d)
+    texts.append((label_sprite("tilted about 5° (shown bigger)", size=30, fill=WHITE), 540, 690, a))
+    texts.append((label_sprite("the oval turns once in about 8.85 years", size=30, fill=GOLD), 540, 1480, a * clamp((t - 0.8) / 0.4)))
 
 
 def scene_fall(img, d, T, texts):
@@ -319,16 +525,19 @@ def scene_fall(img, d, T, texts):
     if a <= 0.004:
         return
     t = T - T_FALL
-    cx, cy, R = 500, 1150, 300
-    circ(d, cx, cy, R, outline=rgba(CYAN, 0.5 * a), width=4)
-    earth(d, cx, cy, 70, a)
-    ang = -math.pi / 2 + 0.8 * t
-    mx, my = cx + R * math.cos(ang), cy + R * math.sin(ang)
-    tx, ty = -math.sin(ang), math.cos(ang)
-    dashed(d, (mx, my), (mx + 260 * tx, my + 260 * ty), GREY, 0.8 * a)
-    arrow(d, mx, my, mx + 150 * tx, my + 150 * ty, WHITE, a, 8)
-    arrow(d, mx, my, mx - 140 * math.cos(ang), my - 140 * math.sin(ang), CYAN, a, 10)
-    moon(d, mx, my, 34, a)
+    cam = Cam(-0.3 + 0.05 * t, 0.95, 1500, cy=1110)
+    sc = Scene3D(cam, a)
+    R = 310
+    ang = -1.9 + 0.62 * t
+    mp = moon_pos(ang, R, inc=0); tg = V(-math.sin(ang), 0, math.cos(ang))
+    sc.path(ring(R), CYAN, 0.55, 4)
+    sc.earth(V(0, 0, 0), 120, FARSUN, T)
+    for i in range(9):
+        sc.path([mp + tg * (170 + 30 * i), mp + tg * (186 + 30 * i)], GREY, 0.8, 4, glow=False)
+    sc.arrow(mp, mp + tg * 170, WHITE, 9)
+    sc.arrow(mp, mp - unit(mp) * 165, CYAN, 11)
+    sc.moon(mp, 52, FARSUN, T)
+    sc.render(d)
     texts.append((label_sprite("sideways speed: about 1 km every second", size=30, fill=WHITE), 540, 690, a))
     texts.append((label_sprite("gravity bends the path", POP, 34, CYAN), 540, 745, a * clamp((t - 1.0) / 0.4)))
 
@@ -338,18 +547,21 @@ def scene_together(img, d, T, texts):
     if a <= 0.004:
         return
     t = T - T_TOG
-    sun(d, 540, 760, 100, a)
-    ex, ey = 540 + 30 * math.sin(0.4 * t), 1250
-    ang = 0.9 * t
-    mx, my = ex + 190 * math.cos(ang), ey + 110 * math.sin(ang)
-    path(d, [(ex + 190 * math.cos(i / 60 * 6.2832), ey + 110 * math.sin(i / 60 * 6.2832)) for i in range(61)], GREY, 0.35 * a, 3)
-    for x, y in ((ex, ey), (mx, my)):
-        an = math.atan2(760 - y, 540 - x)
-        arrow(d, x, y, x + 190 * math.cos(an), y + 190 * math.sin(an), GOLD, a * clamp((t - 0.5) / 0.4), 10)
-    earth(d, ex, ey, 62, a)
-    moon(d, mx, my, 28, a)
-    texts.append((label_sprite("the Sun pulls both, almost equally", POP, 32, GOLD), 540, 1440, a * clamp((t - 1.0) / 0.4)))
-    texts.append((label_sprite("not to scale", size=26, fill=GREY), 850, 700, a))
+    cam = Cam(-0.22 + 0.06 * t, 0.36, 1600, cy=1110)
+    sc = Scene3D(cam, a)
+    sunp = V(-330, 90, -640); E = V(30 * math.sin(0.4 * t), 0, 230)
+    mp = E + moon_pos(0.9 * t, 270)
+    sc.sun(sunp, 140)
+    sc.path(ring(270, INC, E), GREY, 0.45, 3)
+    sc.earth(E, 100, sunp, T)
+    sc.moon(mp, 48, sunp, T)
+    k = clamp((t - 0.5) / 0.4)
+    for p, r in ((E, 115), (mp, 58)):
+        u = unit(sunp - p)
+        sc.arrow(p + u * r, p + u * (r + 270), GOLD, 10, k)
+    sc.render(d)
+    texts.append((label_sprite("the Sun pulls both, almost equally", POP, 32, GOLD), 540, 1450, a * clamp((t - 1.0) / 0.4)))
+    texts.append((label_sprite("not to scale", size=26, fill=GREY), 850, 690, a))
 
 
 def scene_sunview(img, d, T, texts):
@@ -359,30 +571,32 @@ def scene_sunview(img, d, T, texts):
     t = T - T_SUNV
     if t < 2.8:   # what many people picture: loops
         b = a * (1 - clamp((t - 2.4) / 0.4))
-        n = int(clamp(t / 1.6) * 300) + 2
-        pts = []
-        for i in range(n):
-            u = i / 299 * 3 * 2 * math.pi
-            pts.append((140 + 800 * i / 299 - 95 * math.sin(u * 1.0) , 1080 - 120 * math.cos(u)))
-        path(d, pts, GREY, b, 6)
+        sc = Scene3D(Cam(-0.18 + 0.1 * t, 0.5, 1500), b)
+        n = int(clamp(t / 1.6) * 260) + 2
+        sc.path([V(-420 + 840 * i / 259 - 100 * math.sin(i / 259 * 3 * TAU), 0, -150 * math.cos(i / 259 * 3 * TAU))
+                 for i in range(n)], GREY, 1.0, 6)
         x = clamp((t - 1.6) / 0.3)
-        line(d, [(380, 900), (700, 1260)], rgba(RED, b * x), 14)
-        line(d, [(700, 900), (380, 1260)], rgba(RED, b * x), 14)
-        texts.append((label_sprite("loops like this? no", POP, 36, RED), 540, 1380, b * x))
+        sc.render(d)
+        line(d, [(380, 920), (700, 1240)], rgba(RED, b * x), 16)
+        line(d, [(700, 920), (380, 1240)], rgba(RED, b * x), 16)
+        texts.append((label_sprite("loops like this? no", POP, 36, RED), 540, 1390, b * x))
     else:         # true shape: wobble of 1 part in 390, 12.4 months per year
         u = t - 2.8
-        cx, cy, R = 540, 1070, 370
-        n = int(clamp(u / 2.6) * 400) + 2
+        a2 = a * clamp(u / 0.4)
+        sc = Scene3D(Cam(0.12 * u, 1.12 - 0.07 * u, 1500), a2)
+        R = 390
+        n = int(clamp(u / 2.8) * 300) + 2
         pts = []
         for i in range(n):
-            th = -math.pi / 2 + 2 * math.pi * i / 399
+            th = math.pi / 2 + TAU * i / 299
             r = R * (1 + 0.00257 * math.cos(12.37 * th))
-            pts.append((cx + r * math.cos(th), cy + r * math.sin(th)))
-        sun(d, cx, cy, 70, a)
-        path(d, pts, WHITE, a, 6)
-        moon(d, pts[-1][0], pts[-1][1], 16, a)
-        texts.append((label_sprite("the Moon's real path over one year", POP, 32, WHITE), 540, 1500, a))
-        texts.append((label_sprite("orbit shape to scale, bodies enlarged", size=26, fill=GREY), 540, 660, a))
+            pts.append(V(r * math.cos(th), 0, r * math.sin(th)))
+        sc.sun(V(0, 0, 0), 78)
+        sc.path(pts, WHITE, 1.0, 6)
+        sc.moon(pts[-1], 24, V(0, 0, 0), T)
+        sc.render(d)
+        texts.append((label_sprite("the Moon's real path over one year", POP, 32, WHITE), 540, 1470, a2))
+        texts.append((label_sprite("orbit shape to scale, bodies enlarged", size=26, fill=GREY), 540, 690, a2))
 
 
 def scene_pay(img, d, T, texts):
@@ -390,26 +604,36 @@ def scene_pay(img, d, T, texts):
     if a <= 0.004:
         return
     t = T - T_PAY
-    cx, cy, R = 540, 1070, 310
-    circ(d, cx, cy, R, outline=rgba(GREY, 0.35 * a), width=3)
-    sun(d, cx, cy, 80, a)
-    ang = -1.8 + 0.45 * t
-    ex, ey = cx + R * math.cos(ang), cy + R * math.sin(ang)
-    circ(d, ex, ey, 90, outline=rgba(CYAN, 0.5 * a), width=3)
-    earth(d, ex, ey, 38, a)
-    moon(d, ex + 90 * math.cos(3.6 * t), ey + 90 * math.sin(3.6 * t), 18, a)
-    texts.append((label_sprite("not to scale", size=26, fill=GREY), 540, 1490, a))
+    sc = Scene3D(Cam(-0.2 + 0.08 * t, 0.55, 1500), a)
+    R = 370
+    O = V(0, 0, 0)
+    sc.sun(O, 90)
+    sc.path(ring(R), GREY, 0.45, 3)
+    E = moon_pos(1.0 + 0.36 * t, R, inc=0)
+    sc.path(ring(125, INC, E), CYAN, 0.7, 3)
+    sc.earth(E, 58, O, T)
+    sc.moon(E + moon_pos(3.2 * t, 125), 26, O, T)
+    sc.render(d)
+    texts.append((label_sprite("not to scale", size=26, fill=GREY), 540, 1470, a))
 
 
 def scene_q(img, d, T, texts):
     a = win(T, T_Q, DUR + 5, 0.5, 0.1)
     if a <= 0.004:
         return
-    pts = [(90 + i * 9, 1150 - 70 * math.sin(i / 100 * math.pi) + 8 * math.sin(i / 8 - 3 * T)) for i in range(101)]
-    path(d, pts, CYAN, 0.7 * a, 5)
-    u = (0.18 * T) % 1.0
-    p = pts[int(u * 100)]
-    moon(d, p[0], p[1], 60, a)
+    t = T - T_Q
+    sc = Scene3D(Cam(0.04 * t, 0.12, 1500, cy=1130), a)
+    sunp = V(-1800, 500, 900)
+    sc.earth(V(470, 560, -900), 130, sunp, T)
+    sc.body(V(-30, -20, 80), 300, MOON_TEX, sunp, spin=0.18 * t + 0.4)
+    sc.render(d)
+
+
+def kepler(M, e):
+    E = M
+    for _ in range(6):
+        E -= (E - e * math.sin(E) - M) / (1 - e * math.cos(E))
+    return E
 
 
 SCENES = (scene_hook, scene_oval, scene_turn, scene_fall, scene_together, scene_sunview, scene_pay, scene_q)
@@ -421,6 +645,7 @@ def frame(T):
     img = BG.copy()
     d = CUR = Canvas(img)
     texts = []
+    starfield(d, T)
     for sc in SCENES:
         sc(img, d, T, texts)
     d.flush()
