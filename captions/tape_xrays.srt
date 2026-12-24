@@ -1,0 +1,55 @@
+1
+00:00:00,350 --> 00:00:02,480
+Peeling sticky tape can make X-rays.
+
+2
+00:00:03,750 --> 00:00:06,082
+In 2008, scientists unrolled
+
+3
+00:00:06,082 --> 00:00:08,580
+ordinary tape inside a vacuum.
+
+4
+00:00:09,480 --> 00:00:12,777
+As the tape peels apart, electric charge splits.
+
+5
+00:00:12,777 --> 00:00:15,800
+One side turns positive, the other negative.
+
+6
+00:00:16,700 --> 00:00:18,789
+Then electrons leap across the gap,
+
+7
+00:00:18,789 --> 00:00:20,580
+and crash into the other side.
+
+8
+00:00:21,480 --> 00:00:24,348
+Those crashes give off bursts of X-rays, bright
+
+9
+00:00:24,348 --> 00:00:26,910
+enough to take a picture of a finger bone.
+
+10
+00:00:27,810 --> 00:00:29,871
+Your desk tape is safe. In air,
+
+11
+00:00:29,871 --> 00:00:31,600
+it makes no X-rays at all.
+
+12
+00:00:32,500 --> 00:00:34,855
+But peel it fast in a very dark room,
+
+13
+00:00:34,855 --> 00:00:37,020
+and you may see a faint blue glow.
+
+14
+00:00:38,720 --> 00:00:40,790
+Have you ever seen tape glow in the dark?
