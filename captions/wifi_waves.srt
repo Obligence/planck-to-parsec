@@ -1,0 +1,59 @@
+1
+00:00:00,350 --> 00:00:02,119
+If you could see Wi-Fi, your home
+
+2
+00:00:02,119 --> 00:00:03,780
+would look something like this.
+
+3
+00:00:04,680 --> 00:00:07,342
+Your router sends out invisible ripples,
+
+4
+00:00:07,342 --> 00:00:10,070
+about 12 centimeters from crest to crest.
+
+5
+00:00:10,970 --> 00:00:13,487
+They bounce off walls, bend through doorways,
+
+6
+00:00:13,487 --> 00:00:15,500
+and fade as they pass through brick.
+
+7
+00:00:16,495 --> 00:00:19,408
+Then the waves run into their own echoes. In
+
+8
+00:00:19,408 --> 00:00:22,585
+some places they add up. In others, they cancel.
+
+9
+00:00:23,485 --> 00:00:26,061
+Average it out, and you get a map. Bright
+
+10
+00:00:26,061 --> 00:00:28,575
+is a strong signal. Dark is a dead spot.
+
+11
+00:00:29,475 --> 00:00:32,185
+Now look closer. A strong spot and a dead
+
+12
+00:00:32,185 --> 00:00:34,895
+spot can be just a few centimeters apart.
+
+13
+00:00:35,795 --> 00:00:38,161
+So when your signal is weak, try moving
+
+14
+00:00:38,161 --> 00:00:40,405
+your phone, even just a hand's width.
+
+15
+00:00:42,105 --> 00:00:44,405
+Where is the worst Wi-Fi spot in your home?
