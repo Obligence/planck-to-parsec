@@ -4,6 +4,7 @@ Black hole of 10 solar masses, horizon radius Rs = 2GM/c^2 = 29.5 km (59 km acro
 Sky: point-mass lens equation, source = image - thetaE^2 / image, thetaE = sqrt(2 Rs / D) for distant stars.
   at 50 Moon distances: ring 0.20 deg wide, tides 2,170 times the Moon's; at 1 Moon distance: ring 1.42 deg wide (Moon 0.52)
   dark spot (shadow) 5.2 Rs / D across = 0.023 deg.
+Sky colours follow a plain long-exposure photograph: near-black, pale Milky Way, brown dust, faint star tints.
 Bright stars around Orion's belt are real (light_speed_stars.npz); fainter stars, glow and landscape are simulated.
 Picture is composed in numpy/OpenCV at 1.5x (Q) and enlarged; caches live in build/bh_flyby.
 Planets: N-body simulation, black hole arriving at 30 km/s, Sun-centred view.
@@ -235,6 +236,8 @@ TAU = 2 * math.pi
 import moon_path as mp
 from soft3d import View
 
+_e = mp.EARTH_TEX.astype(np.float32); _l = _e.mean(-1, keepdims=True)      # Earth in its natural, softer colours
+EARTH = np.clip((_l + (_e - _l) * .62) * np.array([.98, 1.0, 1.0]), 0, 255).astype(np.float32)
 RS = 29.53                                              # km
 LDIST = 384400.0
 
@@ -273,28 +276,23 @@ def smooth(x, a, b):
     t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 
 
-def make_glow(n=2048):
-    """A band of starlight crossed by dust lanes, with a few warm and blue nebulae. Values about 0..1."""
+def make_glow(n=2970):
+    """The Milky Way as an eye or a plain camera sees it: pale starlight, dimmed and browned by dust. No coloured clouds."""
     y, x = np.mgrid[0:n, 0:n].astype(np.float32) / n - .5
-    wx, wy = fbm2(n, 3, 6, 1), fbm2(n, 3, 6, 2)
-    u = (x * .80 + y * .60) + (wx - .5) * .30            # distance across the band
-    v = (-x * .60 + y * .80)
-    band = np.exp(-(u / .20) ** 2) * (.75 + .5 * fbm2(n, 4, 7, 3)) + .30 * np.exp(-(u / .42) ** 2)
-    cloud = warp2(fbm2(n, 5, 9, 4), wx, wy, .22)
-    dust = warp2(fbm2(n, 4, 9, 5, .6, True), wy, wx, .30)
-    lane = smooth(dust, .50, .74) * np.exp(-((u + .03) / .20) ** 2)
-    light = band * (.35 + 1.15 * smooth(cloud, .30, .75)) * (1 - .88 * lane)
-    warm = np.array([1.0, .80, .60]); cool = np.array([.52, .68, 1.0])
-    mixv = smooth(fbm2(n, 3, 5, 6), .35, .65)[..., None]
-    col = light[..., None] * (warm * mixv + cool * (1 - mixv)) * .52
-    red = smooth(warp2(fbm2(n, 6, 9, 7), wx, wy, .25), .56, .82) * np.exp(-((u - .02) / .22) ** 2) * (1 - .8 * lane)
-    blu = smooth(warp2(fbm2(n, 5, 8, 8), wy, wx, .25), .57, .85) * np.exp(-((u + .10) / .30) ** 2)
-    col += red[..., None] * np.array([.62, .17, .22]) + blu[..., None] * np.array([.10, .26, .58])
-    col += lane[..., None] * band[..., None] * np.array([.055, .028, .016])
-    lum = col.mean(-1, keepdims=True); col = lum + (col - lum) * .82                   # photographic, not painted
-    col = 1.05 * np.maximum(col, 0) ** 1.75 / (.42 + np.maximum(col, 0) ** .9)
-    grit = fbm2(n, 160, 3, 88)[..., None]; col = col * (.62 + .76 * grit)
-    return (col + np.array([.006, .009, .020])).astype(np.float32), light
+    wx, wy = fbm2(n, 3, 7, 1), fbm2(n, 3, 7, 2)
+    u = (x * .80 + y * .60) + (wx - .5) * .13; v = -x * .60 + y * .80
+    band = np.exp(-np.abs(u / .115) ** 1.7) + .16 * np.exp(-(u / .27) ** 2)
+    band = band * (.72 + .56 * smooth(fbm2(n, 5, 8, 3), .3, .7))
+    dust = warp2(fbm2(n, 5, 10, 5, .60, True), wy, wx, .20); fine = warp2(fbm2(n, 13, 9, 15, .62), wx, wy, .10)
+    mid = np.exp(-((u + .012 + .05 * (wy - .5)) / .060) ** 2)
+    tau = 3.4 * mid * smooth(dust * .62 + fine * .38, .44, .70) + 1.3 * np.exp(-(u / .15) ** 2) * smooth(fine * .5 + dust * .5, .50, .74)
+    core = np.exp(-(u / .09) ** 2)[..., None]
+    base = np.array([1.0, .925, .82]) * core + np.array([.90, .95, 1.0]) * (1 - core)
+    col = band[..., None] * base * np.exp(-tau[..., None] * np.array([.88, 1.0, 1.12]))   # dust takes blue light first
+    light = band * np.exp(-tau)
+    grain = .70 + .6 * fbm2(n, 1100, 1, 41, .8)[..., None]                               # the glow is made of countless faint stars
+    col = .40 * col ** 1.25 * grain + np.array([.0075, .0085, .0115])                                     # near-black, faint airglow
+    return col.astype(np.float32), light
 
 
 def paint_stars(img, ppd, cx, cy, fld, n, seed, scale=1.0, dens=None):
@@ -302,9 +300,9 @@ def paint_stars(img, ppd, cx, cy, fld, n, seed, scale=1.0, dens=None):
     x, y = r.uniform(3, N - 4, n), r.uniform(3, N - 4, n)
     if dens is not None:
         d = dens[(y * dens.shape[0] / N).astype(int), (x * dens.shape[1] / N).astype(int)]
-        k = r.random(n) < .18 + .82 * np.clip(d / np.percentile(dens, 98), 0, 1); x, y = x[k], y[k]
-    b = np.minimum(.085 * (r.pareto(1.25, len(x)) + .42), 1.35) * scale
-    tint = np.array([[1, .80, .62], [1, .95, .90], [.76, .86, 1]])[r.choice(3, len(x), p=[.32, .36, .32])]
+        k = r.random(n) < .10 + .90 * np.clip(d / np.percentile(dens, 98), 0, 1); x, y = x[k], y[k]
+    b = np.minimum(.058 * (r.pareto(1.15, len(x)) + .42), 1.5) * scale
+    tint = np.array([[1, .89, .77], [1, .97, .93], [.89, .94, 1]])[r.choice(3, len(x), p=[.30, .45, .25])]
     xi, yi = x.astype(int), y.astype(int)
     for dy in (-1, 0, 1, 2):
         for dx in (-1, 0, 1, 2):
@@ -316,7 +314,7 @@ def paint_stars(img, ppd, cx, cy, fld, n, seed, scale=1.0, dens=None):
     for xx, yy, mag, bv in zip(X[m], Y[m], d[m, 2], d[m, 3]):
         px, py = (xx + fld / 2) * ppd, (yy + fld / 2) * ppd
         F = 10 ** (-0.4 * (mag - 6)); sg = 1.25 + 1.0 * F ** .20; R = int(sg * 26)
-        c = np.array([.74, .85, 1]) if bv < .2 else np.array([1, .95, .88]) if bv < .9 else np.array([1, .74, .52])
+        c = np.array([.82, .90, 1]) if bv < .2 else np.array([1, .96, .91]) if bv < .9 else np.array([1, .83, .66])
         x0, x1, y0, y1 = max(int(px) - R, 0), min(int(px) + R, N), max(int(py) - R, 0), min(int(py) + R, N)
         if x1 <= x0 or y1 <= y0:
             continue
@@ -336,21 +334,20 @@ def cached(name, fn):
     return np.load(f)
 
 
-TELE = (1.30, .30, 1.8, 1500)                           # telescope field: centre x, y (deg), size, pixels per degree
+TELE = (-.42, .62, 1.8, 1500)                           # telescope field: centre x, y (deg), size, pixels per degree
 
 
 def make_sky():
     g, light = make_glow(); n = int(FIELD * PPD)
-    img = cv2.resize(g, (n, n), interpolation=cv2.INTER_CUBIC); paint_stars(img, PPD, 0, 0, FIELD, 620000, 9, 1.0, light)
+    img = cv2.resize(g, (n, n), interpolation=cv2.INTER_CUBIC); paint_stars(img, PPD, 0, 0, FIELD, 2200000, 9, 1.0, light)
     return tone(img)
 
 
 def make_tele():
     g, light = make_glow(); cx, cy, f, ppd = TELE; k = g.shape[0] / FIELD
     x0, y0, m = int((cx - f / 2 + FIELD / 2) * k), int((cy - f / 2 + FIELD / 2) * k), int(f * k)
-    n = int(f * ppd); sub = cv2.GaussianBlur(cv2.resize(g[y0:y0 + m, x0:x0 + m], (n, n), interpolation=cv2.INTER_CUBIC), (0, 0), 3)
-    sub *= .8 + .4 * cv2.resize(fbm2(1024, 9, 6, 77), (n, n))[..., None]
-    sub = 1.15 * np.maximum(sub, 0) ** 1.5; paint_stars(sub, ppd, cx, cy, f, 42000, 19, 2.6)
+    n = int(f * ppd); sub = 1.1 * cv2.GaussianBlur(cv2.resize(g[y0:y0 + m, x0:x0 + m], (n, n), interpolation=cv2.INTER_CUBIC), (0, 0), 11) * .55
+    paint_stars(sub, ppd, cx, cy, f, 60000, 19, 5.5)
     return tone(sub)
 
 
@@ -361,7 +358,7 @@ def mips(a, n=7):
     return out
 
 
-SKY, SCOPE = mips(cached("sky3", make_sky)), mips(cached("scope4", make_tele), 5)
+SKY, SCOPE = mips(cached("sky8", make_sky)), mips(cached("scope11", make_tele), 5)
 _X0, _Y0 = np.meshgrid((np.arange(QW, dtype=np.float32) + .5) / Q - 540, (np.arange(QH, dtype=np.float32) + .5) / Q - 1000)
 
 
@@ -389,7 +386,7 @@ def lensed(ppd, look, lens=None, te=0.0, shadow=0.0, tex=None, y1=None, field=(0
         out[b] += _remap32(tex[L], X[b] / 2 ** L, Y[b] / 2 ** L, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) * np.maximum(wg[b], 0)[..., None]
     if te > 0:                                           # near the hole, light from the whole sky is squeezed in: use its average colour
         r = np.sqrt(r2); far = np.abs(r - te * te / r); g = smooth(far, 5.0, 14.0)[..., None]
-        out = out * (1 - g) + g * np.array([150, 158, 196], np.float32)
+        out = out * (1 - g) + g * np.array([140, 134, 126], np.float32)
     if shadow > 0:
         out *= np.clip((r - shadow) * ppd * Q + .5, 0, 1)[..., None]
     return np.clip(out, 0, 255).astype(np.uint8)
@@ -421,7 +418,7 @@ def ridge(seed, base, amp, rough, n=None):
 
 
 SHORE = 1262.0
-LAYERS = [(21, 1185, 170, .50, (30, 36, 62), (52, 56, 86)), (22, 1222, 120, .50, (20, 25, 46), (40, 45, 72)), (23, 1246, 62, .52, (11, 14, 28), (24, 29, 50))]
+LAYERS = [(21, 1185, 170, .50, (21, 23, 28), (34, 36, 41)), (22, 1222, 120, .50, (14, 16, 20), (25, 27, 32)), (23, 1246, 62, .52, (8, 9, 12), (16, 17, 21))]
 FARPROF = [ridge(a, b, c, d) for a, b, c, d, _, _ in LAYERS]
 _tr = np.random.default_rng(5)
 LIGHTS = [(float(x), float(_tr.uniform(1, 13)), float(_tr.uniform(.5, 1.25)), int(_tr.integers(0, 3)), float(_tr.uniform(0, 6)))
@@ -467,12 +464,12 @@ def water(up, yl, T, rough, y2=1920):
     sx = xx + w * amp * Q * .55; sy = a - (yy * .92 + 2) + (w * amp * 1.5 - amp * .6 * rough) * Q * np.clip(d / 24, 0, 1)
     ref = _remap32(up, sx, np.clip(sy, 0, a - 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
     fres = np.clip(.80 - .46 * near - .16 * w * (.4 + rough), .10, .95)[..., None]
-    deep = np.array([5, 12, 24], np.float32) + np.array([5, 13, 18], np.float32) * near[..., None]
+    deep = np.array([5, 8, 11], np.float32) + np.array([4, 7, 9], np.float32) * near[..., None]
     out = ref * fres + deep * (1.1 + .30 * w[..., None] * (.4 + .8 * rough))
     if rough > .01:
         fine = m(6.5, 31 * T, 40 * T)
         foam = np.clip(w - 1.0, 0, 1.5) * rough * np.clip(d / 30, 0, 1) * np.clip(.10 + .60 * n2 + .65 * fine, 0, 1.3) * (1 - .72 * near)
-        out += foam[..., None] * np.array([92, 112, 130])
+        out += foam[..., None] * np.array([98, 104, 108])
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
@@ -505,7 +502,7 @@ def make_front():
 FRONT_A = cached(f"front4_{QW}", make_front)
 
 
-def front(img, dy=0.0, rim=(70, 78, 120)):
+def front(img, dy=0.0, rim=(62, 64, 72)):
     y0 = int((1160 + dy) * Q); m = min(FRONT_A.shape[0], QH - y0); a = FRONT_A[:m].astype(np.float32) / 255
     e = np.clip(a - np.roll(a, int(2.2 * Q), axis=0), 0, 1)[..., None]
     img[y0:y0 + m] = np.clip(img[y0:y0 + m] * (1 - a[..., None]) + a[..., None] * np.array([3, 4, 9]) + e * np.array(rim) * .55, 0, 255).astype(np.uint8)
@@ -514,7 +511,7 @@ def front(img, dy=0.0, rim=(70, 78, 120)):
 
 def vista(T, lens, te, shadow, look, ppd=250, shore=SHORE, rough=0.0, lights=1.0, dy=0.0):
     up = lensed(ppd, look, lens, te, shadow, y1=shore + 2)
-    haze = np.exp(-((_Y0[:len(up), :1] + 1000 - 1215) / 120) ** 2)[..., None] * np.array([20, 24, 44], np.float32)
+    haze = np.exp(-((_Y0[:len(up), :1] + 1000 - 1215) / 120) ** 2)[..., None] * np.array([17, 17, 18], np.float32)
     up = far_land(np.clip(up + haze, 0, 255).astype(np.uint8), 1.0, lights, T)
     img = np.empty((QH, QW, 3), np.uint8); a = int(shore * Q); img[:a] = up[:a]
     img[a:] = water(up[:a], shore, T, rough)[:QH - a]
@@ -527,12 +524,12 @@ def vista(T, lens, te, shadow, look, ppd=250, shore=SHORE, rough=0.0, lights=1.0
         dp = yy - pr[None]; rel = np.clip(dp / np.maximum(shore - pr[None], 1), 0, 1)
         tx = _remap32(_wn, np.mod(x[None] * .42 + 5 * T + dp * .05, 512) * np.ones_like(dp), np.mod(dp * 1.6 - 40 * T, 512) * np.ones((1, QW), np.float32), cv2.INTER_LINEAR)
         mir = img[a:a + 1].astype(np.float32)            # blend into the colours of the sea at its foot
-        body = np.array([9, 20, 32]) + (1 - rel)[..., None] ** 2 * np.array([16, 40, 52]) + (tx * 7 * (1 - .5 * rel))[..., None]
+        body = np.array([9, 14, 18]) + (1 - rel)[..., None] ** 2 * np.array([18, 30, 35]) + (tx * 7 * (1 - .5 * rel))[..., None]
         body = body * (1 - rel[..., None] ** 2) + cv2.GaussianBlur(mir, (0, 0), 9) * rel[..., None] ** 2
         fo = np.clip(1.25 - dp / (5 + 11 * big * np.clip(1 + .5 * jag[None], .3, 3)), 0, 1) * np.clip(.62 + .5 * tx, 0, 1.2) + .5 * np.clip(tx - 1.15, 0, 1) * (1 - rel)
-        body = body + (fo * rough)[..., None] * np.array([150, 172, 196])
+        body = body + (fo * rough)[..., None] * np.array([158, 166, 172])
         spray = np.exp(-np.clip(-dp, 0, 200) / (9 * big + 1)) * (dp < 0) * big * np.clip(.5 + .4 * jag[None], 0, 1.3) * .30
-        out = img[y0:a] * (1 - al) + al * body + spray[..., None] * np.array([120, 140, 168])
+        out = img[y0:a] * (1 - al) + al * body + spray[..., None] * np.array([126, 133, 140])
         img[y0:a] = np.clip(out, 0, 255).astype(np.uint8)
     return front(img, dy)
 
@@ -699,7 +696,7 @@ def nb_index(T):
 def solar(T):
     """The planets being pulled away, as a 3D scene lit by the Sun."""
     t = T - T_PLAN
-    img = (lensed(150, (-1.2 + .05 * t, -.6)).astype(np.float32) * .42).astype(np.uint8)
+    img = (lensed(150, (2.9 + .05 * t, 2.3)).astype(np.float32) * .85).astype(np.uint8)
     vw = solar_view(T); n = nb_index(T); lay = Image.fromarray(img); cv = aggdraw.Draw(lay); cv.setantialias(True)
     def ln(P, col, a, w):
         for (xa, ya, za), (xb, yb, zb), al in zip(P, P[1:], a):
@@ -719,13 +716,13 @@ def solar(T):
     for z, nm, x, y in sorted(items, key=lambda q: -q[0]):
         k = 1500 / z; l = (sx - x, sy - y); m = math.hypot(*l) + 1e-6; L = (l[0] / m * .8, -l[1] / m * .8, .55)
         if nm == "Sun":
-            img = add_glow(img, x, y, 95 * k, (255, 170, 80), .75); img = add_glow(img, x, y, 24 * k, (255, 236, 200), 3.2)
+            img = add_glow(img, x, y, 95 * k, (255, 232, 205), .55); img = add_glow(img, x, y, 24 * k, (255, 250, 242), 3.2)
         elif nm == "Jupiter":
             img = add_sprite(img, ball(JUP, 62 * k * Q, L, .5 + .2 * t, .06), x, y)
         elif nm == "Saturn":
             img = add_sprite(img, saturn(44 * k * Q, L), x, y)
         elif nm == "Earth":
-            img = add_sprite(img, ball(mp.EARTH_TEX, 15 * k * Q, L, t, .3, atm=(90, 160, 255)), x, y)
+            img = add_sprite(img, ball(EARTH, 15 * k * Q, L, t, .3, atm=(120, 165, 225)), x, y)
         else:
             img = add_sprite(img, ball(mp.MOON_TEX * np.array([1.3, .75, .5]), 11 * k * Q, L, t, .3), x, y)
     bx, by, bz = ppt(vw, NB[n - 1, 5]); return spot_lens(img, bx, by, 74 * 1500 / bz, 25 * 1500 / bz)
@@ -743,7 +740,7 @@ _la, _lo = np.arcsin(np.clip(E0[:, 1] / _rad, -1, 1)), np.arctan2(E0[:, 0], E0[:
 _tu = ((_lo + 1.2 + math.pi) / TAU * mp.TW).astype(int) % mp.TW; _tv = np.clip(((math.pi / 2 - _la) / math.pi * mp.TH).astype(int), 0, mp.TH - 1)
 SURF = np.arange(NP) < NS_
 _dp = np.clip((1 - _rad) / .75, 0, 1)[:, None]
-ECOL = np.where(SURF[:, None], mp.EARTH_TEX[_tv, _tu], np.array([196, 52, 12]) * (1 - _dp) + np.array([252, 158, 66]) * _dp).astype(np.float32)
+ECOL = np.where(SURF[:, None], EARTH[_tv, _tu], np.array([196, 52, 12]) * (1 - _dp) + np.array([252, 158, 66]) * _dp).astype(np.float32)
 CRUST = mp.fbm([E0[:, 0], E0[:, 1], E0[:, 2]], 3.2, 5, 8).astype(np.float32)
 CRUST = np.abs(CRUST - .5)                               # small along winding lines: these crack first
 
@@ -773,7 +770,7 @@ def tear_view(T):
 
 def breakup(T):
     P, c, foc, z, w, t = tear_view(T)
-    img = (lensed(170, (1.6 - .06 * t, .9)).astype(np.float32) * .55).astype(np.uint8)
+    img = (lensed(170, (-2.8 - .06 * t, -2.0)).astype(np.float32) * .85).astype(np.uint8)
     x, y = 540 + (P[:, 0] - foc[0]) * z, 1050 - (P[:, 1] - foc[1]) * z; bx, by = 540 - foc[0] * z, 1050 + foc[1] * z
     l = np.array([-.62, .42, .66]); l /= np.linalg.norm(l)
     lam = .05 + 1.0 * np.clip(E0 @ l, 0, 1) ** .85; heat = ss((t - .7) / 3.2)
@@ -797,7 +794,7 @@ def breakup(T):
     img = np.clip(img * (1 - al) + lay * al, 0, 255).astype(np.uint8)
     g0 = 1 - ss((t - .3) / .7)                           # the whole planet first
     if g0 > .004:
-        img = add_sprite(img, ball(mp.EARTH_TEX, z * Q, l, 1.2, 0, .03, (90, 160, 255)), 540 + (c[0] - foc[0]) * z, 1050 - (c[1] - foc[1]) * z, g0)
+        img = add_sprite(img, ball(EARTH, z * Q, l, 1.2, 0, .03, (120, 165, 225)), 540 + (c[0] - foc[0]) * z, 1050 - (c[1] - foc[1]) * z, g0)
     if heat > 0:                                         # glow of the hot debris
         sm = cv2.resize(lay, (QW // 6, QH // 6), interpolation=cv2.INTER_AREA).astype(np.float32); hotm = np.clip(sm[..., :1] - sm[..., 2:] * 1.1, 0, 255) / 255
         gl = cv2.GaussianBlur(sm * hotm, (0, 0), 5) * .45 + cv2.GaussianBlur(sm * hotm, (0, 0), 20) * .75
@@ -822,7 +819,7 @@ def picture(T):
         t = T - T_PATCH; n = lerp(60, 48, clamp(t / 6)); ppd = lerp(620, 1080, ss((t - .3) / 4.5))
         c = (TELE[0] + .02 * t, TELE[1]); img = lensed(ppd, c, (.17 - .052 * t, .07 - .02 * t), theta_e(n), SHADOW / n, SCOPE, field=TELE)
         r = np.hypot(_X0, _Y0 - 50); m = np.clip((432 - r) / 5, 0, 1); ed = np.exp(-((r - 436) / 5) ** 2)
-        return np.clip(img * (m * (1 - .45 * np.clip(r / 432, 0, 1) ** 4))[..., None] + ed[..., None] * np.array([34, 40, 58]) + (1 - m)[..., None] * np.array([2, 3, 7]), 0, 255).astype(np.uint8)
+        return np.clip(img * (m * (1 - .45 * np.clip(r / 432, 0, 1) ** 4))[..., None] + ed[..., None] * np.array([38, 40, 44]) + (1 - m)[..., None] * np.array([2, 2, 3]), 0, 255).astype(np.uint8)
     if T < T_RING:
         t = T - T_SEA; k = ss((t - .5) / 5.0); n = lerp(44, 14, clamp(t / 6))
         sh = lerp(SHORE, 1118, k)
@@ -835,7 +832,7 @@ def picture(T):
         t = T - T_SAFE
         return push(vista(T, None, 0, 0, (.2 + .01 * t, -.2)), 1.075 - .012 * t, 480, 1200)
     t = T - T_END                                        # falling toward Jupiter
-    R = 470 * (1 + .10 * t + .05 * t * t); img = (lensed(170, (-1.4, .5)).astype(np.float32) * .55).astype(np.uint8)
+    R = 470 * (1 + .10 * t + .05 * t * t); img = (lensed(170, (2.6, 2.2)).astype(np.float32) * .85).astype(np.uint8)
     return big_ball(img, JUP, 600, 1240 + 60 * t, R, (-.62, .45, .62), .22 + .03 * t, .10, (150, 128, 104))
 
 
