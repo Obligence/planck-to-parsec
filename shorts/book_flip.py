@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Why you can't flip a book without it twisting. Planck to Parsec #41. A computed simulation.
+"""Why you can't flip a book without it twisting. Planck to Parsec #40. A computed simulation.
 Free rotation of a rigid body (Euler's equations). Book: uniform 24 x 16 x 3 cm. Its moments of inertia are smallest
 about the spine direction, largest about the axis through the covers; end over end is the one in between, and unstable:
 growth per turn = exp(2 pi sqrt((I2-I1)(I3-I2)/(I1 I3))) = 43 for this book. The tosses start with a 10 degree wobble.
