@@ -198,3 +198,32 @@ approved its preview, and never change or delete other videos on the channel unl
 - **S3** Parts 1 and 2 end with a teaser for the next part (the viewer question stays on screen and in the pinned comment). Part 3 pays off the story with a settled ending, then the spoken viewer question (no loop, see G3).
 - **S4** In `log.md` mark parts in the topic column as "<series name> - Part k/3". A series is in progress if Part 1 or 2 is logged and Part 3 is not.
 - **S5** While a series is in progress, do not offer three new topics: send the plan for the next part (title, what it covers, opening line and hook text, ending line) and ask Reza for "go" or changes.
+
+## 9. What the analytics say (review of 2026-12-27, approved by Reza)
+
+Based on 35 videos and about 36,000 views, 17 November to 24 December. Where this section is more specific than earlier
+ones, it wins. The numbers are small, so review it again after the next 10 videos.
+
+**What we saw**
+- 88% of views come from the Shorts feed, 1% from subscribers; about 1.5 new subscribers per 1,000 views.
+- Typical video: 55% stay instead of swiping (engaged views / views), about 65% watched, 1,000 to 1,500 views, nearly all on day one.
+- About 4 in 10 viewers are lost in the first 10 to 15 seconds; after that few leave.
+- Best watched: "you are there" stories about one extreme object (Interstellar's black hole 121%, the 716-spins star 102%).
+  Weakest: abstract quantum and encryption topics (median 430 views), lists of three, multi-part series.
+- Length made no difference to views (two of the top three run over 70 s). Do not cut a good story just to be short.
+- Space news with the searched words in the title keeps getting views from search ("closest black hole to Earth").
+- Comments per video did not rise after the spoken closing question was added (about 1.3 before, 0.8 after).
+
+**Rules**
+- **A1 First 10 seconds:** the most striking picture of the whole video comes first. By the second line, promise something
+  still to come. No definitions, set-up or background before about 12 s; explain only once the viewer wants to know.
+- **A2 "You are there":** prefer "what you'd see if..." with the viewer inside the scene, one object, rising stakes,
+  one continuous story. Avoid lists and step-by-step structures.
+- **A3 Topics:** about three in four videos on black holes and extreme space, the rest on everyday physics that can be seen.
+  Pause abstract quantum topics and series unless Reza asks. Use computed simulations where possible.
+- **A4 Space news:** act within a day or two and put the words people search for in the title.
+- **A5 Ending test:** for the next 10 videos, end the narration with a short, true reason to subscribe that names the next
+  video (shown in gold), instead of a spoken question. The viewer question stays as the pinned comment and the description's
+  last line. Compare subscribers per 1,000 views with the earlier 1.5.
+- **A6 Pace:** at most one video a day; put the time into the opening.
+- **Goals for the next 10 videos:** 65% stay, 90% average watched, 3 subscribers per 1,000 views. Check each video 48 hours after upload.
