@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure the speed of light with chocolate. Planck to Parsec #41. Computed illustration.
+"""Measure the speed of light with chocolate. Planck to Parsec #42. Computed illustration.
 Oven: an ideal metal box 31.1 x 33 cm with one standing-wave pattern at 2.45 GHz (5 half waves across, 1 deep), a true
 solution of the wave equation: kx = sqrt(k^2 - (pi/33 cm)^2), so the strong places are pi/kx = 6.23 cm apart.
 Estimate: 0.062 m x 2 x 2.45e9 /s = 3.04e8 m/s (true 299,792,458; 1.3% high, because of the walls).
