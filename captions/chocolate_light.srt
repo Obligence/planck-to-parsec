@@ -1,0 +1,67 @@
+1
+00:00:00,350 --> 00:00:01,760
+You can measure the speed of
+
+2
+00:00:01,760 --> 00:00:03,270
+light with a bar of chocolate.
+
+3
+00:00:04,175 --> 00:00:06,265
+First, take the turntable out of your
+
+4
+00:00:06,265 --> 00:00:08,525
+microwave, so the chocolate stays still.
+
+5
+00:00:09,425 --> 00:00:11,931
+Inside, the waves bounce between the walls,
+
+6
+00:00:11,931 --> 00:00:14,495
+and settle into a pattern that stands still.
+
+7
+00:00:15,395 --> 00:00:18,087
+Heat it for about 20 seconds. Where the wave
+
+8
+00:00:18,087 --> 00:00:20,535
+is strongest, the chocolate melts first.
+
+9
+00:00:21,435 --> 00:00:24,398
+Now measure between the two closest melted
+
+10
+00:00:24,398 --> 00:00:27,785
+spots. That is half a wave, about 6 centimeters.
+
+11
+00:00:28,685 --> 00:00:30,923
+Double it, then multiply by the
+
+12
+00:00:30,923 --> 00:00:33,088
+frequency on the oven's label:
+
+13
+00:00:33,088 --> 00:00:35,615
+about 2.5 billion waves per second.
+
+14
+00:00:36,515 --> 00:00:38,825
+You get about 300 million meters per
+
+15
+00:00:38,825 --> 00:00:40,749
+second. The speed limit of the
+
+16
+00:00:40,749 --> 00:00:42,995
+universe, measured in your kitchen.
+
+17
+00:00:44,695 --> 00:00:45,905
+What number did you get?
