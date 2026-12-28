@@ -103,9 +103,10 @@ def main():
     ap.add_argument("--draft", action="store_true")
     ap.add_argument("--tail", type=float, default=1.3, help="seconds added after the last line (keep short: dead air at the end loses viewers)")
     ap.add_argument("--subtitles", action="store_true", help="burn the narration in as subtitles (off by default)")
+    ap.add_argument("--chunks", type=int, default=0, help="render in this many pieces, two at a time (for scenes with very uneven cost)")
     a = ap.parse_args()
     if a.draft:
-        os.environ["PS_SCALE"], os.environ["PS_FPS"] = "1", "30"
+        os.environ["PS_SCALE"] = "1"; os.environ.setdefault("PS_FPS", "30")   # PS_FPS=10 gives an even faster check
     scene = os.path.abspath(a.scene); work = os.path.join(ROOT, "build", a.slug); os.makedirs(work, exist_ok=True)
     os.makedirs(MODEL_DIR, exist_ok=True)
     for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
@@ -128,8 +129,15 @@ def main():
               open(f"{work}/knots.json", "w"))
     total = int(new[-1] * mod.FPS); half = total // 2
     print(f"length {new[-1]:.1f}s, {total} frames at {mod.W * mod.S}x{mod.H * mod.S}", flush=True)
-    procs = [subprocess.Popen([sys.executable, __file__, "--worker", scene, f"{work}/knots.json", str(f0), str(f1), f"{work}/{n}.mp4"])
-             for n, f0, f1 in (("a", 0, half), ("b", half, total))]
+    if a.chunks:   # many short pieces, two at a time: fair when some scenes render much slower than others
+        step = total // a.chunks + 1; pieces = [(f"p{i:03d}", i * step, min((i + 1) * step, total)) for i in range(a.chunks) if i * step < total]
+        code = "import sys,subprocess,os\nfor j in sys.argv[4:]:\n n,a,b=j.split(':'); o=f'{sys.argv[3]}/{n}.mp4'\n try: os.close(os.open(o+'.lock',os.O_CREAT|os.O_EXCL))\n except FileExistsError: continue\n subprocess.run([sys.executable,sys.argv[1],'--worker',sys.argv[2],f'{sys.argv[3]}/knots.json',a,b,o],check=True)"
+        for f in os.listdir(work):
+            if f.startswith("p") and (f.endswith(".mp4") or f.endswith(".lock")): os.remove(f"{work}/{f}")
+        procs = [subprocess.Popen([sys.executable, "-c", code, os.path.abspath(__file__), scene, work] + [f"{n}:{f0}:{f1}" for n, f0, f1 in pieces]) for _ in range(2)]
+    else:
+        pieces = [("a", 0, half), ("b", half, total)]
+        procs = [subprocess.Popen([sys.executable, __file__, "--worker", scene, f"{work}/knots.json", str(f0), str(f1), f"{work}/{n}.mp4"]) for n, f0, f1 in pieces]
     audio = [sys.executable, f"{HERE}/make_audio.py", f"{work}/knots.json", work, f"{work}/sound.wav"]
     if a.impact is not None:
         audio += [f"{float(np.interp(a.impact, K, new)):.2f}", a.mood]
@@ -138,7 +146,7 @@ def main():
     run(audio)
     if any(p.wait() != 0 for p in procs):
         sys.exit("render failed")
-    open(f"{work}/list.txt", "w").write("file 'a.mp4'\nfile 'b.mp4'\n")
+    open(f"{work}/list.txt", "w").write("".join(f"file '{n}.mp4'\n" for n, _, _ in pieces))
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{work}/list.txt", "-c", "copy", f"{work}/v.mp4"])
     out = f"{work}/draft.mp4" if a.draft else f"{ROOT}/videos/{a.slug}.mp4"
     os.makedirs(os.path.dirname(out), exist_ok=True)
