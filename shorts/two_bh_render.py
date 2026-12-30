@@ -62,14 +62,18 @@ def disc_light(rho, phi, g, rin, rout, t, hue, n):
     I = prof * dens * min(g, 1.9) ** 2.7
     a = min(1.0, (.35 + .62 * dens) * min(1., ed * 2.2)) if ed > 0 else 0.
     q = min(1.0, .33 * x ** -.75 * 1.55 * g)                 # hotter = whiter
+    if hue > 1.5:                                            # as eyes would see it: blue-white, because the gas is very hot
+        return I * (.62 + .30 * q), I * (.76 + .20 * q), I * 1.02, a
     if hue < .5:
         return I * 1.0, I * (.34 + .50 * q), I * (.07 + .62 * q * q), a
     return I * (.22 + .62 * q), I * (.44 + .48 * q), I * 1.05, a
 
 
 @njit(**FM)
-def trace(W, H, f, cx, cy, cam, R, c1, c2, n1, n2, d1, d2, t, sky, noise, gain, out):
+def trace(W, H, f, cx, cy, cam, R, c1, c2, n1, n2, d1, d2, t, sky, noise, gain, out, sq=1.0):
     """d1, d2 = (rin, rout, hue, brightness) of each disc."""
+    # sq > 1 squeezes the visible sky toward the plane between the holes (the last moments, see two_black_holes.py)
+    exx = c1[0] - c2[0]; eyx = c1[1] - c2[1]; ezx = c1[2] - c2[2]; elx = math.sqrt(exx * exx + eyx * eyx + ezx * ezx) + 1e-12; exx /= elx; eyx /= elx; ezx /= elx
     hS, wS = sky.shape[0], sky.shape[1]; sep = math.sqrt((c1[0] - c2[0]) ** 2 + (c1[1] - c2[1]) ** 2 + (c1[2] - c2[2]) ** 2)
     if sep > 1e4: sep = 0.0                                  # one hole only: the other is parked far away
     far0 = max(3.0 * sep, 60.0) + math.sqrt(cam[0] ** 2 + cam[1] ** 2 + cam[2] ** 2)
@@ -77,6 +81,8 @@ def trace(W, H, f, cx, cy, cam, R, c1, c2, n1, n2, d1, d2, t, sky, noise, gain, 
         for i in range(W):
             a = (i + .5 - cx) / f; b = -(j + .5 - cy) / f; l = 1 / math.sqrt(1 + a * a + b * b)
             vx = (R[0, 0] * a + R[1, 0] * b + R[2, 0]) * l; vy = (R[0, 1] * a + R[1, 1] * b + R[2, 1]) * l; vz = (R[0, 2] * a + R[1, 2] * b + R[2, 2]) * l
+            if sq > 1.001:
+                pq = (vx * exx + vy * eyx + vz * ezx) * (sq - 1); vx += pq * exx; vy += pq * eyx; vz += pq * ezx; pq = 1 / math.sqrt(vx * vx + vy * vy + vz * vz); vx *= pq; vy *= pq; vz *= pq
             x, y, z = cam[0], cam[1], cam[2]; tr = 1.0; cr = cg = cb = 0.0; dead = False
             s1 = (x - c1[0]) * n1[0] + (y - c1[1]) * n1[1] + (z - c1[2]) * n1[2]; s2 = (x - c2[0]) * n2[0] + (y - c2[1]) * n2[1] + (z - c2[2]) * n2[2]
             for st in range(420):
@@ -203,4 +209,54 @@ def figure(n_w, n_h, sc, R, L1, C1, L2, C2, sw, out):
                     for L, C in ((L1, C1), (L2, C2)):
                         c += 1.6 * C[q] * max(0., rx * L[0] + ry * L[1] + rz * L[2]) ** 22
                 out[j, i, q] = c
+    return out
+
+
+# ---------- your own gloves, seen from inside the helmet (camera coordinates: right, up, forward) ----------
+@njit(**FM)
+def hand(x, y, z, H):
+    """H: list of capsules (ax, ay, az, bx, by, bz, r0, r1, blend)."""
+    d = 9.0
+    for k in range(H.shape[0]):
+        h = H[k]; d = smin(d, cap(x, y, z, h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]), h[8])
+    return d
+
+
+@njit(**FM)
+def gloves(w, h, f, cx, cy, y0, H, L1, C1, L2, C2, amb, out):
+    """Perspective view of one glove; only picture rows from y0 down are computed. H is in the same units as the rays."""
+    mx = my = mz = 0.0; n = H.shape[0]
+    for k in range(n):
+        mx += (H[k, 0] + H[k, 3]) / (2 * n); my += (H[k, 1] + H[k, 4]) / (2 * n); mz += (H[k, 2] + H[k, 5]) / (2 * n)
+    R = 0.0
+    for k in range(n):
+        for q in (0, 3):
+            R = max(R, math.sqrt((H[k, q] - mx) ** 2 + (H[k, q + 1] - my) ** 2 + (H[k, q + 2] - mz) ** 2) + H[k, 6])
+    for j in range(h):
+        for i in range(w):
+            a = (i + .5 - cx) / f; b = -(j + y0 + .5 - cy) / f; l = 1 / math.sqrt(a * a + b * b + 1); a *= l; b *= l; c = l
+            tm = a * mx + b * my + c * mz; q2 = mx * mx + my * my + mz * mz - tm * tm
+            if q2 > R * R: continue
+            t = max(tm - math.sqrt(R * R - q2), .02); te = tm + math.sqrt(R * R - q2); mn = 9.0; hit = False
+            for k in range(60):
+                d = hand(a * t, b * t, c * t, H); mn = min(mn, d / t)
+                if d < .0008: hit = True; break
+                t += d * .9
+                if t > te: break
+            al = 1. if hit else max(0., 1 - mn * f)
+            if al <= 0 or al < out[j, i, 3]: continue
+            x = a * t; y = b * t; z = c * t; e = .002; d0 = hand(x, y, z, H)
+            nx = hand(x + e, y, z, H) - d0; ny = hand(x, y + e, z, H) - d0; nz = hand(x, y, z + e, H) - d0; m = math.sqrt(nx * nx + ny * ny + nz * nz) + 1e-9; nx /= m; ny /= m; nz /= m
+            ao = min(1., max(.2, hand(x + .05 * nx, y + .05 * ny, z + .05 * nz, H) / .05)); fre = max(0., 1 + nx * a + ny * b + nz * c) ** 3
+            fold = 1 + .10 * math.sin(150 * y + 60 * x) * math.sin(70 * z); kb = 0; db = 9.0
+            for k in range(H.shape[0]):
+                u = cap(x, y, z, H[k, 0], H[k, 1], H[k, 2], H[k, 3], H[k, 4], H[k, 5], H[k, 6], H[k, 7])
+                if u < db: db = u; kb = k
+            ab = .88 if kb == 0 else .26 if kb == 1 else .50
+            for q in range(3):
+                v = amb
+                for L, C in ((L1, C1), (L2, C2)):
+                    nl = nx * L[0] + ny * L[1] + nz * L[2]; v += C[q] * (max(0., .82 * nl + .18) ** 1.3 * fold + 1.2 * fre * max(0., nl + .4))
+                out[j, i, q] = v * ao * ab
+            out[j, i, 3] = al
     return out

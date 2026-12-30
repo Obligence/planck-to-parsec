@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""What you'd see floating between two giant black holes. Planck to Parsec #43. Computed views (two_bh_render.py).
+"""What you'd really see floating between two giant black holes. Planck to Parsec #43. One continuous first-person view.
 Source: Britzen et al., "Detection of a second jet within the nuclear core of Mrk 501" (MNRAS 2026), MPIfR press release 7 April 2026:
   period about 121 days, separation 250 to 540 Earth-Sun distances, may merge in as little as 100 years; the second hole is inferred, not seen.
 Our model pair sits inside that range: separation 450 au, period 121 days, so (Kepler) 8.3e8 Suns in all, 4.1e8 each, GM/c^2 = 4.1 au each.
   From the middle (225 au) each dark disc is 2 asin(5.196 x 4.1 / 225) = 10.8 degrees wide = 21 Moons (Moon 0.52 degrees).
-  Each moves at pi a / P = 6.7% of light speed = 20,000 km/s. Merger time by gravitational waves (Peters 1964) 92 years, falling as separation^4.
-  At a separation of 20 GM/c^2 (one hole's mass): about 35 days left, one lap takes about 9 days.
-Units in the scenes: GM/c^2 of one hole = 1, so 450 au = 111.
-The gas discs, their colours and the stars are simulated; the motion is sped up.
+  Tides across a 2 m body there: about 1e-11 m/s^2, so you feel nothing. Merger time (Peters 1964) 92 years, falling as separation^4.
+What the eyes see (two_bh_render.py): every pixel is a light ray traced back past both holes from the exact middle.
+  As the holes close in, their dark discs grow until only a strip of sky is left between them.
+  Last seconds (after the merger, inside the new hole): the strip is squeezed to a line, as computed for falls into a single black hole
+  (A. Hamilton, JILA: near the center the outside universe is squeezed into a thin, bright, blueshifted band). For a merger this is a simplification.
+  Light falling in to you gains energy: frequency x 1 / sqrt(1 - 2U), U = sum of GM/(r c^2), so the last starlight turns blue and bright.
+Units in the scenes: GM/c^2 of one hole = 1, so 450 au = 111. Gas and stars are simulated; time is sped up; stars are brightened.
 """
 import sys, math, subprocess, os
 import numpy as np
@@ -17,7 +20,7 @@ import cv2
 cv2.setNumThreads(1)
 import two_bh_render as br
 
-W, H, DUR = 1080, 1920, 57.0            # layout units; output is W*S x H*S
+W, H, DUR = 1080, 1920, 51.0            # layout units; output is W*S x H*S
 S = int(os.environ.get("PS_SCALE", "2"))   # 2 = 4K, 1 = 1080p
 FPS = int(os.environ.get("PS_FPS", "60"))
 POP = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
@@ -31,15 +34,15 @@ WHITE, CYAN, GOLD, RED = (255, 255, 255), (110, 225, 255), (255, 196, 92), (255,
 GREY = (170, 180, 205)
 
 CAPTIONS = [  # start, end, kicker, text (*...* = highlighted, | = line break)
-    (0.0, 5.5, None, "Two black holes. | *You're between them.*"),
-    (5.5, 12.0, "IN FRONT OF YOU", "20 times as wide | *as the Moon*"),
-    (12.0, 16.0, "BEHIND YOU", "Another one, | *just as big*"),
-    (16.0, 24.0, "20,000 KM PER SECOND", "They race. | *You hang still*"),
-    (24.0, 31.0, "YEAR AFTER YEAR", "They come | *closer*"),
-    (31.0, 37.0, "THE FINAL WEEKS", "Darkness on | *both sides*"),
-    (37.0, 43.0, "THEY MEET", "Exactly where | *you are*"),
-    (43.0, 52.0, "GALAXY MARKARIAN 501", "Maybe within | *100 years*"),
-    (52.0, 57.0, "@question", "*Next: the most* | *distant quasar*"),
+    (0.0, 5.0, None, "Two black holes. | *You're between them.*"),
+    (5.0, 11.0, "IN FRONT OF YOU", "A hole | *in the sky*"),
+    (11.0, 15.0, "BEHIND YOU", "*Another one*"),
+    (15.0, 21.0, "YOU FEEL NOTHING", "But they are | *getting bigger*"),
+    (21.0, 27.0, "FASTER AND FASTER", "They swing | *around you*"),
+    (27.0, 33.0, "DARKNESS ON BOTH SIDES", "The universe is | *a strip of light*"),
+    (33.0, 38.0, "THEY MERGE AROUND YOU", "The last light | *you'd ever see*"),
+    (38.0, 46.0, "GALAXY MARKARIAN 501", "Maybe within | *100 years*"),
+    (46.0, 51.0, "@question", "*Next: the most* | *distant quasar*"),
 ]
 
 
@@ -205,8 +208,8 @@ def put(img, sp, cx, cy, alpha=1.0, top=False):
 
 
 # ---------- the pictures ----------
-T_AHEAD, T_BACK, T_RACE, T_NEAR, T_WEEKS, T_MEET, T_GAL, T_END = [c[0] for c in CAPTIONS[1:]]
-T_TOUCH = T_MEET + 2.9                                  # the two become one
+T_AHEAD, T_BACK, T_FEEL, T_UP, T_STRIP, T_CLOSE, T_GAL, T_END = [c[0] for c in CAPTIONS[1:]]
+T_DARK = T_CLOSE + 4.4                                  # the last light goes out
 BUILD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "build", "two_black_holes")
 Q = 1.5 if S > 1 else 1.0                               # astronaut and glow are composed at Q x layout size
 QW, QH = int(W * Q), int(H * Q)
@@ -221,8 +224,8 @@ def cached(name, fn):
 
 
 SKY = cached("sky2", br.make_sky); NOISE = cached("noise1", br.make_noise)
-N1 = np.array([.25, .95, .10]); N1 /= np.linalg.norm(N1); N2 = np.array([-.30, .90, -.25]); N2 /= np.linalg.norm(N2)
-A_COL, B_COL = np.array([1.5, .88, .36]), np.array([.40, .78, 1.6])      # light of the two discs
+SOFT = cached("soft1", lambda: np.clip(cv2.GaussianBlur(SKY.astype(np.float32), (0, 0), 26) * 5.0, 0, 255).astype(np.uint8))      # the same sky, squeezed together
+N1 = np.array([.17, .10, 1.0]); N1 /= np.linalg.norm(N1); N2 = np.array([-.12, .20, 1.0]); N2 /= np.linalg.norm(N2)
 
 
 def look(cam, tg, up=(0, 1, 0), roll=0.0):
@@ -245,101 +248,82 @@ def theta(T, k, rate, th0):
     return float(np.interp(T, *_th[key]))
 
 
+KD = ([T_AHEAD, T_BACK, T_FEEL, T_UP, T_STRIP, T_CLOSE, T_CLOSE + 2.2, 99], [111, 104, 92, 38, 15.0, 10.6, 10.0, 10.0])
+KT = ([T_AHEAD, T_FEEL, T_UP, T_STRIP, T_CLOSE, T_DARK], [.02, .10, .95, 1.45, 2.2, 3.0])
+
+
 def shot(T):
-    """Everything about one moment: cam, basis, focal length, picture center, separation, orbit angle, discs, disc time, astronaut size."""
-    o = dict(cy=1060.0, fig=0.0, b1=.55, b2=.60, rin=4.4, t=2.6 * T, d=111.0, gain=2.3)
-    if T < T_AHEAD:                                      # both at once, from outside
-        t = T; o.update(d=58 - 1.4 * t, th=.98 + .085 * t, f=1230, fig=128 + 3 * t); cam = np.array([26 - 7 * t, 14 + 2 * t, -95 + 2.4 * t]); o.update(cam=cam, R=look(cam, (0, 0, 0)), cy=1050)
-        if os.environ.get("PS_COVER"):                   # the cover: room for the title above and the series number below
-            o.update(f=1010, cy=1085, fig=118)
-    elif T < T_BACK:                                     # through your eyes, toward the first one
-        t = T - T_AHEAD; o.update(th=.18 + .012 * t, f=lerp(640, 1350, ss(t / 4.6)))
-        u = np.array([math.cos(o["th"]), math.sin(o["th"]), 0]); o.update(cam=np.zeros(3), R=look((0, 0, 0), u, roll=.10 - .02 * t))
-    elif T < T_RACE:                                     # turn around
-        t = T - T_BACK; k = ss(t / 2.1); th = .18 + .012 * 6.5 + .012 * t; o.update(th=th, f=lerp(1350, 1300, k) - 620 * math.sin(math.pi * k)); u = np.array([math.cos(th), math.sin(th), 0]); w = np.array([0, 0, 1.])
-        o.update(cam=np.zeros(3), R=look((0, 0, 0), math.cos(math.pi * k) * u + math.sin(math.pi * k) * w, roll=-.03 * (1 - k) + .12 * k))
-    elif T < T_NEAR:                                     # from above the orbit
-        t = T - T_RACE; cam = np.array([10 - 2 * t, -44 + 2 * t, -112]); o.update(d=62, th=1.0 + 1.5 * t, f=960, cam=cam, R=look(cam, (0, 0, 0)), fig=92, t=2.6 * T, cy=1040)
-    elif T < T_WEEKS:                                    # through your eyes, following one hole while they spiral in
-        t = T - T_NEAR; d = interp(t, [0, 1, 3.5, 6, 7], [111, 106, 78, 48, 38]); th = theta(t, [0, 3, 7], [.12, .35, 1.1], .1)
-        u = np.array([math.cos(th), math.sin(th), 0]); up = np.array([-.18 * math.sin(th), .18 * math.cos(th), 1.])
-        o.update(d=d, th=th, f=760, cam=np.zeros(3), R=look((0, 0, 0), u, up), follow=True)
-    elif T < T_GAL:                                      # from close by: the last weeks and the meeting
-        t = T - T_WEEKS; tm = T_TOUCH - T_WEEKS; k = clamp(t / tm)
-        d = 23 * max(1 - k, 0) ** .42 if k < 1 else 0.0; d = max(d - .25, 0) if d < 3 else d
-        th = theta(t, [0, tm * .55, tm * .9, tm, 14], [.9, 1.7, 4.2, 7.5, 7.5], .8)
-        q = ss((T - T_TOUCH + 1.2) / 3.2); cam = np.array([9 - 1.0 * t, 9., -40.]) * lerp(1.0, 1.8, q)
-        o.update(d=d, th=th, f=1000, cam=cam, R=look(cam, (0, 0, 0)), fig=112 * (1 - ss((T - T_TOUCH + 1.0) / .75)))
+    """You are at the exact middle. psi, pit: where you look (turn around the orbit axis, and up toward it)."""
+    o = dict(cam=np.zeros(3), t=2.6 * T, cy=1040.0, single=False)
+    sway = lambda a, b: .012 * math.sin(a * T + b) + .008 * math.sin(1.7 * a * T + 2 * b)
+    if T < T_AHEAD:                                      # a glimpse of what is coming
+        o.update(d=12.6 - .22 * T, th=.62 + .20 * T, f=430); psi, pit = 0.0, math.pi / 2
+    elif T < T_END:
+        d = interp(T, *KD); th = theta(T, *KT, .4); o.update(d=d, th=th, sq=math.exp(4.6 * ss((T - T_CLOSE - .6) / 3.6))); k = ss((T - T_BACK - .1) / 2.2)
+        th_up = theta(T_UP + .2, *KT, .4); hold = ss((T - T_UP + .6) / 1.4); psi = lerp(th, th_up, hold) if T > T_UP - .6 else th; psi += math.pi * k
+        pit = math.pi / 2 * ss((T - T_UP - 2.4) / 2.6); o["f"] = interp(T, [T_AHEAD, T_AHEAD + 4.5, T_BACK, T_BACK + 1.2, T_FEEL, T_UP, T_UP + 4.5, T_DARK], [560, 1000, 1000, 640, 900, 560, 400, 400])
     else:                                                # the quasar
-        t = T - T_END; cam = np.array([4 + 2 * t, 17., -62 + 3.5 * t]); o.update(cam=cam, R=look(cam, (0, 0, 0), roll=.22), f=1000, d=0, th=0, single=True, t=5 * T)
-    return o
+        t = T - T_END; cam = np.array([4 + 2 * t, 17., -62 + 3.5 * t]); o.update(cam=cam, R=look(cam, (0, 0, 0), roll=.22), f=1000, d=0, th=0, single=True, t=5 * T); return o
+    psi += sway(.7, 0); pit += sway(.55, 1.0); h = np.array([math.cos(psi), math.sin(psi), 0]); z = np.array([0, 0, 1.0]); fw = math.cos(pit) * h + math.sin(pit) * z; up = -math.sin(pit) * h + math.cos(pit) * z
+    x = np.cross(fw, up); r = sway(.4, 2.0) + .05; c, s = math.cos(r), math.sin(r); o["R"] = np.array([c * x + s * up, c * up - s * x, fw]); return o
 
 
 def holes(o):
-    if o.get("single"):
-        return np.zeros(3), np.array([1e7, 0, 0.]), N1, N2
-    c = o["d"] / 2 * np.array([math.cos(o["th"]), math.sin(o["th"]), 0])
-    if o.get("follow"):                                  # tilt that keeps the disc in view while we follow it round
-        th = o["th"]; r, tn, z = np.array([math.cos(th), math.sin(th), 0]), np.array([-math.sin(th), math.cos(th), 0]), np.array([0, 0, 1.])
-        n = .97 * z + .24 * r + .10 * tn; return c, -c, n / np.linalg.norm(n), N2
-    return c, -c, N1, N2
+    if o["single"]:
+        n = np.array([.25, .95, .10]); n /= np.linalg.norm(n); return np.zeros(3), np.array([1e7, 0, 0.]), n, n
+    c = o["d"] / 2 * np.array([math.cos(o["th"]), math.sin(o["th"]), 0]); return c, -c, N1, N2
 
 
 def rays(T, o):
     w, h = int(W * TR), int(H * TR); out = np.zeros((h, w, 3), np.float32); c1, c2, n1, n2 = holes(o); d = o["d"]
-    rout = max(min(21.0, .33 * d + .6), 6.6); rin = lerp(3.05, o["rin"], ss((d - 12) / 14)); fade = 1.0 if d > 26 else lerp(1.7, 1.0, ss((d - 12) / 14)) * ss((d - 1.0) / 4)
-    d1, d2 = np.array([rin, rout, 0., o["b1"] * fade]), np.array([rin, rout, 1., o["b2"] * fade])
-    if o.get("single"):
-        d1 = np.array([4.0, 30., 1., 1.5]); d2 = np.array([4., 5., 1., 0.])
-    elif T_TOUCH < T < T_GAL:                            # a little gas left around the merged hole
-        d1 = np.array([10.5, 27., 0., 1.35 * ss((T - T_TOUCH - .02) / .9)]); d2 = d2 * 0
-    br.trace(w, h, o["f"] * TR, w / 2, o["cy"] * TR, np.asarray(o["cam"], float), o["R"], c1, c2, n1, n2, d1, d2, float(o["t"]), SKY, NOISE, o["gain"], out)
+    if o["single"]:
+        d1 = np.array([4.0, 30., 1., 1.5]); d2 = np.array([4., 5., 1., 0.]); g = 1.0
+    else:
+        rin = lerp(3.0, 4.4, ss((d - 12) / 14)); b = .75 * ss((d - 7.6) / 3) * (1 - ss((T - T_CLOSE) / 2.0) if T > T_AHEAD else 1); d1 = np.array([rin, min(21.0, .40 * d), 2., b]); d2 = d1.copy()
+        g = min(1 / math.sqrt(max(1 - 8 / d, .02)), 3.4) * (1 + 1.1 * ss((T - T_CLOSE - .3) / 3) if T > T_AHEAD else 1)     # light gains energy falling in to you
+    m = ss((o.get("sq", 1.0) - 1.15) / 4); sky = SKY if m < .004 else SOFT if m > .996 else cv2.addWeighted(SKY, 1 - m, SOFT, m, 0)
+    br.trace(w, h, o["f"] * TR, w / 2, o["cy"] * TR, np.asarray(o["cam"], float), o["R"], c1, c2, n1, n2, d1, d2, float(o["t"]), sky, NOISE, 2.6, out, o.get("sq", 1.0))
+    if g > 1.001:
+        g /= 1 / math.sqrt(1 - 8 / 111); q = o.get("sq", 1.0); out = np.maximum(out - .0022 * ss(g - 1), 0) * np.array([g ** .85, g ** 1.2, g ** 1.75], np.float32) * (1 + .16 * (q - 1) ** .55)
     return out
 
 
-_Y, _X = np.mgrid[0:int(H * TR), 0:int(W * TR)].astype(np.float32); _X = _X / TR - 540; _Y = _Y / TR
+def glove(side, T, lift):
+    """Capsules of one open glove (forearm, palm, fingers, thumb), in arm lengths; side -1 left, 1 right."""
+    q = side; s = lambda a, b: math.sin(a * T + b + q); wx, wy, wz = q * (.285 + .012 * s(.6, 0)), -.66 + .19 * lift + .012 * s(.8, 1), .60 + .012 * s(.5, 2)
+    tl = q * (-.16 + .06 * s(.45, 1)); P = []
+    def pt(u, v, w):                                     # hand frame: u across, v along the fingers, w toward the palm side
+        c, n = math.cos(tl), math.sin(tl); return wx + c * u + n * v, wy - n * u + c * v, wz + w + .22 * v
+    def add(a, b, r0, r1, k):
+        P.append((*pt(*a), *pt(*b), r0, r1, k))
+    P.append((q * .33, wy - .34, .30, *pt(0, -.06, 0), .085, .070, .001)); add((0, -.050, 0), (0, -.030, 0), .070, .070, .003)
+    for u in (-.026, 0, .026):
+        add((u, .01, 0), (u * 1.25, .085, 0), .036, .031, .02)
+    for i, (u, l) in enumerate(((-.043, .070), (-.015, .083), (.015, .080), (.043, .062))):
+        sp = u * (1.55 + .15 * s(.7, i)); cu = .020 + .014 * s(.5, i * .7); add((u, .098, 0), (sp, .098 + l * .62, cu * .5), .0205, .0190, .008); add((sp, .098 + l * .62, cu * .5), (sp * 1.10, .098 + l * 1.18, cu * 1.9), .0190, .0170, .004)
+    add((-q * .036, .012, .0), (-q * .078, .058, .012), .025, .022, .016); add((-q * .078, .058, .012), (-q * .094, .098, .022), .022, .019, .004)
+    return np.array(P)
 
 
-def ripple(img, t, cy):
-    """Waves in space after the meeting, drawn as moving distortions of the picture (hugely exaggerated)."""
-    x, y = _X, _Y - cy; r = np.hypot(x, y) + 1; ph = np.arctan2(y, x); front = 620 * t
-    a = 15 * math.exp(-t / 2.6) * np.clip((front - r) / 160, 0, 1) * np.exp(-np.clip(front - r, 0, 9999) / 900) * np.clip((r - 150) / 120, 0, 1)
-    k = a * np.sin(r / 26 - 24 * t + 2 * ph) / r
-    m = cv2.remap(img, ((x * (1 + k) + 540) * TR), ((y * (1 + k) + cy) * TR), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    return m * (1 + .030 * a * np.sin(r / 26 - 24 * t + 2 * ph + 1))[..., None]
-
-
-def astronaut(img, T, o):
-    """The figure hangs at the exact middle, lit by both discs."""
-    sc = o["fig"] * Q
-    if sc < 6:
+def hands(img, T, o):
+    """Your gloves, lit by the two glowing holes."""
+    lift = 1.0 if T < T_AHEAD else interp(T, [T_AHEAD, T_BACK + 2.5, T_FEEL + .8, T_UP - .5, T_UP + 1.6, T_DARK], [-.6, -.6, 1.0, .9, 1.0, .85])
+    if lift < -.5 or T > T_DARK + .1:
         return img
-    c1, c2, _, _ = holes(o); yaw, pit = 2.75 + .10 * math.sin(.35 * T), -.16 + .05 * math.sin(.5 * T); rol = .16 + .10 * math.sin(.27 * T + 1)
-    cy_, sy_, cp, sp, cr, sr = math.cos(yaw), math.sin(yaw), math.cos(pit), math.sin(pit), math.cos(rol), math.sin(rol)
-    # camera basis (right, up, forward) written in body coordinates; tm turns camera coordinates into body coordinates
-    M = np.array([[cy_, 0, sy_], [0, 1, 0], [-sy_, 0, cy_]]) @ np.array([[1, 0, 0], [0, cp, -sp], [0, sp, cp]]) @ np.array([[cr, -sr, 0], [sr, cr, 0], [0, 0, 1]])
-    R = (M @ np.diag([1, 1, -1.0])).T if False else np.array([M @ v for v in np.eye(3)])
-    L = [M @ (o["R"] @ (c / (np.linalg.norm(c) + 1e-9))) for c in (c1, c2)]; g = 1.0 if o["d"] > 18 else lerp(.35, 1, clamp(o["d"] / 18))
-    w, h = int(1.9 * sc), int(2.7 * sc); out = np.zeros((h, w, 4), np.float32); br.figure(w, h, sc, R, L[0], A_COL * g, L[1], B_COL * g, math.sin(.8 * T), out)
-    x0, y0 = int(QW / 2 - w / 2), int(o["cy"] * Q - h / 2); a = out[..., 3:]; reg = img[y0:y0 + h, x0:x0 + w]; reg[:] = reg * (1 - a) + out[..., :3] * a
-    return img
+    c1, c2, _, _ = holes(o); L = [o["R"] @ (c / np.linalg.norm(c)) for c in (c1, c2)]; p = .55 * ss((o["d"] - 8.3) / 4) + .02; C = np.array([.80, .92, 1.15]) * p * lerp(1.25, .9, clamp(o["d"] / 60))
+    k = Q * .75; y0 = int(1040 * k); w, h = int(W * k), int(H * k) - y0; out = np.zeros((h, w, 4), np.float32)
+    for s in (-1, 1):
+        br.gloves(w, h, 680. * k, w / 2, 1000. * k, y0, glove(s, T, lift), L[0], C, L[1], C, .012 + .11 * ss((T - T_CLOSE) / 2) * (T > T_AHEAD), out)
+    Y0 = int(1040 * Q); g = cv2.resize(out, (QW, QH - Y0), interpolation=cv2.INTER_LINEAR); a = np.clip(g[..., 3:], 0, 1); img[Y0:] = img[Y0:] * (1 - a) + g[..., :3] * a; return img
 
 
-# ---------- the galaxy Markarian 501 (illustration): a round old galaxy, then its core with two jets ----------
+# ---------- the galaxy Markarian 501 (illustration): a round old galaxy, zooming in ----------
 def galaxy(T):
-    t = T - T_GAL; z = math.exp(3.0 * ss((t - .6) / 4.2)); h, w = QH, QW; y, x = np.mgrid[0:h, 0:w].astype(np.float32); x = x / Q - 540; y = y / Q - 1060
+    t = T - T_GAL; z = math.exp(-1.6 + 3.6 * ss((t - .3) / 6.5)); h, w = QH, QW; y, x = np.mgrid[0:h, 0:w].astype(np.float32); x = x / Q - 540; y = y / Q - 1060
     R = look((0, 0, 0), (math.cos(2.2 + .01 * t), .35, math.sin(2.2 + .01 * t))); out = np.zeros((int(H * TR), int(W * TR), 3), np.float32); far = np.array([1e7, 0, 0.]); no = np.zeros(4)
     br.trace(out.shape[1], out.shape[0], 1500 * TR, out.shape[1] / 2, 1060 * TR, np.array([0, 0, 0.]), R, far, -far, N1, N2, no, no, 0., SKY, NOISE, 1.1, out)
     img = cv2.resize(out, (w, h), interpolation=cv2.INTER_CUBIC); c, s = math.cos(.5), math.sin(.5); X, Y = (c * x + s * y), (-s * x + c * y) / .80
-    r = np.hypot(X, Y) / z; k = ss((t - 2.4) / 2.0); g = 2.6 * np.exp(-5.2 * ((r + 1.2) / 95) ** .25 + 1.75) * (1 - .86 * k)
-    img = img * (1 - .5 * k) + (g / (1 + .25 * g))[..., None] * np.array([1.0, .83, .62], np.float32)
-    if k > 0:
-        for (an, wd, ln, col, br_, dl) in ((-.95, .085, 430, (.70, .84, 1.2), 1.5, 0), (-2.35, .075, 300, (1.25, .86, .50), 1.15, 1.6)):
-            q = ss((t - 2.8 - dl) / 1.5); ca, sa = math.cos(an), math.sin(an); u, v = ca * x + sa * y, -sa * x + ca * y; L = ln * q + 1
-            wid = 7 + wd * np.maximum(u, 0); n = 1 + .35 * np.sin(u / 23 - 3.0 * t + dl) + .2 * np.sin(u / 9.5 - 4.4 * t)
-            j = np.exp(-.5 * (v / wid) ** 2) * (7 / wid) ** .55 * np.clip(u / 10, 0, 1) * np.clip((L - u) / (.45 * L), 0, 1) * n * q * br_; img = img + j[..., None] * np.array(col, np.float32)
-        img = img + (2.2 * k * np.exp(-np.hypot(x, y) / 13))[..., None] * np.array([1, .95, .88], np.float32)
-    return img
+    r = np.hypot(X, Y) / z; g = 2.6 * np.exp(-5.2 * ((r + 1.2) / 95) ** .25 + 1.75); return img + (g / (1 + .25 * g))[..., None] * np.array([1.0, .83, .62], np.float32)
 
 
 _yy, _xx = np.mgrid[0:QH, 0:QW].astype(np.float32); _xx = _xx / Q - 540; _yy = _yy / Q
@@ -352,25 +336,35 @@ def bloom(img):
     g = .30 * cv2.GaussianBlur(b, (0, 0), 3) + .16 * cv2.GaussianBlur(b, (0, 0), 11) + .10 * cv2.GaussianBlur(b, (0, 0), 34); return img + cv2.resize(g, (QW, QH), interpolation=cv2.INTER_LINEAR)
 
 
+_vx = (np.abs(_xx / 590) ** 3.6 + np.abs((_yy - 975) / 1010) ** 3.6) ** (1 / 3.6)          # the helmet opening
+_vm = np.clip((1.0 - _vx) * 60, 0, 1)[..., None].astype(np.float32); _ve = (np.exp(-((_vx - 1.012) / .010) ** 2) * (.35 + .65 * np.clip((_yy - 300) / 1500, 0, 1)))[..., None].astype(np.float32)
+_vr = (np.exp(-((_vx - .93) / .016) ** 2) * np.clip(-(_xx + 180) / 300, 0, 1) * np.clip(1 - np.abs(_yy - 900) / 560, 0, 1))[..., None].astype(np.float32)
+
+
+def helmet(img, o):
+    b = float(np.clip(img[::16, ::16].mean() * 3.0, .02, .5)); c = np.array([.75, .88, 1.1], np.float32) * b
+    return img * _vm + _ve * c * .55 + (1 - _vm) * np.array([.010, .012, .016], np.float32) + _vr * c * .10
+
+
 def picture(T):
     if T_GAL <= T < T_END:
-        img = galaxy(T)
+        img = bloom(galaxy(T))
+    elif T_DARK + .25 < T < T_GAL:
+        img = np.zeros((QH, QW, 3), np.float32) + .0015
     else:
-        o = shot(T); img = rays(T, o)
-        if T_TOUCH < T < T_GAL:
-            img = ripple(img, T - T_TOUCH, o["cy"])
-        img = np.maximum(cv2.resize(img, (QW, QH), interpolation=cv2.INTER_CUBIC), 0) if (QW, QH) != (img.shape[1], img.shape[0]) else img
-        if o.get("single"):                              # the two narrow beams of a quasar
-            a = .22 + math.atan2(N1[0], N1[1]); x, y = _xx, _yy - o["cy"]; ca, sa = math.cos(a), math.sin(a); v, u = ca * x + sa * y, sa * x - ca * y; au = np.abs(u); w_ = 9 + .05 * au
-            j = np.exp(-.5 * (v / w_) ** 2) * (9 / w_) ** .6 * np.clip((au - 40) / 90, 0, 1) * np.exp(-au / 260) * (1 + .22 * np.sin(au / 31 - 9 * T)) * np.where(u > 0, .9, .45); img = img + j[..., None] * np.array([.62, .82, 1.25], np.float32)
-        img = astronaut(img, T, o)
-    img = bloom(img)
+        o = shot(T); img = rays(T, o); img = np.maximum(cv2.resize(img, (QW, QH), interpolation=cv2.INTER_CUBIC), 0) if (QW, QH) != (img.shape[1], img.shape[0]) else img
+        if o["single"]:
+            img = bloom(img)
+        else:
+            img = helmet(hands(bloom(img), T, o), o)
+    if T_DARK - .3 < T < T_GAL:
+        img = img * (1 - ss((T - T_DARK + .1) / .30))
     return 1 - np.exp(-1.45 * img)
 
 
 def backdrop(T):
     a = 1.0
-    for x in (T_AHEAD, T_RACE, T_NEAR, T_WEEKS, T_GAL, T_END):
+    for x in (T_AHEAD, T_GAL, T_END):
         a = min(a, ss(abs(T - x) / .25))
     img = np.clip(np.nan_to_num(picture(T)), 0, 1) * a * _vg; img = np.clip(img + .10 * (img - .5) * img * (1 - img) * 4, 0, 1)
     g = np.random.default_rng(int(T * 997)).normal(0, .55, (QH, QW, 1)).astype(np.float32)               # hides banding
@@ -385,55 +379,16 @@ def note(texts, s, a):
     texts.append((label_sprite(s, size=25, fill=(190, 196, 212)), 540, 1600, a * .9))
 
 
-def proj(o, p):
-    q = o["R"] @ (np.asarray(p, float) - o["cam"]); return 540 + o["f"] * q[0] / q[2], o["cy"] - o["f"] * q[1] / q[2], q[2]
-
-
-def arrow(d, x0, y0, x1, y1, col, a, w=6):
-    L = math.hypot(x1 - x0, y1 - y0) + 1e-6; u, v = (x1 - x0) / L, (y1 - y0) / L; line(d, [(x0, y0), (x1, y1)], rgba(col, a), w)
-    for s in (-1, 1):
-        line(d, [(x1, y1), (x1 - 22 * u + s * 15 * v, y1 - 22 * v - s * 15 * u)], rgba(col, a), w)
-
-
-_moon = {}
-
-
 def lab_all(d, T, texts):
-    note(texts, "computed view · you and the distances not to scale", win(T, -1, T_AHEAD, .2, .3))
-    a = win(T, T_AHEAD, T_BACK, .35, .2); note(texts, "computed view · gas and stars simulated", win(T, T_AHEAD, T_RACE, .35, .3))
-    b = a * ss((T - T_AHEAD - 3.0) / .6)
-    if b > .004:
-        o = shot(T); r = o["f"] * math.tan(math.radians(.26))
-        if S not in _moon:
-            n = int(40 * S); y, x = np.mgrid[0:n, 0:n]; q = np.hypot(x - n / 2 + .5, y - n / 2 + .5)
-            _moon[S] = q
-        circ(d, 250, 1420, r, rgba((226, 226, 220), b)); circ(d, 250 - .3 * r, 1420 - .2 * r, r * .28, rgba((186, 186, 184), b))
-        texts.append((label_sprite("the Moon, at the same scale", POP, 30, WHITE), 505, 1421, b))
-    a = win(T, T_RACE, T_NEAR, .35, .3)
+    note(texts, "computed view · seen through a dark visor", win(T, -1, T_AHEAD, .2, .3))
+    note(texts, "computed view · gas simulated · stars brightened", win(T, T_AHEAD, T_FEEL, .35, .3))
+    a = win(T, T_AHEAD + .4, T_BACK, .35, .3)
+    y = 92 * (shot(min(T, T_END - .01))["d"] / 111) ** 4 if T_FEEL < T < T_DARK else 0; y = y if T < T_STRIP else y * (.35 / 2.4) ** clamp((T - T_STRIP) / 6); a = win(T, T_FEEL + .3, T_CLOSE + .2, .35, .3)
     if a > .004:
-        o = shot(T); P = [proj(o, (o["d"] / 2 * math.cos(q / 120 * 2 * math.pi), o["d"] / 2 * math.sin(q / 120 * 2 * math.pi), 0)) for q in range(121)]
-        for i in range(0, 120, 2):
-            line(d, [P[i][:2], P[i + 1][:2]], rgba((150, 175, 225), .42 * a), 2.5)
-        b = a * ss((T - T_RACE - 3.6) / .5)
-        if b > .004:
-            for s in (1, -1):
-                x, y, _ = proj(o, (s * math.cos(o["th"]) * o["d"] / 2, s * math.sin(o["th"]) * o["d"] / 2, 0)); L = math.hypot(x - 540, y - o["cy"]); u, v = (x - 540) / L, (y - o["cy"]) / L
-                arrow(d, 540 + 105 * u, o["cy"] + 105 * v, 540 + 185 * u, o["cy"] + 185 * v, GOLD, b, 6)
-            texts.append((label_sprite("equal pulls cancel out", POP, 38, GOLD), 540, 1500, b))
-        note(texts, "sped up · one lap takes 121 days · not to scale", a)
-    a = win(T, T_NEAR, T_WEEKS, .35, .3)
-    if a > .004:
-        y = 92 * (shot(T)["d"] / 111) ** 4; s = f"{y:.0f} years left" if y >= 9.5 else f"{y:.1f} years left"
-        texts.append((label_sprite(s, POP, 50, WHITE), 540, 1470, a)); note(texts, "computed view · sped up", a)
-    a = win(T, T_WEEKS, T_TOUCH - .5, .35, .3)
-    if a > .004:
-        n = 92 * 365.25 * (shot(T)["d"] / 111) ** 4; s = f"{n:.0f} days left" if n >= 1.5 else "hours left"
-        texts.append((label_sprite(s, POP, 50, WHITE), 540, 1538, a))
-    note(texts, "simplified simulation · sped up · you not to scale", win(T, T_WEEKS, T_TOUCH, .35, .3))
-    note(texts, "simplified simulation · ripples hugely exaggerated", win(T, T_TOUCH + .2, T_GAL, .35, .3))
-    a = win(T, T_GAL, T_END, .35, .3); t = T - T_GAL; note(texts, "illustration · the second black hole has not been seen directly", a)
-    texts.append((label_sprite("first jet", POP, 34, (190, 220, 255)), 860, 760, a * ss((t - 3.8) / .5)))
-    texts.append((label_sprite("second jet:", POP, 34, GOLD), 235, 800, a * ss((t - 5.4) / .5))); texts.append((label_sprite("a second black hole?", POP, 34, GOLD), 235, 844, a * ss((t - 5.4) / .5)))
+        n = y * 365.25; s = f"{y:.0f} years left" if y >= 9.5 else f"{y:.0f} years left" if y >= 1.5 else f"{12 * y:.0f} months left" if y >= .16 else f"{n:.0f} days left" if n >= 1.5 else "hours left"
+        texts.append((label_sprite(s, POP, 44, WHITE), 540, 540, a))
+    note(texts, "computed view · simplified · sped up", win(T, T_FEEL, T_DARK, .35, .3))
+    note(texts, "illustration · the second black hole has not been seen directly", win(T, T_GAL, T_END, .35, .3))
 
 
 def lab_end(d, T, texts):
