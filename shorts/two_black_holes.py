@@ -41,7 +41,7 @@ CAPTIONS = [  # start, end, kicker, text (*...* = highlighted, | = line break)
     (21.0, 27.0, "FASTER AND FASTER", "They swing | *around you*"),
     (27.0, 33.0, "DARKNESS ON BOTH SIDES", "The universe is | *a strip of light*"),
     (33.0, 38.0, "THEY MERGE AROUND YOU", "The last light | *you'd ever see*"),
-    (38.0, 46.0, "GALAXY MARKARIAN 501", "Maybe within | *100 years*"),
+    (38.0, 46.0, "GALAXY MARKARIAN 501", "In as little as | *100 years*"),
     (46.0, 51.0, "@question", "*Next: the most* | *distant quasar*"),
 ]
 

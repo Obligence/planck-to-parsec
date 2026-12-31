@@ -232,26 +232,38 @@ def gloves(w, h, f, cx, cy, y0, H, L1, C1, L2, C2, amb, out):
     for k in range(n):
         for q in (0, 3):
             R = max(R, math.sqrt((H[k, q] - mx) ** 2 + (H[k, q + 1] - my) ** 2 + (H[k, q + 2] - mz) ** 2) + H[k, 6])
+    N = np.empty((n, 9)); ID = np.empty(n, np.int64)
     for j in range(h):
         for i in range(w):
             a = (i + .5 - cx) / f; b = -(j + y0 + .5 - cy) / f; l = 1 / math.sqrt(a * a + b * b + 1); a *= l; b *= l; c = l
             tm = a * mx + b * my + c * mz; q2 = mx * mx + my * my + mz * mz - tm * tm
             if q2 > R * R: continue
-            t = max(tm - math.sqrt(R * R - q2), .02); te = tm + math.sqrt(R * R - q2); mn = 9.0; hit = False
+            n_near = 0                                       # keep only the parts this ray passes close to (same picture, much faster)
+            for k in range(n):
+                ux = .5 * (H[k, 0] + H[k, 3]); uy = .5 * (H[k, 1] + H[k, 4]); uz = .5 * (H[k, 2] + H[k, 5]); hl = .5 * math.sqrt((H[k, 0] - H[k, 3]) ** 2 + (H[k, 1] - H[k, 4]) ** 2 + (H[k, 2] - H[k, 5]) ** 2) + H[k, 6] + .06
+                td = a * ux + b * uy + c * uz
+                if ux * ux + uy * uy + uz * uz - td * td < hl * hl:
+                    for q in range(9): N[n_near, q] = H[k, q]
+                    ID[n_near] = k; n_near += 1
+            if n_near == 0: continue
+            G = N[:n_near]
+            t = max(tm - math.sqrt(R * R - q2), .02); te = tm + math.sqrt(R * R - q2); mn = 9.0; hit = False; tn = t
             for k in range(60):
-                d = hand(a * t, b * t, c * t, H); mn = min(mn, d / t)
+                d = hand(a * t, b * t, c * t, G)
+                if d / t < mn: mn = d / t; tn = t
                 if d < .0008: hit = True; break
                 t += d * .9
                 if t > te: break
             al = 1. if hit else max(0., 1 - mn * f)
             if al <= 0 or al < out[j, i, 3]: continue
-            x = a * t; y = b * t; z = c * t; e = .002; d0 = hand(x, y, z, H)
-            nx = hand(x + e, y, z, H) - d0; ny = hand(x, y + e, z, H) - d0; nz = hand(x, y, z + e, H) - d0; m = math.sqrt(nx * nx + ny * ny + nz * nz) + 1e-9; nx /= m; ny /= m; nz /= m
-            ao = min(1., max(.2, hand(x + .05 * nx, y + .05 * ny, z + .05 * nz, H) / .05)); fre = max(0., 1 + nx * a + ny * b + nz * c) ** 3
+            t = tn                                           # soft edge pixels take the colour of the nearest glove surface
+            x = a * t; y = b * t; z = c * t; e = .002; d0 = hand(x, y, z, G)
+            nx = hand(x + e, y, z, G) - d0; ny = hand(x, y + e, z, G) - d0; nz = hand(x, y, z + e, G) - d0; m = math.sqrt(nx * nx + ny * ny + nz * nz) + 1e-9; nx /= m; ny /= m; nz /= m
+            ao = min(1., max(.2, hand(x + .05 * nx, y + .05 * ny, z + .05 * nz, G) / .05)); fre = min(max(0., 1 + nx * a + ny * b + nz * c), .8) ** 3
             fold = 1 + .10 * math.sin(150 * y + 60 * x) * math.sin(70 * z); kb = 0; db = 9.0
-            for k in range(H.shape[0]):
-                u = cap(x, y, z, H[k, 0], H[k, 1], H[k, 2], H[k, 3], H[k, 4], H[k, 5], H[k, 6], H[k, 7])
-                if u < db: db = u; kb = k
+            for k in range(n_near):
+                u = cap(x, y, z, G[k, 0], G[k, 1], G[k, 2], G[k, 3], G[k, 4], G[k, 5], G[k, 6], G[k, 7])
+                if u < db: db = u; kb = ID[k]
             ab = .88 if kb == 0 else .26 if kb == 1 else .50
             for q in range(3):
                 v = amb

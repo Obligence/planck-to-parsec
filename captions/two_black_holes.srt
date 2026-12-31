@@ -1,143 +1,139 @@
 1
-00:00:00,350 --> 00:00:01,815
-This is what you'd see,
+00:00:00,350 --> 00:00:02,090
+This is what you'd actually see,
 
 2
-00:00:01,815 --> 00:00:03,030
+00:00:02,290 --> 00:00:03,587
 floating between two
 
 3
-00:00:03,030 --> 00:00:04,130
+00:00:03,587 --> 00:00:04,760
 giant black holes.
 
 4
-00:00:04,410 --> 00:00:05,740
-And they are closing in.
+00:00:05,660 --> 00:00:07,660
+At first, one hangs in front of you.
 
 5
-00:00:06,640 --> 00:00:08,020
-One hangs in front of you.
+00:00:07,780 --> 00:00:10,340
+A hole in the sky, 20 Moons wide.
 
 6
-00:00:08,320 --> 00:00:10,769
-A hole in the sky, 20 Moons wide,
+00:00:10,640 --> 00:00:12,526
+The gas around it is so hot,
 
 7
-00:00:10,769 --> 00:00:12,310
-wrapped in glowing gas.
+00:00:12,526 --> 00:00:13,770
+it glows blue-white.
 
 8
-00:00:13,210 --> 00:00:14,230
-Now turn around.
+00:00:14,670 --> 00:00:15,570
+You turn your head.
 
 9
-00:00:14,370 --> 00:00:16,020
-There's another one, just as big.
+00:00:15,710 --> 00:00:16,793
+There's the other one,
 
 10
-00:00:16,920 --> 00:00:17,944
-Both circle you,
+00:00:16,793 --> 00:00:17,640
+right behind you.
 
 11
-00:00:17,944 --> 00:00:20,300
-at 20,000 kilometers per second.
+00:00:18,540 --> 00:00:19,486
+You feel nothing.
 
 12
-00:00:20,640 --> 00:00:21,923
-But right here, their
+00:00:19,486 --> 00:00:20,432
+No pull, no wind.
 
 13
-00:00:21,923 --> 00:00:22,973
-pulls cancel out,
+00:00:20,432 --> 00:00:21,600
+You're just floating.
 
 14
-00:00:22,973 --> 00:00:23,920
-and you hang still.
+00:00:21,760 --> 00:00:23,070
+But they are getting bigger.
 
 15
-00:00:24,820 --> 00:00:25,613
-So you wait.
+00:00:23,970 --> 00:00:25,372
+They swing around you,
 
 16
-00:00:25,613 --> 00:00:27,580
-Year after year, they come closer.
+00:00:25,372 --> 00:00:26,530
+faster and faster.
 
 17
-00:00:27,860 --> 00:00:29,503
-They fill more of your sky,
+00:00:26,810 --> 00:00:27,603
+You look up,
 
 18
-00:00:29,503 --> 00:00:30,600
-and they race faster.
+00:00:27,603 --> 00:00:28,477
+and the stars are
 
 19
-00:00:31,500 --> 00:00:32,713
-In the final weeks,
+00:00:28,477 --> 00:00:29,690
+being squeezed together.
 
 20
-00:00:32,713 --> 00:00:33,925
-one lap takes days,
+00:00:30,590 --> 00:00:32,704
+Now there's darkness on one side,
 
 21
-00:00:33,925 --> 00:00:34,740
-not months.
+00:00:32,704 --> 00:00:34,230
+and darkness on the other.
 
 22
-00:00:35,000 --> 00:00:36,113
-There is darkness on
+00:00:34,570 --> 00:00:36,440
+All that's left of the universe
 
 23
-00:00:36,113 --> 00:00:37,120
-both sides of you.
+00:00:36,440 --> 00:00:37,960
+is a thin strip of light.
 
 24
-00:00:38,020 --> 00:00:39,122
-And when they meet,
+00:00:38,860 --> 00:00:40,460
+Then they merge, around you.
 
 25
-00:00:39,122 --> 00:00:40,280
-space itself shakes.
+00:00:40,700 --> 00:00:42,272
+The strip turns blue, and
 
 26
-00:00:40,520 --> 00:00:41,785
-The place they meet is
+00:00:42,272 --> 00:00:43,300
+thins to a line.
 
 27
-00:00:41,785 --> 00:00:43,050
-exactly where you are.
+00:00:43,440 --> 00:00:45,340
+It's the last light you'd ever see.
 
 28
-00:00:43,950 --> 00:00:45,110
-This may be real.
+00:00:46,240 --> 00:00:48,507
+A pair like this may really exist,
 
 29
-00:00:45,290 --> 00:00:47,801
-Astronomers see signs of such a pair,
-
-30
-00:00:47,801 --> 00:00:50,230
+00:00:48,507 --> 00:00:50,820
 in the galaxy Markarian 501.
 
-31
-00:00:50,570 --> 00:00:51,992
+30
+00:00:51,180 --> 00:00:52,648
 They could meet in as
 
-32
-00:00:51,992 --> 00:00:53,350
+31
+00:00:52,648 --> 00:00:54,050
 little as 100 years.
 
-33
-00:00:54,250 --> 00:00:55,510
+32
+00:00:54,950 --> 00:00:55,397
 Next,
 
-34
-00:00:55,610 --> 00:00:56,784
+33
+00:00:55,397 --> 00:00:56,450
 we visit the most
 
-35
-00:00:56,784 --> 00:00:58,546
+34
+00:00:56,450 --> 00:00:58,030
 distant quasar ever found.
 
-36
-00:00:58,546 --> 00:00:59,420
+35
+00:00:58,330 --> 00:01:00,120
 Subscribe, and come along.
