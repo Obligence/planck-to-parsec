@@ -211,20 +211,19 @@ def put(img, sp, cx, cy, alpha=1.0, top=False):
 T_AHEAD, T_BACK, T_FEEL, T_UP, T_STRIP, T_CLOSE, T_GAL, T_END = [c[0] for c in CAPTIONS[1:]]
 T_DARK = T_CLOSE + 4.4                                  # the last light goes out
 BUILD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "build", "two_black_holes")
-Q = 1.5 if S > 1 else 1.0                               # astronaut and glow are composed at Q x layout size
+Q = 2.0 if S > 1 else 1.0                               # astronaut and glow are composed at Q x layout size
 QW, QH = int(W * Q), int(H * Q)
-TR = float(os.environ.get("PS_TRACE", "1.0"))          # rays per layout unit
+TR = Q                                                  # the sky and the holes are drawn at full output size
 
 
 def cached(name, fn):
     f = os.path.join(BUILD, name + ".npy")
     if not os.path.exists(f):
         os.makedirs(BUILD, exist_ok=True); t = f + f".{os.getpid()}.npy"; np.save(t, fn()); os.replace(t, f)
-    return np.load(f)
+    return np.load(f, mmap_mode="r")
 
 
-SKY = cached("sky2", br.make_sky); NOISE = cached("noise1", br.make_noise)
-SOFT = cached("soft1", lambda: np.clip(cv2.GaussianBlur(SKY.astype(np.float32), (0, 0), 26) * 5.0, 0, 255).astype(np.uint8))      # the same sky, squeezed together
+SKY = np.asarray(cached("sky5", br.make_sky)); NOISE = np.asarray(cached("noise3", br.make_noise))
 N1 = np.array([.17, .10, 1.0]); N1 /= np.linalg.norm(N1); N2 = np.array([-.12, .20, 1.0]); N2 /= np.linalg.norm(N2)
 
 
@@ -274,6 +273,7 @@ def holes(o):
     c = o["d"] / 2 * np.array([math.cos(o["th"]), math.sin(o["th"]), 0]); return c, -c, N1, N2
 
 
+STAT = [0, 0]
 def rays(T, o):
     w, h = int(W * TR), int(H * TR); out = np.zeros((h, w, 3), np.float32); c1, c2, n1, n2 = holes(o); d = o["d"]
     if o["single"]:
@@ -281,28 +281,36 @@ def rays(T, o):
     else:
         rin = lerp(3.0, 4.4, ss((d - 12) / 14)); b = .75 * ss((d - 7.6) / 3) * (1 - ss((T - T_CLOSE) / 2.0) if T > T_AHEAD else 1); d1 = np.array([rin, min(21.0, .40 * d), 2., b]); d2 = d1.copy()
         g = min(1 / math.sqrt(max(1 - 8 / d, .02)), 3.4) * (1 + 1.1 * ss((T - T_CLOSE - .3) / 3) if T > T_AHEAD else 1)     # light gains energy falling in to you
-    m = ss((o.get("sq", 1.0) - 1.15) / 4); sky = SKY if m < .004 else SOFT if m > .996 else cv2.addWeighted(SKY, 1 - m, SOFT, m, 0)
-    br.trace(w, h, o["f"] * TR, w / 2, o["cy"] * TR, np.asarray(o["cam"], float), o["R"], c1, c2, n1, n2, d1, d2, float(o["t"]), sky, NOISE, 2.6, out, o.get("sq", 1.0))
+    m = ss((o.get("sq", 1.0) - 1.15) / 4); sg = 2.6 * max(1955 / (o["f"] * 2), 1) ** .35 * (1 + 3 * m)
+    STAT[:] = br.trace(w, h, o["f"] * TR, w / 2, o["cy"] * TR, np.asarray(o["cam"], float), o["R"], c1, c2, n1, n2, d1, d2, float(o["t"]), SKY, NOISE, sg, out, o.get("sq", 1.0), 4.0 * m)
     if g > 1.001:
-        g /= 1 / math.sqrt(1 - 8 / 111); q = o.get("sq", 1.0); out = np.maximum(out - .0022 * ss(g - 1), 0) * np.array([g ** .85, g ** 1.2, g ** 1.75], np.float32) * (1 + .16 * (q - 1) ** .55)
+        g /= 1 / math.sqrt(1 - 8 / 111); q = o.get("sq", 1.0); out = np.maximum(out - .0022 * ss(g - 1), 0) * np.array([g ** .55, g ** 1.05, g ** 1.95], np.float32) * (1 + .16 * (q - 1) ** .55)
     return out
 
 
 def glove(side, T, lift):
-    """Capsules of one open glove (forearm, palm, fingers, thumb), in arm lengths; side -1 left, 1 right."""
+    """One open glove, in arm lengths; side -1 left, 1 right: soft parts, wrist rings, and the frame its cloth pattern is fixed to."""
     q = side; s = lambda a, b: math.sin(a * T + b + q); wx, wy, wz = q * (.285 + .012 * s(.6, 0)), -.66 + .19 * lift + .012 * s(.8, 1), .60 + .012 * s(.5, 2)
-    tl = q * (-.16 + .06 * s(.45, 1)); P = []
+    tl = q * (-.16 + .06 * s(.45, 1)); P, G = [], []; c, n = math.cos(tl), math.sin(tl)
     def pt(u, v, w):                                     # hand frame: u across, v along the fingers, w toward the palm side
-        c, n = math.cos(tl), math.sin(tl); return wx + c * u + n * v, wy - n * u + c * v, wz + w + .22 * v
-    def add(a, b, r0, r1, k):
-        P.append((*pt(*a), *pt(*b), r0, r1, k))
-    P.append((q * .33, wy - .34, .30, *pt(0, -.06, 0), .085, .070, .001)); add((0, -.050, 0), (0, -.030, 0), .070, .070, .003)
-    for u in (-.026, 0, .026):
-        add((u, .01, 0), (u * 1.25, .085, 0), .036, .031, .02)
-    for i, (u, l) in enumerate(((-.043, .070), (-.015, .083), (.015, .080), (.043, .062))):
-        sp = u * (1.55 + .15 * s(.7, i)); cu = .020 + .014 * s(.5, i * .7); add((u, .098, 0), (sp, .098 + l * .62, cu * .5), .0205, .0190, .008); add((sp, .098 + l * .62, cu * .5), (sp * 1.10, .098 + l * 1.18, cu * 1.9), .0190, .0170, .004)
-    add((-q * .036, .012, .0), (-q * .078, .058, .012), .025, .022, .016); add((-q * .078, .058, .012), (-q * .094, .098, .022), .022, .019, .004)
-    return np.array(P)
+        return wx + c * u + n * v, wy - n * u + c * v, wz + w + .22 * v
+    def add(a, b, r0, r1, k, part=-1):
+        P.append((*pt(*a), *pt(*b), r0, r1, k, part))
+    elbow = np.array([q * .33, wy - .34, .30]); wr = np.array(pt(0, -.075, 0)); ax = (wr - elbow) / np.linalg.norm(wr - elbow)
+    P.append((*(elbow - .20 * ax), *(wr - .035 * ax), .099, .066, .001, -1)); add((0, -.060, 0), (0, -.028, 0), .054, .056, .004)
+    for a, b, r in ((-.030, -.012, .0735), (-.012, .002, .0700), (.002, .016, .0735)):
+        G.append((*(wr + a * ax), *(wr + b * ax), r, .004))
+    for u in (-.030, -.010, .010, .030):                 # the palm: four rays, so tendons and knuckles show
+        add((u * .85, -.01, 0), (u * 1.28, .082, .002), .031, .0245, .022)
+    for i, (u, l) in enumerate(((-.041, .078), (-.0145, .092), (.0135, .087), (.040, .068))):
+        i = i if q > 0 else 3 - i                        # the little finger is on the outside of both hands
+        sp = u * (1.62 + .15 * s(.7, i)); cu = .022 + .012 * s(.5, i * .7); x = lambda k: lerp(u * 1.28, sp * 1.22, k); y = lambda k: .088 + l * 1.34 * k
+        J = [(x(0), y(0), .002), (x(.42), y(.42), cu * .35), (x(.74), y(.74), cu * 1.0), (x(1), y(1), cu * 1.95)]
+        for k, (r0, r1) in enumerate(((.0212, .0190), (.0192, .0176), (.0176, .0150))):
+            add(J[k], J[k + 1], r0, r1, .007 if k == 0 else .003, 10 * i + k)
+    add((-q * .030, .000, .004), (-q * .066, .040, .013), .029, .0235, .016)
+    J = [(-q * .066, .040, .013), (-q * .088, .078, .019), (-q * .101, .112, .028)]; add(J[0], J[1], .0225, .0205, .008, 41); add(J[1], J[2], .0205, .0170, .003, 42)
+    al = np.array([n, c, .22]) / math.sqrt(1 + .22 ** 2); ac = np.array([c, -n, 0.]); F = np.array([[wx, wy, wz], ac, al, np.cross(ac, al), wr + G[0][7] * 0, ax]); return np.array(P, float), np.array(G, float), F
 
 
 def hands(img, T, o):
@@ -311,9 +319,9 @@ def hands(img, T, o):
     if lift < -.5 or T > T_DARK + .1:
         return img
     c1, c2, _, _ = holes(o); L = [o["R"] @ (c / np.linalg.norm(c)) for c in (c1, c2)]; p = .55 * ss((o["d"] - 8.3) / 4) + .02; C = np.array([.80, .92, 1.15]) * p * lerp(1.25, .9, clamp(o["d"] / 60))
-    k = Q * .75; y0 = int(1040 * k); w, h = int(W * k), int(H * k) - y0; out = np.zeros((h, w, 4), np.float32)
+    k = Q * .65; y0 = int(1040 * k); w, h = int(W * k), int(H * k) - y0; out = np.zeros((h, w, 4), np.float32)
     for s in (-1, 1):
-        br.gloves(w, h, 680. * k, w / 2, 1000. * k, y0, glove(s, T, lift), L[0], C, L[1], C, .012 + .11 * ss((T - T_CLOSE) / 2) * (T > T_AHEAD), out)
+        P, G, F = glove(s, T, lift); br.gloves(w, h, 680. * k, w / 2, 1000. * k, y0, P, G, F, s, L[0], C, L[1], C, .016 + .11 * ss((T - T_CLOSE) / 2) * (T > T_AHEAD), out)
     Y0 = int(1040 * Q); g = cv2.resize(out, (QW, QH - Y0), interpolation=cv2.INTER_LINEAR); a = np.clip(g[..., 3:], 0, 1); img[Y0:] = img[Y0:] * (1 - a) + g[..., :3] * a; return img
 
 
