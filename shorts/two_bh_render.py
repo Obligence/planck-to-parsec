@@ -69,10 +69,17 @@ def tex(n, u, v):
 def disc_light(rho, phi, g, rin, rout, t, hue, n):
     """Brightness, colour and opacity of the gas at one point; g = Doppler and gravity shift."""
     om = rho ** -1.5; P = 46.0; e = 0.0
-    lr = math.log(rho / 3.0) / math.log(14.0)
+    lr = math.log(rho / 3.0) / math.log(14.0 if hue < 2.5 else 230.0)
     for k in range(2):                                       # two copies of the pattern, faded in turn so it never winds up
         ph = t / P + .5 * k; fr = ph - math.floor(ph); w = 1 - abs(2 * fr - 1)
         e += w * tex(n, (phi - om * (fr - .5) * P) / (2 * math.pi) + .37 * k + .31 * math.floor(ph), lr)
+    if hue > 2.5:                                            # a real hot disc (distant_quasar.py): colour and brightness from its temperature
+        ed = min(max((rout - rho) / (.55 * rout), 0.), 1.); ed = ed * ed * (3 - 2 * ed); e = min(max(e, -3.), 2.6)
+        T = 547000. * rho ** -.75 * max(1 - math.sqrt(6.0 / max(rho, 6.02)), 1e-4) ** .25 * g * math.exp(.10 * e)     # kelvin; gas moving toward you looks hotter
+        r_ = .0262 / (math.exp(min(23587. / T, 60.)) - 1); g_ = .0183 / (math.exp(min(26160. / T, 60.)) - 1); b_ = .0086 / (math.exp(min(30942. / T, 60.)) - 1)
+        r_ /= .0262 * .0273; g_ /= .0183 * .0182; b_ /= .0086 * .00863                                                 # white = 6500 K
+        Y = .25 * r_ + .6 * g_ + .15 * b_ + 1e-9; I = .26 * Y ** .36 * math.exp(.92 * e - .45) * ed; a = min(1., (.62 + .5 * math.exp(.5 * e)) * min(1., ed * 2.5))
+        return I * (r_ / Y) ** 1.5, I * (g_ / Y) ** 1.5, I * (b_ / Y) ** 1.5, a
     x = rho / rin; prof = x ** -1.9 * (1 - .93 / math.sqrt(x)) * 14.0
     ed = min(max((rout - rho) / (.42 * rout), 0.), 1.); ed = ed * ed * (3 - 2 * ed)
     dens = math.exp(.78 * min(max(e, -3.), 2.4) - .25) * ed               # bright threads, dark gaps
@@ -91,7 +98,32 @@ def ray(vx, vy, vz, cam, c1, c2, n1, n2, d1, d2, t, noise, far0):
     """Follow one light ray back. Returns gas colour, how much sky shows through, and the sky direction."""
     x, y, z = cam[0], cam[1], cam[2]; tr = 1.0; cr = cg = cb = 0.0; dead = False
     s1 = (x - c1[0]) * n1[0] + (y - c1[1]) * n1[1] + (z - c1[2]) * n1[2]; s2 = (x - c2[0]) * n2[0] + (y - c2[1]) * n2[1] + (z - c2[2]) * n2[2]
-    for st in range(420):
+    one = abs(c2[0]) > 1e6                                   # single hole: a shorter loop, same light equation
+    if one:
+        for st in range(420):
+            ax = x - c1[0]; ay = y - c1[1]; az = z - c1[2]; q = ax * ax + ay * ay + az * az; r1 = math.sqrt(q)
+            if r1 < 2.012: dead = True; break
+            dt = max(.02, .13 * r1 if r1 < 14 else .22 * r1 - 1.26)
+            if r1 < 5: dt *= .55
+            px, py, pz = x, y, z; hx = ay * vz - az * vy; hy = az * vx - ax * vz; hz = ax * vy - ay * vx; h2 = -3 * (hx * hx + hy * hy + hz * hz); k1 = h2 / (q * q * r1)
+            mx = vx + .5 * dt * k1 * ax; my = vy + .5 * dt * k1 * ay; mz = vz + .5 * dt * k1 * az
+            ax += .5 * dt * vx; ay += .5 * dt * vy; az += .5 * dt * vz; q = ax * ax + ay * ay + az * az; r1 = math.sqrt(q)
+            hx = ay * mz - az * my; hy = az * mx - ax * mz; hz = ax * my - ay * mx; k1 = -3 * (hx * hx + hy * hy + hz * hz) / (q * q * r1)
+            x += dt * mx; y += dt * my; z += dt * mz; vx += dt * k1 * ax; vy += dt * k1 * ay; vz += dt * k1 * az
+            s = (x - c1[0]) * n1[0] + (y - c1[1]) * n1[1] + (z - c1[2]) * n1[2]; s0 = s1; s1 = s
+            if s * s0 < 0 and d1[3] > 0:
+                u = s0 / (s0 - s); X = px + (x - px) * u - c1[0]; Y = py + (y - py) * u - c1[1]; Z = pz + (z - pz) * u - c1[2]; rho = math.sqrt(X * X + Y * Y + Z * Z)
+                if d1[0] < rho < d1[1]:
+                    ex, ey, ez = n1[1], -n1[0], 0.0; m = math.sqrt(ex * ex + ey * ey) + 1e-9; ex /= m; ey /= m
+                    fx = n1[1] * ez - n1[2] * ey; fy = n1[2] * ex - n1[0] * ez; fz = n1[0] * ey - n1[1] * ex
+                    A = X * ex + Y * ey + Z * ez; B = X * fx + Y * fy + Z * fz; phi = math.atan2(B, A); be = 1 / math.sqrt(rho); vl = math.sqrt(vx * vx + vy * vy + vz * vz)
+                    tx = (fx * A - ex * B) / rho; ty = (fy * A - ey * B) / rho; tz = (fz * A - ez * B) / rho
+                    g = math.sqrt(max(1 - 3 / rho, .02)) / (1 + be * (tx * vx + ty * vy + tz * vz) / vl)
+                    lr, lg, lb, al = disc_light(rho, phi, g, d1[0], d1[1], t, d1[2], noise)
+                    cr += tr * lr * d1[3]; cg += tr * lg * d1[3]; cb += tr * lb * d1[3]; tr *= 1 - al * min(1., d1[3] * 1.5)
+            if tr < .01: dead = True; break
+            if x * x + y * y + z * z > far0 * far0 and x * vx + y * vy + z * vz > 0: break
+    for st in range(0 if one else 420):
         ax = x - c1[0]; ay = y - c1[1]; az = z - c1[2]; bx = x - c2[0]; by = y - c2[1]; bz = z - c2[2]
         r1 = math.sqrt(ax * ax + ay * ay + az * az); r2 = math.sqrt(bx * bx + by * by + bz * bz)
         if 1 / r1 + 1 / r2 > .497:
@@ -174,6 +206,7 @@ def trace(W, H, f, cx, cy, cam, R, c1, c2, n1, n2, d1, d2, t, at, noise, gain, o
     ex = c1 - c2; sep = math.sqrt(ex[0] ** 2 + ex[1] ** 2 + ex[2] ** 2); ex = ex / (sep + 1e-12)
     if sep > 1e4: sep = 0.0                                  # one hole only: the other is parked far away
     far0 = max(3.0 * sep, 60.0) + math.sqrt(cam[0] ** 2 + cam[1] ** 2 + cam[2] ** 2)
+    if d1[2] > 2.5: far0 = max(far0, 1.05 * d1[1])
 
     def node(px, py):
         a = (px + .5 - cx) / f; b = -(py + .5 - cy) / f; l = 1 / math.sqrt(1 + a * a + b * b)
